@@ -2778,6 +2778,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
+name = "memory-budget"
+version = "0.1.40"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ac779b3d41d73a230738e0df5a4f8185a5fa8447f9607c47848751f76fea64ee"
+dependencies = [
+ "rhusky",
+]
+
+[[package]]
 name = "mime"
 version = "0.3.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4662,13 +4671,15 @@ dependencies = [
 
 [[package]]
 name = "rdf-turtle-codec"
-version = "0.0.9"
+version = "0.0.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6d092d98bd6bf2206c151da65c9fb24918f24ae697c7939a494619422f2161b"
+checksum = "1243ddcb45aa7187359c49ad50bc9a3e80ff512030a1aa9c7b18983e789c2ef1"
 dependencies = [
+ "borrow-or-share",
  "iri-namespace",
  "iri-rfc3987",
  "memchr",
+ "memory-budget",
  "rdf-structural-model",
  "rdf-winnow",
  "tokio",
