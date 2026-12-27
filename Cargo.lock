@@ -2778,6 +2778,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
+name = "memory-budget"
+version = "0.1.40"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ac779b3d41d73a230738e0df5a4f8185a5fa8447f9607c47848751f76fea64ee"
+dependencies = [
+ "rhusky",
+]
+
+[[package]]
 name = "mime"
 version = "0.3.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4463,12 +4472,14 @@ dependencies = [
 
 [[package]]
 name = "rdf-line-codec"
-version = "0.0.15"
+version = "0.0.29"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a2095d3ff22e3b7cc36d744ac9d43553924a6d8aefd9fb25b843fc7cc5323a98"
+checksum = "fdb5af80127b391f78fc3f38a58a8e2c7b1986ea96bd5e0ed4b0821c33df56d3"
 dependencies = [
+ "borrow-or-share",
  "iri-rfc3987",
  "memchr",
+ "memory-budget",
  "rdf-structural-model",
  "rdf-winnow",
  "thiserror 2.0.21",
