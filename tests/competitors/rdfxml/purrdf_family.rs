@@ -40,7 +40,7 @@ impl Implementation for Purrdf {
             .map_err(|error| Refusal::Unsupported(format!("unreadable triple: {error}")))
     }
 
-    fn write(&self, graph: &Graph) -> Result<Vec<u8>, String> {
+    fn write(&self, graph: &Graph, _edition: Edition) -> Result<Vec<u8>, String> {
         let ntriples = graph.to_string();
         transcode(
             ntriples.as_bytes(),

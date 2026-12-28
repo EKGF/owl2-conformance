@@ -42,8 +42,9 @@ pub trait Implementation: Sync {
     /// Reads a document whose base is `base`.
     fn read(&self, xml: &[u8], base: &str, edition: Edition) -> Result<Graph, Refusal>;
 
-    /// Writes a graph; only called when [`Self::no_writer`] is `None`.
-    fn write(&self, _graph: &Graph) -> Result<Vec<u8>, String> {
+    /// Writes a graph of a suite of `edition`; only called when
+    /// [`Self::no_writer`] is `None`.
+    fn write(&self, _graph: &Graph, _edition: Edition) -> Result<Vec<u8>, String> {
         Err("no writer".to_owned())
     }
 }

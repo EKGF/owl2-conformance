@@ -44,7 +44,7 @@ impl Implementation for OxRdfXml {
         Ok(graph)
     }
 
-    fn write(&self, graph: &Graph) -> Result<Vec<u8>, String> {
+    fn write(&self, graph: &Graph, _edition: Edition) -> Result<Vec<u8>, String> {
         let mut writer = oxrdfxml::RdfXmlSerializer::new().for_writer(Vec::new());
         for triple in graph {
             writer.serialize_triple(triple).map_err(|e| e.to_string())?;
@@ -77,7 +77,7 @@ impl Implementation for SophiaXml {
         Ok(graph)
     }
 
-    fn write(&self, graph: &Graph) -> Result<Vec<u8>, String> {
+    fn write(&self, graph: &Graph, _edition: Edition) -> Result<Vec<u8>, String> {
         let triples: Vec<oxrdf::Triple> = graph.iter().map(|triple| triple.into_owned()).collect();
         let mut serializer = sophia_xml::serializer::RdfXmlSerializer::new_stringifier();
         serializer
@@ -181,7 +181,7 @@ impl Implementation for OxixmlRdfXml {
         collected.finish()
     }
 
-    fn write(&self, graph: &Graph) -> Result<Vec<u8>, String> {
+    fn write(&self, graph: &Graph, _edition: Edition) -> Result<Vec<u8>, String> {
         let mut writer = oxixml_rdfxml::RdfXmlSerializer::new().for_writer(Vec::new());
         for triple in graph {
             let triple = Self::model_triple(&triple.into_owned())?;
