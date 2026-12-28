@@ -188,6 +188,12 @@ class ContentTests(unittest.TestCase):
                     used |= set(check.get(key, []))
             self.assertEqual(used, known, case["id"])
 
+    def test_a_derived_document_holds_the_whole_original(self):
+        for document in (d for case in CASES.values() for d in case["documents"]):
+            if derived := document["derived_from"]:
+                self.assertEqual(list(derived), ["document", "part", "tool", "version"])
+                self.assertIsNone(derived["part"])
+
     def test_a_document_without_its_own_base_needs_none(self):
         relative = re.compile(r"rdf:ID\s*=|rdf:(?:about|resource|datatype)\s*=\s*"
                               r"([\"'])(?![A-Za-z][\w+.-]*:|&)")
@@ -221,8 +227,8 @@ class FactsTests(unittest.TestCase):
                     "path": f"cases/{case['id']}/{document['name']}.derived.nt",
                     "media_type": N_TRIPLES, "base": None, "declared_encoding": None,
                     "sha256": derived["sha256"], "derived_from": {
-                        "document": document["name"], "tool": split.BY_SCRIPT[0],
-                        "version": split.BY_SCRIPT[1]}})
+                        "document": document["name"], "part": None,
+                        "tool": "owl2-conformance scripts/w3c_owl2_facts.py", "version": "1"}})
                 self.assertEqual(order.index(derived["name"]), order.index(document["name"]) + 1)
         self.assertEqual(without, {"cases/FS2RDF-no-builtin-prefixes-ar/premise.ofn"})
         self.assertEqual(made, {"application/rdf+xml": 489, "text/owl-functional": 77})
@@ -430,7 +436,12 @@ class CountTests(unittest.TestCase):
         self.assertEqual(dict(re.findall(r"(?m)^\| `(\S+\.ofn)` \| (.*) \|$", readme)), repeated)
 
     def test_imports(self):
-        found = {name: case["imports"] for name, case in CASES.items() if case["imports"]}
+        found = {}
+        for name, case in CASES.items():
+            for row in case["imports"]:
+                self.assertEqual(list(row), ["iri", "document", "reason"])
+                self.assertIsNone(row["reason"])  # Each import has its document.
+                found.setdefault(name, []).append({k: row[k] for k in ("iri", "document")})
         address = "http://www.w3.org/2002/03owlt/"
         both = [f"{address}miscellaneous/consistent00{number}" for number in (1, 2)]
         self.assertEqual(found, {

@@ -33,7 +33,7 @@ SUITE = ROOT / "suites/w3c-owl2"
 BY_HAND = ("by hand, for https://github.com/legra-ai/inference-engine",
            "545387f9092d035694df7e233949267e01694f82")
 # Raise the version when the script gives other bytes.
-BY_SCRIPT = ("https://github.com/legra-ai/owl2-conformance scripts/w3c_owl2_facts.py", "1")
+BY_SCRIPT = ("owl2-conformance scripts/w3c_owl2_facts.py", "1")
 
 RDF = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"
 OWL = "{http://www.w3.org/2002/07/owl#}"
@@ -165,7 +165,8 @@ class Document:
 
     def index(self) -> dict:
         derived = self.derived_from and {
-            "document": self.derived_from, "tool": self.made[0], "version": self.made[1]}
+            "document": self.derived_from, "part": None,  # Always the whole document.
+            "tool": self.made[0], "version": self.made[1]}
         return {"name": self.name, "path": self.path, "media_type": self.syntax.media_type,
                 "base": self.base, "declared_encoding": self.declared_encoding(),
                 "sha256": sha256(self.content), "derived_from": derived}
@@ -295,7 +296,7 @@ class Case:
         return {"id": self.id, "name": self.name, "iri": self.node.iri,
                 "title": " ".join(descriptions) or self.name,
                 "origin": "w3c-approved", "documents": [d.index() for d in self.files()],
-                "imports": [{"iri": iri, "document": self.addresses[iri]}
+                "imports": [{"iri": iri, "document": self.addresses[iri], "reason": None}
                             for iri in sorted(self.addresses)],
                 "checks": self.checks()}
 
