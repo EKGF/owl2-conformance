@@ -118,7 +118,7 @@ turtle-syntax-next = "7.0.1"
 # turtle-syntax-next names its blank-node generator and base IRI from these versions
 rdf-types-022 = { package = "rdf-types", version = "0.22.5" }
 iref3 = { package = "iref", version = "3" }
-jsonld = "0.31.0"
+jsonld = "0.32.0"
 tree-sitter-owl-fn = "1.5.1"
 
 [[test]]
