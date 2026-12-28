@@ -34,18 +34,18 @@ include = [
 bench = ["dep:horned-owl"]
 
 [dependencies]
-owl-profile-validator = "0.0.35"
+owl-profile-validator = "0.0.36"
 owl-functional-codec = "0.0.25"
-owl-xml-codec = "0.0.31"
-owl-manchester-codec = "0.0.24"
+owl-xml-codec = "0.0.32"
+owl-manchester-codec = "0.0.26"
 owl-json-codec = "0.0.10"
 owl-rdf-mapping = "0.0.31"
-rdf-xml-codec = "0.0.53"
+rdf-xml-codec = "0.0.54"
 rdf-turtle-codec = "0.0.59"
-rdf-line-codec = "0.0.38"
+rdf-line-codec = "0.0.39"
 owl-structural-model = "2.3.34"
-rdf-structural-model = "0.7.33"
-iri-rfc3987 = "0.3.22"
+rdf-structural-model = "0.7.46"
+iri-rfc3987 = "0.3.31"
 futures-util = { version = "0.3", default-features = false, features = ["std"] }
 tokio = { version = "1", features = ["fs", "io-util", "macros", "rt", "time"] }
 horned-owl = { version = "7.1.0", optional = true }
@@ -60,8 +60,8 @@ path = "src/main.rs"
 [dev-dependencies]
 # the competitor harness measures horned-owl whether or not `bench` is on
 horned-owl = "7.1.0"
-rdf-jsonld-codec = "0.0.50"
-rdf-rdfa-codec = "0.0.29"
+rdf-jsonld-codec = "0.0.51"
+rdf-rdfa-codec = "0.0.30"
 # the pinned RDFa suites decide each case with a SPARQL ASK query, as the codec's own tests do
 oxigraph = { version = "0.5", default-features = false }
 regex = "1"
@@ -111,8 +111,8 @@ horned-pest = "0.2.0"
 horned-profile = "7.1.0"
 tree-sitter-owl-ms = "1.5.1"
 # Drives the tree-sitter-owl-ms grammar; the grammar crate exports only its language function.
-tree-sitter = "0.25"
-snomed-owl = "0.62.0"
+tree-sitter = "0.27"
+snomed-owl = "0.67.0"
 purrdf-rdf = "5.1.2"
 turtle-syntax-next = "7.0.1"
 # turtle-syntax-next names its blank-node generator and base IRI from these versions

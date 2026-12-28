@@ -46,7 +46,7 @@ Run by `tests/competitors` on the same pinned W3C fixtures for every row.
 <!-- compliance:rdfxml -->
 | Implementation | Version | RDF/XML 1.1 eval | RDF/XML 1.1 negative syntax | RDF/XML 1.1 round trip | RDF/XML 1.2 eval | RDF/XML 1.2 negative syntax | RDF/XML 1.2 round trip |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **rdf-xml-codec** (ours) | 0.0.53 | 126 / 126 | 40 / 40 | 126 / 126 | 29 / 29 | 2 / 2 | 29 / 29 |
+| **rdf-xml-codec** (ours) | 0.0.54 | 126 / 126 | 40 / 40 | 126 / 126 | 29 / 29 | 2 / 2 | 29 / 29 |
 | oxrdfxml | 0.2.6 | 124 / 126 | 40 / 40 | 126 / 126 | 27 / 29 | 2 / 2 | 29 / 29 |
 | rio_xml | 0.8.6 | 126 / 126 | 40 / 40 | 126 / 126 | 3 / 29 | 0 / 2 | 3 / 29 |
 | sophia_xml | 0.10.0 | 124 / 126 | 40 / 40 | 126 / 126 | 27 / 29 | 2 / 2 | 29 / 29 |
