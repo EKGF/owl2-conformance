@@ -1,0 +1,9 @@
+<http://example.org/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://example.org/> <http://www.w3.org/2000/01/rdf-schema#label> "An example ontology" .
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Annotation> .
+_:b0 <http://www.w3.org/2002/07/owl#annotatedSource> <http://example.org/> .
+_:b0 <http://www.w3.org/2002/07/owl#annotatedProperty> <http://www.w3.org/2000/01/rdf-schema#label> .
+_:b0 <http://www.w3.org/2002/07/owl#annotatedTarget> "An example ontology" .
+_:b0 <http://example.org/author> "Mike Smith" .
+<http://example.org/author> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://example.org/i> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .

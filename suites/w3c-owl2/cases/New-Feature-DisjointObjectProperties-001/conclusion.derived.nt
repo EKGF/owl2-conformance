@@ -1,0 +1,2 @@
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://example.org/Peter> <http://www.w3.org/2002/07/owl#differentFrom> <http://example.org/Lois> .

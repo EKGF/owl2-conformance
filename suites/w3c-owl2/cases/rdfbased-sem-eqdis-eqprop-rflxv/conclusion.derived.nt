@@ -1,0 +1,2 @@
+<http://www.example.org#dp> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.example.org#dp> .
+<http://www.example.org#op> <http://www.w3.org/2002/07/owl#equivalentProperty> <http://www.example.org#op> .

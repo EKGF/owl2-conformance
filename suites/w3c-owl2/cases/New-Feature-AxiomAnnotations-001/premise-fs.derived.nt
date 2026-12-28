@@ -1,0 +1,9 @@
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://example.org/Child> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://example.org/Person> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://example.org/Child> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://example.org/Person> .
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Axiom> .
+_:b1 <http://www.w3.org/2002/07/owl#annotatedSource> <http://example.org/Child> .
+_:b1 <http://www.w3.org/2002/07/owl#annotatedProperty> <http://www.w3.org/2000/01/rdf-schema#subClassOf> .
+_:b1 <http://www.w3.org/2002/07/owl#annotatedTarget> <http://example.org/Person> .
+_:b1 <http://www.w3.org/2000/01/rdf-schema#comment> "Children are people." .

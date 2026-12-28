@@ -1,0 +1,6 @@
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://example.org/hasFather> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://example.org/hasMother> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://example.org/hasFather> <http://www.w3.org/2002/07/owl#propertyDisjointWith> <http://example.org/hasMother> .
+<http://example.org/Stewie> <http://example.org/hasFather> <http://example.org/Peter> .
+<http://example.org/Stewie> <http://example.org/hasMother> <http://example.org/Lois> .

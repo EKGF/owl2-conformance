@@ -18,7 +18,7 @@ its date as 18 November 2009.
 Portions of the original
 ------------------------
 Each file in cases/ holds the exact text of one property of the original,
-except the files that end in ".derived.ttl". Do not change them. Where a test
+except the files that end in ".derived.ttl" or ".derived.nt". Do not change them. Where a test
 case is wrong, index.json records an erratum and the file stays as it is.
 
 Works derived from the original
@@ -27,6 +27,10 @@ The files that end in ".derived.ttl" were written by this project. The
 original has these documents only in the Functional-Style Syntax. Each file has
 the same axioms in Turtle, as the OWL 2 Mapping to RDF Graphs writes them.
 They are not test cases of W3C.
+
+The files that end in ".derived.nt" were made by a program of this project,
+which index.json names. Each has the RDF graph of another file of the same
+case in N-Triples. They are not test cases of W3C.
 
 index.json was made from the labels of the original. The errata in it are
 the view of this project, not of W3C. AUTHORS.txt names the authors of the

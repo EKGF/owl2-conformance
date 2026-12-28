@@ -24,6 +24,9 @@ sys.modules[SPEC.name] = split
 SPEC.loader.exec_module(split)
 
 ARCHIVE = split.ARCHIVE.read_bytes()
+facts = sys.modules["w3c_owl2_facts"]
+
+N_TRIPLES = "application/n-triples"
 INDEX = json.loads((SUITE / "index.json").read_bytes())
 CASES = {case["id"]: case for case in INDEX["cases"]}
 CHECKS = {check["id"]: check for case in INDEX["cases"] for check in case["checks"]}
@@ -175,8 +178,8 @@ class ContentTests(unittest.TestCase):
 
     def test_every_name_in_a_case_is_one_of_its_documents(self):
         for case in CASES.values():
-            known = documents(case).keys()
-            self.assertEqual(len(known), len(case["documents"]))
+            self.assertEqual(len(documents(case)), len(case["documents"]))
+            known = {name for name, d in documents(case).items() if d["media_type"] != N_TRIPLES}
             used = {row["document"] for row in case["imports"]}
             for check in case["checks"]:
                 for key in ("premise", "goal", "document"):
@@ -191,6 +194,132 @@ class ContentTests(unittest.TestCase):
         needed = [d for case in CASES.values() for d in case["documents"]
                   if d["base"] == split.ARCHIVE_IRI and relative.search(text(d))]
         self.assertEqual(needed, [])
+
+
+def triples(name: str) -> set[str]:
+    """The lines of a document in N-Triples, by case and document."""
+    case, _, document = name.partition("/")
+    return set(text(documents(CASES[case])[f"{document}-nt"]).splitlines())
+
+
+class FactsTests(unittest.TestCase):
+    """The versions in N-Triples. compare_w3c_owl2_facts.py compares them with another program."""
+
+    def test_every_original_but_the_wrong_one_has_a_version(self):
+        without, made = set(), Counter()
+        for case in CASES.values():
+            order = [d["name"] for d in case["documents"]]
+            for document in case["documents"]:
+                derived = documents(case).get(document["name"] + "-nt")
+                if derived is None:
+                    if document["derived_from"] is None:
+                        without.add(document["path"])
+                    continue
+                made[document["media_type"]] += 1
+                self.assertEqual(derived, {
+                    "name": document["name"] + "-nt",
+                    "path": f"cases/{case['id']}/{document['name']}.derived.nt",
+                    "media_type": N_TRIPLES, "base": None, "declared_encoding": None,
+                    "sha256": derived["sha256"], "derived_from": {
+                        "document": document["name"], "tool": split.BY_SCRIPT[0],
+                        "version": split.BY_SCRIPT[1]}})
+                self.assertEqual(order.index(derived["name"]), order.index(document["name"]) + 1)
+        self.assertEqual(without, {"cases/FS2RDF-no-builtin-prefixes-ar/premise.ofn"})
+        self.assertEqual(made, {"application/rdf+xml": 489, "text/owl-functional": 77})
+
+    def test_every_line_is_a_triple_that_occurs_once(self):
+        iri = r"<[A-Za-z][A-Za-z0-9+.-]*:[^\x00-\x20<>\"{}|^`\\]*>"
+        quoted = r'"(?:[^"\\\n\r\t]|\\[\\"nrt])*"'
+        line = re.compile(rf"(?:{iri}|_:b\d+) {iri} "
+                          rf"(?:{iri}|_:b\d+|{quoted}(?:\^\^{iri}|@[A-Za-z0-9-]+)?) \.")
+        empty = 0
+        for document in (d for case in CASES.values() for d in case["documents"]):
+            if document["media_type"] == N_TRIPLES:
+                content = text(document)
+                lines = content.split("\n")
+                self.assertEqual(lines.pop(), "", document["path"])
+                self.assertTrue(all(map(line.fullmatch, lines)), document["path"])
+                empty += not lines
+                self.assertEqual(len(set(lines)), len(lines), document["path"])
+                numbers = list(dict.fromkeys(re.findall(r"_:b(\d+) ", content)))
+                self.assertEqual(numbers, [str(n) for n in range(len(numbers))])
+        self.assertEqual(empty, 11)  # W3C's premise says nothing: the conclusion always holds.
+
+    def test_the_text_of_a_literal_stays_as_it_is(self):
+        integer, floating = (f"^^<{facts.XSD}{name}> ." for name in ("integer", "float"))
+        for name, wanted in {
+            "Plus-and-Minus-Zero-Integer/premise": f'"-0"{integer}',
+            "Plus-and-Minus-Zero-are-Distinct/premise": f'"+0.0"{floating}',
+            "Datatype-Float-Discrete-001/premise": f'"1.401298464324817e-45"{floating}',
+            "WebOnt-miscellaneous-001/premise": '"vin"@fr .',
+        }.items():
+            self.assertTrue(any(line.endswith(wanted) for line in triples(name)), name)
+
+    def test_a_relative_datatype_is_resolved(self):
+        """RDF/XML, section 2.14. Some programs leave it as it is."""
+        found = triples("WebOnt-description-logic-602/premise")
+        self.assertTrue(any(line.endswith(f'"1"^^<{facts.XSD}int> .') for line in found))
+
+    def test_xml_in_a_literal_is_in_the_canonical_form(self):
+        """Two elements that differ in spaces and in the order of attributes give one literal."""
+        values = {line for line in triples("WebOnt-miscellaneous-202/premise")
+                  if "XMLLiteral> ." in line}
+        self.assertEqual(len(values), 1)
+        self.assertIn(r'<img xmlns=\"http://www.w3.org/1999/xhtml\" alt=\"Venn diagram\" '
+                      r'longdesc=\"vn.html\" src=\"vn.png\" title=\"Venn\"></img>', values.pop())
+
+    def test_rdf_xml(self):
+        def read(content: str) -> list[str]:
+            return facts.RdfXml(f'''<r:RDF xmlns:r="{facts.RDF}" xmlns:e="http://e.org/"
+                xmlns:o="{facts.OWL}">{content}</r:RDF>'''.encode(), "http://b.org/d/x#f"
+                                ).text().splitlines()
+
+        for content, wanted in {
+            '<e:C r:ID="a"/>': [f"<http://b.org/d/x#a> {facts.TYPE} <http://e.org/C> ."],
+            '<e:C r:about="" e:p="1"/>': [f"<http://b.org/d/x> {facts.TYPE} <http://e.org/C> .",
+                                          '<http://b.org/d/x> <http://e.org/p> "1" .'],
+            '<r:Description r:about="y"><e:p xml:lang="en">a\t"b"</e:p></r:Description>':
+                [r'<http://b.org/d/y> <http://e.org/p> "a\t\"b\""@en .'],
+            '<r:Description r:nodeID="n"><e:p r:nodeID="n"/></r:Description>':
+                ["_:b0 <http://e.org/p> _:b0 ."],
+            '<r:Description r:about="#"><e:p r:resource="http://c.org/#"/></r:Description>':
+                ["<http://b.org/d/x#> <http://e.org/p> <http://c.org/#> ."],
+            '<r:Description r:about="y"><e:p r:parseType="Collection"/></r:Description>':
+                [f"<http://b.org/d/y> <http://e.org/p> {facts.NIL} ."],
+            '<r:Description r:about="y"><e:p r:parseType="Literal"><e:x b="2" a="1"/></e:p>'
+            '</r:Description>': [r'<http://b.org/d/y> <http://e.org/p> '
+                                 r'"<e:x xmlns:e=\"http://e.org/\" a=\"1\" b=\"2\"></e:x>"'
+                                 f"^^<{facts.RDF}XMLLiteral> ."],
+        }.items():
+            self.assertEqual(read(content), wanted, content)
+        for content in ('<e:C r:ID="a"/><e:C r:ID="a"/>', "<r:li/>", "text", '<e:C about="a"/>',
+                        '<e:C r:about="a" r:ID="a"/>', '<e:C r:bagID="a"/>',
+                        '<e:C><e:p r:ID="a">x</e:p></e:C>', "<e:C><r:li>x</r:li></e:C>",
+                        '<e:C><e:p r:resource="a">x</e:p></e:C>', "<e:C><e:p>x<e:C/></e:p></e:C>",
+                        '<e:C><e:p r:parseType="Other"/></e:C>', '<e:C r:about="a b"/>'):
+            with self.assertRaises(facts.FactsError, msg=content):
+                read(content)
+
+    def test_functional_syntax(self):
+        def read(content: str) -> list[str]:
+            return facts.Functional(f"Prefix(:=<http://e.org/>) Ontology(<http://e.org/> {content})"
+                                    .encode()).text().replace("http://e.org/", "").splitlines()[1:]
+
+        owl = f"<{facts.OWL}"
+        self.assertEqual(read("SubClassOf(:A ObjectExactCardinality(2 :p :B)) # The end\n"), [
+            f"_:b0 {facts.TYPE} {owl}Restriction> .", f"_:b0 {owl}onProperty> <p> .",
+            f'_:b0 {owl}qualifiedCardinality> "2"^^<{facts.XSD}nonNegativeInteger> .',
+            f"_:b0 {owl}onClass> <B> .", f"<A> <{facts.RDFS}subClassOf> _:b0 ."])
+        self.assertEqual(read("SameIndividual(:a :b :c)"),
+                         [f"<a> {owl}sameAs> <b> .", f"<b> {owl}sameAs> <c> ."])
+        for content in ("SubClassOf(:A :B", "SubClassOf(:A x:B)", "Nothing(:A :B)",
+                        "SubClassOf(:A ObjectNothing(:B))", "SubClassOf(:A :B :C)",
+                        'DataPropertyAssertion(:p :a "x@"^^rdf:PlainLiteral)',
+                        "ObjectPropertyDomain(ObjectInverseOf(:p) :A)", "Import(<http://f.org/>)"):
+            with self.assertRaises((facts.FactsError, ValueError, IndexError), msg=content):
+                read(content)
+        with self.assertRaisesRegex(facts.FactsError, "another meaning"):
+            facts.Functional(b"Prefix(owl:=<http://e.org/>) Ontology()")
 
 
 class CountTests(unittest.TestCase):
@@ -271,7 +400,7 @@ class CountTests(unittest.TestCase):
         """One document for each role and each import: no alternative, no derived document."""
         for case in CASES.values():
             normative = [d["name"] for d in case["documents"]
-                         if not d["name"].endswith(("-fs", "-ttl"))]
+                         if not d["name"].endswith(("-fs", "-ttl", "-nt"))]
             for check in case["checks"]:
                 if check["kind"] in ("member", "not-member"):
                     self.assertEqual(check["documents"], normative, check["id"])
@@ -327,7 +456,7 @@ class CountTests(unittest.TestCase):
         self.assertEqual({n for n in only if n.endswith("/conclusion")},
                          {"Qualified-cardinality-boolean/conclusion"})
         derived = {case["id"]: d["derived_from"]["document"] for case in CASES.values()
-                   for d in case["documents"] if d["derived_from"]}
+                   for d in case["documents"] if d["media_type"] == "text/turtle"}
         self.assertEqual(derived, dict.fromkeys(
             ("Plus-and-Minus-Zero-are-Distinct", "functionality-clash", "string-integer-clash"),
             "premise"))
