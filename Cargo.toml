@@ -111,7 +111,7 @@ horned-pest = "0.2.0"
 horned-profile = "7.1.0"
 tree-sitter-owl-ms = "1.5.1"
 # Drives the tree-sitter-owl-ms grammar; the grammar crate exports only its language function.
-tree-sitter = "0.25"
+tree-sitter = "0.27"
 snomed-owl = "0.62.0"
 purrdf-rdf = "5.1.2"
 turtle-syntax-next = "7.0.1"
