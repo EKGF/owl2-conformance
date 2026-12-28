@@ -795,8 +795,7 @@
           "id": "Datatype-DataComplementOf-001/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -809,8 +808,7 @@
           "id": "Datatype-DataComplementOf-001/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -823,8 +821,7 @@
           "id": "Datatype-DataComplementOf-001/not-member-owl2-el",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -837,8 +834,7 @@
           "id": "Datatype-DataComplementOf-001/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -851,8 +847,7 @@
           "id": "Datatype-DataComplementOf-001/not-member-owl2-rl",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -945,8 +940,7 @@
           "id": "Datatype-Float-Discrete-001/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -959,8 +953,7 @@
           "id": "Datatype-Float-Discrete-001/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -973,8 +966,7 @@
           "id": "Datatype-Float-Discrete-001/not-member-owl2-el",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -987,8 +979,7 @@
           "id": "Datatype-Float-Discrete-001/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -1001,8 +992,7 @@
           "id": "Datatype-Float-Discrete-001/not-member-owl2-rl",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -1281,9 +1271,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -1297,9 +1285,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -1313,9 +1299,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -1329,9 +1313,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -1345,9 +1327,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -1443,8 +1423,7 @@
           "id": "DisjointClasses-002/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -1457,8 +1436,7 @@
           "id": "DisjointClasses-002/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -1471,8 +1449,7 @@
           "id": "DisjointClasses-002/member-owl2-el",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -1485,8 +1462,7 @@
           "id": "DisjointClasses-002/member-owl2-ql",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -1499,8 +1475,7 @@
           "id": "DisjointClasses-002/member-owl2-rl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -1669,9 +1644,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -1685,9 +1658,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -1701,9 +1672,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -1717,9 +1686,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -1733,9 +1700,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -1831,8 +1796,7 @@
           "id": "FS2RDF-different-individuals-2-ar/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -1845,8 +1809,7 @@
           "id": "FS2RDF-different-individuals-2-ar/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -1859,8 +1822,7 @@
           "id": "FS2RDF-different-individuals-2-ar/member-owl2-el",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -1873,8 +1835,7 @@
           "id": "FS2RDF-different-individuals-2-ar/member-owl2-ql",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -1887,8 +1848,7 @@
           "id": "FS2RDF-different-individuals-2-ar/member-owl2-rl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -1984,8 +1944,7 @@
           "id": "FS2RDF-different-individuals-3-ar/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -1998,8 +1957,7 @@
           "id": "FS2RDF-different-individuals-3-ar/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -2012,8 +1970,7 @@
           "id": "FS2RDF-different-individuals-3-ar/member-owl2-el",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -2026,8 +1983,7 @@
           "id": "FS2RDF-different-individuals-3-ar/member-owl2-ql",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -2040,8 +1996,7 @@
           "id": "FS2RDF-different-individuals-3-ar/member-owl2-rl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -2116,7 +2071,9 @@
             "owl2-functional"
           ],
           "semantics": [],
-          "errata": []
+          "errata": [
+            "standard-prefix-with-another-address"
+          ]
         },
         {
           "id": "FS2RDF-no-builtin-prefixes-ar/same-premise",
@@ -2130,14 +2087,15 @@
             "owl2-functional"
           ],
           "semantics": [],
-          "errata": []
+          "errata": [
+            "standard-prefix-with-another-address"
+          ]
         },
         {
           "id": "FS2RDF-no-builtin-prefixes-ar/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -2150,8 +2108,7 @@
           "id": "FS2RDF-no-builtin-prefixes-ar/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -2164,8 +2121,7 @@
           "id": "FS2RDF-no-builtin-prefixes-ar/member-owl2-el",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -2178,8 +2134,7 @@
           "id": "FS2RDF-no-builtin-prefixes-ar/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -2192,8 +2147,7 @@
           "id": "FS2RDF-no-builtin-prefixes-ar/member-owl2-rl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -2288,8 +2242,7 @@
           "id": "FS2RDF-same-individual-2-ar/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -2302,8 +2255,7 @@
           "id": "FS2RDF-same-individual-2-ar/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -2316,8 +2268,7 @@
           "id": "FS2RDF-same-individual-2-ar/member-owl2-el",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -2330,8 +2281,7 @@
           "id": "FS2RDF-same-individual-2-ar/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -2344,8 +2294,7 @@
           "id": "FS2RDF-same-individual-2-ar/member-owl2-rl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -2881,8 +2830,7 @@
           "id": "New-Feature-AnnotationAnnotations-001/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -2895,8 +2843,7 @@
           "id": "New-Feature-AnnotationAnnotations-001/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -2909,8 +2856,7 @@
           "id": "New-Feature-AnnotationAnnotations-001/member-owl2-el",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -2923,8 +2869,7 @@
           "id": "New-Feature-AnnotationAnnotations-001/member-owl2-ql",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -2937,8 +2882,7 @@
           "id": "New-Feature-AnnotationAnnotations-001/member-owl2-rl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -3033,8 +2977,7 @@
           "id": "New-Feature-AsymmetricProperty-001/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -3047,8 +2990,7 @@
           "id": "New-Feature-AsymmetricProperty-001/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -3061,8 +3003,7 @@
           "id": "New-Feature-AsymmetricProperty-001/not-member-owl2-el",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -3075,8 +3016,7 @@
           "id": "New-Feature-AsymmetricProperty-001/member-owl2-ql",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -3089,8 +3029,7 @@
           "id": "New-Feature-AsymmetricProperty-001/member-owl2-rl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -3186,8 +3125,7 @@
           "id": "New-Feature-AxiomAnnotations-001/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -3200,8 +3138,7 @@
           "id": "New-Feature-AxiomAnnotations-001/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -3214,8 +3151,7 @@
           "id": "New-Feature-AxiomAnnotations-001/member-owl2-el",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -3228,8 +3164,7 @@
           "id": "New-Feature-AxiomAnnotations-001/member-owl2-ql",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -3242,8 +3177,7 @@
           "id": "New-Feature-AxiomAnnotations-001/member-owl2-rl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -3337,8 +3271,7 @@
           "id": "New-Feature-BottomDataProperty-001/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -3351,8 +3284,7 @@
           "id": "New-Feature-BottomDataProperty-001/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -3365,8 +3297,7 @@
           "id": "New-Feature-BottomDataProperty-001/member-owl2-el",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -3379,8 +3310,7 @@
           "id": "New-Feature-BottomDataProperty-001/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -3393,8 +3323,7 @@
           "id": "New-Feature-BottomDataProperty-001/not-member-owl2-rl",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -3488,8 +3417,7 @@
           "id": "New-Feature-BottomObjectProperty-001/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -3502,8 +3430,7 @@
           "id": "New-Feature-BottomObjectProperty-001/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -3516,8 +3443,7 @@
           "id": "New-Feature-BottomObjectProperty-001/member-owl2-el",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -3530,8 +3456,7 @@
           "id": "New-Feature-BottomObjectProperty-001/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -3544,8 +3469,7 @@
           "id": "New-Feature-BottomObjectProperty-001/not-member-owl2-rl",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -3712,9 +3636,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -3728,9 +3650,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -3744,9 +3664,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -3760,9 +3678,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -3776,9 +3692,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -3873,8 +3787,7 @@
           "id": "New-Feature-DisjointDataProperties-001/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -3887,8 +3800,7 @@
           "id": "New-Feature-DisjointDataProperties-001/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -3901,8 +3813,7 @@
           "id": "New-Feature-DisjointDataProperties-001/not-member-owl2-el",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -3915,8 +3826,7 @@
           "id": "New-Feature-DisjointDataProperties-001/member-owl2-ql",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -3929,8 +3839,7 @@
           "id": "New-Feature-DisjointDataProperties-001/member-owl2-rl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -4101,9 +4010,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -4117,9 +4024,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -4133,9 +4038,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -4149,9 +4052,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -4165,9 +4066,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -4338,9 +4237,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -4354,9 +4251,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -4370,9 +4265,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -4386,9 +4279,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -4402,9 +4293,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -4575,9 +4464,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -4591,9 +4478,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -4607,9 +4492,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -4623,9 +4506,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -4639,9 +4520,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -4808,9 +4687,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -4824,9 +4701,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -4840,9 +4715,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -4856,9 +4729,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -4872,9 +4743,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -4968,8 +4837,7 @@
           "id": "New-Feature-IrreflexiveProperty-001/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -4982,8 +4850,7 @@
           "id": "New-Feature-IrreflexiveProperty-001/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -4996,8 +4863,7 @@
           "id": "New-Feature-IrreflexiveProperty-001/not-member-owl2-el",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -5010,8 +4876,7 @@
           "id": "New-Feature-IrreflexiveProperty-001/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -5024,8 +4889,7 @@
           "id": "New-Feature-IrreflexiveProperty-001/member-owl2-rl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -5194,9 +5058,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -5210,9 +5072,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -5226,9 +5086,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -5242,9 +5100,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -5258,9 +5114,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -5354,8 +5208,7 @@
           "id": "New-Feature-Keys-002/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -5368,8 +5221,7 @@
           "id": "New-Feature-Keys-002/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -5382,8 +5234,7 @@
           "id": "New-Feature-Keys-002/member-owl2-el",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -5396,8 +5247,7 @@
           "id": "New-Feature-Keys-002/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -5410,8 +5260,7 @@
           "id": "New-Feature-Keys-002/not-member-owl2-rl",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -5582,9 +5431,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -5598,9 +5445,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -5614,9 +5459,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -5630,9 +5473,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -5646,9 +5487,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -5819,9 +5658,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "nonconclusion",
-            "nonconclusion-fs"
+            "nonconclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -5835,9 +5672,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "nonconclusion",
-            "nonconclusion-fs"
+            "nonconclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -5851,9 +5686,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "nonconclusion",
-            "nonconclusion-fs"
+            "nonconclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -5867,9 +5700,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "nonconclusion",
-            "nonconclusion-fs"
+            "nonconclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -5883,9 +5714,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "nonconclusion",
-            "nonconclusion-fs"
+            "nonconclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -5980,8 +5809,7 @@
           "id": "New-Feature-Keys-005/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -5994,8 +5822,7 @@
           "id": "New-Feature-Keys-005/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -6008,8 +5835,7 @@
           "id": "New-Feature-Keys-005/member-owl2-el",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -6022,8 +5848,7 @@
           "id": "New-Feature-Keys-005/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -6036,8 +5861,7 @@
           "id": "New-Feature-Keys-005/member-owl2-rl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -6132,8 +5956,7 @@
           "id": "New-Feature-Keys-006/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -6146,8 +5969,7 @@
           "id": "New-Feature-Keys-006/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -6160,8 +5982,7 @@
           "id": "New-Feature-Keys-006/member-owl2-el",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -6174,8 +5995,7 @@
           "id": "New-Feature-Keys-006/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -6188,8 +6008,7 @@
           "id": "New-Feature-Keys-006/member-owl2-rl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -6362,9 +6181,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "nonconclusion",
-            "nonconclusion-fs"
+            "nonconclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -6378,9 +6195,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "nonconclusion",
-            "nonconclusion-fs"
+            "nonconclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -6394,9 +6209,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "nonconclusion",
-            "nonconclusion-fs"
+            "nonconclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -6410,9 +6223,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "nonconclusion",
-            "nonconclusion-fs"
+            "nonconclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -6426,9 +6237,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "nonconclusion",
-            "nonconclusion-fs"
+            "nonconclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -6523,8 +6332,7 @@
           "id": "New-Feature-NegativeDataPropertyAssertion-001/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -6537,8 +6345,7 @@
           "id": "New-Feature-NegativeDataPropertyAssertion-001/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -6551,8 +6358,7 @@
           "id": "New-Feature-NegativeDataPropertyAssertion-001/member-owl2-el",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -6565,8 +6371,7 @@
           "id": "New-Feature-NegativeDataPropertyAssertion-001/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -6579,8 +6384,7 @@
           "id": "New-Feature-NegativeDataPropertyAssertion-001/member-owl2-rl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -6675,8 +6479,7 @@
           "id": "New-Feature-NegativeObjectPropertyAssertion-001/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -6689,8 +6492,7 @@
           "id": "New-Feature-NegativeObjectPropertyAssertion-001/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -6703,8 +6505,7 @@
           "id": "New-Feature-NegativeObjectPropertyAssertion-001/member-owl2-el",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -6717,8 +6518,7 @@
           "id": "New-Feature-NegativeObjectPropertyAssertion-001/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -6731,8 +6531,7 @@
           "id": "New-Feature-NegativeObjectPropertyAssertion-001/member-owl2-rl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -6905,9 +6704,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -6921,9 +6718,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -6939,9 +6734,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -6957,9 +6750,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -6973,9 +6764,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -7460,9 +7249,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -7476,9 +7263,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -7492,9 +7277,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -7508,9 +7291,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -7524,9 +7305,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -7695,9 +7474,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -7711,9 +7488,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -7727,9 +7502,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -7743,9 +7516,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -7759,9 +7530,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -7854,8 +7623,7 @@
           "id": "New-Feature-Rational-001/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -7868,8 +7636,7 @@
           "id": "New-Feature-Rational-001/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -7882,8 +7649,7 @@
           "id": "New-Feature-Rational-001/not-member-owl2-el",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -7896,8 +7662,7 @@
           "id": "New-Feature-Rational-001/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -7910,8 +7675,7 @@
           "id": "New-Feature-Rational-001/not-member-owl2-rl",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -8006,8 +7770,7 @@
           "id": "New-Feature-Rational-002/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -8020,8 +7783,7 @@
           "id": "New-Feature-Rational-002/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -8036,8 +7798,7 @@
           "id": "New-Feature-Rational-002/not-member-owl2-el",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -8050,8 +7811,7 @@
           "id": "New-Feature-Rational-002/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -8064,8 +7824,7 @@
           "id": "New-Feature-Rational-002/not-member-owl2-rl",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -8160,8 +7919,7 @@
           "id": "New-Feature-Rational-003/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -8174,8 +7932,7 @@
           "id": "New-Feature-Rational-003/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -8190,8 +7947,7 @@
           "id": "New-Feature-Rational-003/not-member-owl2-el",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -8204,8 +7960,7 @@
           "id": "New-Feature-Rational-003/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -8218,8 +7973,7 @@
           "id": "New-Feature-Rational-003/not-member-owl2-rl",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -8392,9 +8146,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -8408,9 +8160,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -8424,9 +8174,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -8440,9 +8188,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -8456,9 +8202,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -8629,9 +8373,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -8645,9 +8387,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -8661,9 +8401,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -8677,9 +8415,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -8693,9 +8429,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -8864,9 +8598,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -8880,9 +8612,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -8896,9 +8626,7 @@
           "kind": "member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -8912,9 +8640,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -8928,9 +8654,7 @@
           "kind": "not-member",
           "documents": [
             "premise",
-            "premise-fs",
-            "conclusion",
-            "conclusion-fs"
+            "conclusion"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -9023,8 +8747,7 @@
           "id": "New-Feature-TopObjectProperty-001/member-owl2-full",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-full",
           "profiles": [
@@ -9037,8 +8760,7 @@
           "id": "New-Feature-TopObjectProperty-001/member-owl2-dl",
           "kind": "member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-dl",
           "profiles": [
@@ -9051,8 +8773,7 @@
           "id": "New-Feature-TopObjectProperty-001/not-member-owl2-el",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-el",
           "profiles": [
@@ -9065,8 +8786,7 @@
           "id": "New-Feature-TopObjectProperty-001/not-member-owl2-ql",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-ql",
           "profiles": [
@@ -9079,8 +8799,7 @@
           "id": "New-Feature-TopObjectProperty-001/not-member-owl2-rl",
           "kind": "not-member",
           "documents": [
-            "premise",
-            "premise-fs"
+            "premise"
           ],
           "profile": "owl2-rl",
           "profiles": [
@@ -48030,6 +47749,12 @@
       "class": "wrong-label",
       "reason": "The case is labelled RL, but it has a ReflexiveObjectProperty axiom, which OWL 2 RL does not have (Profiles, section 4.2.5).",
       "reference": "https://www.w3.org/TR/owl2-profiles/#Axioms_3"
+    },
+    {
+      "id": "standard-prefix-with-another-address",
+      "class": "wrong-file",
+      "reason": "The premise in Functional-Style Syntax declares owl:, rdf:, rdfs: and xsd: with the address http://example.org/. An ontology document \"MUST NOT declare a prefix name listed in Table 2\" (Structural Specification, section 3.7), and these four are in that table. A reader must refuse the document or use the standard addresses, and then it differs from the premise in RDF/XML.",
+      "reference": "https://www.w3.org/TR/owl2-syntax/#Functional-Style_Syntax"
     }
   ]
 }

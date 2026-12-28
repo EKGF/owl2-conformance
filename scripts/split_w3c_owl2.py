@@ -239,10 +239,12 @@ class Case:
             if len(same) > 1:
                 add(f"same-{role}", "same", {"documents": [d.name for d in same]},
                     [d.syntax.profile for d in same], [])
+        # A label is asked of the normative documents; `same` asks about the alternatives.
+        normative = [ds[0].name for ds in self.roles.values()] + [d.name for d in self.imported]
         for _, _, token in PROFILES:
             kind = "member" if self.labels[token] else "not-member"
             add(f"{kind}-{token}", kind,
-                {"documents": [d.name for d in originals], "profile": token}, [token], [])
+                {"documents": normative, "profile": token}, [token], [])
         return checks
 
     def choice(self, key: str, role: str) -> dict:

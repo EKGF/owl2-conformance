@@ -168,5 +168,15 @@
     "checks": [
       "New-Feature-ReflexiveProperty-001/member-owl2-rl"
     ]
+  },
+  {
+    "id": "standard-prefix-with-another-address",
+    "class": "wrong-file",
+    "reason": "The premise in Functional-Style Syntax declares owl:, rdf:, rdfs: and xsd: with the address http://example.org/. An ontology document \"MUST NOT declare a prefix name listed in Table 2\" (Structural Specification, section 3.7), and these four are in that table. A reader must refuse the document or use the standard addresses, and then it differs from the premise in RDF/XML.",
+    "reference": "https://www.w3.org/TR/owl2-syntax/#Functional-Style_Syntax",
+    "checks": [
+      "FS2RDF-no-builtin-prefixes-ar/read-premise-fs",
+      "FS2RDF-no-builtin-prefixes-ar/same-premise"
+    ]
   }
 ]

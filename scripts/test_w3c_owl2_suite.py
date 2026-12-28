@@ -183,6 +183,31 @@ class CountTests(unittest.TestCase):
         self.assertEqual(members, {"owl2-full": 355, "owl2-dl": 266, "owl2-el": 67,
                                    "owl2-ql": 45, "owl2-rl": 70})
 
+    def test_a_label_is_asked_of_the_normative_documents_only(self):
+        """One document for each role and each import: no alternative, no derived document."""
+        for case in CASES.values():
+            normative = [d["name"] for d in case["documents"]
+                         if not d["name"].endswith(("-fs", "-ttl"))]
+            for check in case["checks"]:
+                if check["kind"] in ("member", "not-member"):
+                    self.assertEqual(check["documents"], normative, check["id"])
+        self.assertEqual(CHECKS["New-Feature-Keys-007/member-owl2-dl"]["documents"],
+                         ["premise", "nonconclusion"])
+        self.assertEqual(CHECKS["WebOnt-imports-011/member-owl2-rl"]["documents"],
+                         ["premise", "conclusion", "import-1"])
+
+    def test_a_standard_prefix_has_another_address_only_where_an_erratum_says_so(self):
+        """Structural Specification, section 3.7: no document may declare these prefixes."""
+        standard = {"owl": "http://www.w3.org/2002/07/owl#",
+                    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+                    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+                    "xsd": "http://www.w3.org/2001/XMLSchema#"}
+        declared = re.compile(r"Prefix\(\s*(owl|rdf|rdfs|xsd):\s*=\s*<([^>]*)>")
+        found = {case["id"] for case in CASES.values() for d in case["documents"]
+                 if d["media_type"] == "text/owl-functional"
+                 for name, address in declared.findall(text(d)) if address != standard[name]}
+        self.assertEqual(found, {"FS2RDF-no-builtin-prefixes-ar"})
+
     def test_imports(self):
         found = {name: case["imports"] for name, case in CASES.items() if case["imports"]}
         address = "http://www.w3.org/2002/03owlt/"
@@ -221,6 +246,8 @@ class CountTests(unittest.TestCase):
         labels = Counter(c["profile"] for c in wrong if "profile" in c)
         self.assertEqual(labels, {"owl2-dl": 9, "owl2-el": 13, "owl2-ql": 7, "owl2-rl": 8})
         self.assertEqual({c["id"] for c in wrong if "profile" not in c}, {
+            "FS2RDF-no-builtin-prefixes-ar/read-premise-fs",
+            "FS2RDF-no-builtin-prefixes-ar/same-premise",
             "New-Feature-Keys-007/same-premise", "New-Feature-Keys-007/same-nonconclusion",
             "New-Feature-ObjectPropertyChain-001/same-conclusion",
             "New-Feature-Rational-002/same-premise", "New-Feature-Rational-003/same-premise"})
