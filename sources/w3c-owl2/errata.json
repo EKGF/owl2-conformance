@@ -1,0 +1,172 @@
+[
+  {
+    "id": "blank-node-typed-named-individual",
+    "class": "wrong-file",
+    "reason": "The premise types a blank node as owl:NamedIndividual. The mapping reads that type only for an IRI (Mapping to RDF Graphs, section 3.1.2, table 7), so the document is not an OWL 2 DL document.",
+    "reference": "https://www.w3.org/TR/owl2-mapping-to-rdf/#Parsing_of_the_Ontology_Header_and_Declarations",
+    "checks": [
+      "owl2-rl-anonymous-individual/member-owl2-dl",
+      "owl2-rl-anonymous-individual/member-owl2-rl"
+    ]
+  },
+  {
+    "id": "conclusion-without-declaration",
+    "class": "wrong-file",
+    "reason": "The conclusion in RDF/XML uses a property that only another document of the case declares. Each document is read on its own, so this one is not an OWL 2 DL document (Mapping to RDF Graphs, section 3.1.3).",
+    "reference": "https://www.w3.org/TR/owl2-mapping-to-rdf/#Analyzing_Declarations",
+    "checks": [
+      "New-Feature-ObjectPropertyChain-001/member-owl2-dl",
+      "New-Feature-ObjectPropertyChain-001/member-owl2-el",
+      "New-Feature-ObjectPropertyChain-001/member-owl2-rl",
+      "New-Feature-ObjectPropertyChain-001/same-conclusion",
+      "New-Feature-ObjectPropertyChain-BJP-003/member-owl2-dl",
+      "New-Feature-ObjectPropertyChain-BJP-003/member-owl2-el",
+      "New-Feature-ObjectPropertyChain-BJP-003/member-owl2-rl"
+    ]
+  },
+  {
+    "id": "el-allows-data-has-value",
+    "class": "wrong-label",
+    "reason": "The case is labelled as not EL, but OWL 2 EL has DataHasValue and FunctionalDataProperty (Profiles, sections 2.2.3 and 2.2.5).",
+    "reference": "https://www.w3.org/TR/owl2-profiles/#Class_Expressions",
+    "checks": [
+      "functionality-clash/not-member-owl2-el"
+    ]
+  },
+  {
+    "id": "el-allows-same-individual",
+    "class": "wrong-label",
+    "reason": "The case is labelled as not EL because of a SameIndividual axiom, but OWL 2 EL has that axiom (Profiles, sections 2.2.5 and 6.1).",
+    "reference": "https://www.w3.org/TR/owl2-profiles/#Axioms",
+    "checks": [
+      "WebOnt-I4.6-004/not-member-owl2-el"
+    ]
+  },
+  {
+    "id": "el-anonymous-individual",
+    "class": "wrong-label",
+    "reason": "The case is labelled EL, but it asserts something about an anonymous individual. OWL 2 EL does not support anonymous individuals (Profiles, section 2.2.1).",
+    "reference": "https://www.w3.org/TR/owl2-profiles/#Entities",
+    "checks": [
+      "WebOnt-I5.26-001/member-owl2-el",
+      "WebOnt-I5.26-002/member-owl2-el",
+      "WebOnt-Nothing-001/member-owl2-el",
+      "WebOnt-someValuesFrom-003/member-owl2-el",
+      "bnode2somevaluesfrom/member-owl2-el",
+      "somevaluesfrom2bnode/member-owl2-el"
+    ]
+  },
+  {
+    "id": "el-float",
+    "class": "wrong-label",
+    "reason": "The case is labelled EL, but it has values of the datatype xsd:float, which must not be used in OWL 2 EL (Profiles, section 2.2.1).",
+    "reference": "https://www.w3.org/TR/owl2-profiles/#Entities",
+    "checks": [
+      "Plus and Minus Zero are Distinct/member-owl2-el"
+    ]
+  },
+  {
+    "id": "el-ql-anonymous-annotation-subject",
+    "class": "wrong-label",
+    "reason": "The case is labelled EL and QL, but the subject of an annotation is an anonymous individual. The complete grammars of EL and QL (Profiles, sections 6.1 and 6.2) have no way to write one.",
+    "reference": "https://www.w3.org/TR/owl2-profiles/#Appendix:_Complete_Grammars_for_Profiles",
+    "checks": [
+      "WebOnt-backwardCompatibleWith-002/member-owl2-el",
+      "WebOnt-backwardCompatibleWith-002/member-owl2-ql"
+    ]
+  },
+  {
+    "id": "keys-007-extra-axiom",
+    "class": "wrong-file",
+    "reason": "The premise in Functional-Style Syntax has the axiom SubClassOf(:Man :Person). The premise in RDF/XML does not have it.",
+    "reference": "https://www.w3.org/TR/owl2-conformance/#Syntax_Translation_Tests",
+    "checks": [
+      "New-Feature-Keys-007/same-premise"
+    ]
+  },
+  {
+    "id": "keys-007-missing-declaration",
+    "class": "wrong-file",
+    "reason": "The non-conclusion in RDF/XML declares the class Man. The non-conclusion in Functional-Style Syntax does not.",
+    "reference": "https://www.w3.org/TR/owl2-conformance/#Syntax_Translation_Tests",
+    "checks": [
+      "New-Feature-Keys-007/same-nonconclusion"
+    ]
+  },
+  {
+    "id": "list-ends-in-namespace",
+    "class": "wrong-file",
+    "reason": "A list in the RDF/XML document ends in the address of the RDF namespace and not in rdf:nil, so it is not a list for the mapping (Mapping to RDF Graphs, section 3, table 3).",
+    "reference": "https://www.w3.org/TR/owl2-mapping-to-rdf/#Mapping_from_RDF_Graphs_to_the_Structural_Specification",
+    "checks": [
+      "New-Feature-Rational-002/member-owl2-dl",
+      "New-Feature-Rational-002/same-premise",
+      "New-Feature-Rational-003/member-owl2-dl",
+      "New-Feature-Rational-003/same-premise"
+    ]
+  },
+  {
+    "id": "no-ontology-header",
+    "class": "wrong-label",
+    "reason": "The case is labelled DL, and EL, QL and RL, but its RDF graphs have no owl:Ontology header. The mapping needs exactly one (Mapping to RDF Graphs, section 3.1.2).",
+    "reference": "https://www.w3.org/TR/owl2-mapping-to-rdf/#Parsing_of_the_Ontology_Header_and_Declarations",
+    "checks": [
+      "WebOnt-I5.5-005/member-owl2-dl",
+      "WebOnt-I5.5-005/member-owl2-el",
+      "WebOnt-I5.5-005/member-owl2-ql",
+      "WebOnt-I5.5-005/member-owl2-rl"
+    ]
+  },
+  {
+    "id": "one-of-without-class-type",
+    "class": "wrong-file",
+    "reason": "The premise has a blank node with owl:oneOf but without the type owl:Class, which is part of the pattern (Mapping to RDF Graphs, section 3.2.4, table 13), so the document is not an OWL 2 DL document.",
+    "reference": "https://www.w3.org/TR/owl2-mapping-to-rdf/#Parsing_of_Expressions",
+    "checks": [
+      "owl2-rl-valid-oneof/member-owl2-dl",
+      "owl2-rl-valid-oneof/member-owl2-rl"
+    ]
+  },
+  {
+    "id": "property-typing-of-owl-1",
+    "class": "wrong-label",
+    "reason": "The case is labelled as not DL, and so in no profile, because OWL 1 DL asked for an explicit owl:ObjectProperty type. OWL 2 adds that type to a property typed only as owl:SymmetricProperty or owl:InverseFunctionalProperty (Mapping to RDF Graphs, section 3.1.2, table 6).",
+    "reference": "https://www.w3.org/TR/owl2-mapping-to-rdf/#Parsing_of_the_Ontology_Header_and_Declarations",
+    "checks": [
+      "WebOnt-InverseFunctionalProperty-001/not-member-owl2-dl",
+      "WebOnt-SymmetricProperty-003/not-member-owl2-dl",
+      "WebOnt-SymmetricProperty-003/not-member-owl2-ql"
+    ]
+  },
+  {
+    "id": "ql-anonymous-individual",
+    "class": "wrong-label",
+    "reason": "The case is labelled QL, but it asserts something about an anonymous individual. OWL 2 QL does not support anonymous individuals (Profiles, section 3.2.1).",
+    "reference": "https://www.w3.org/TR/owl2-profiles/#Entities_2",
+    "checks": [
+      "WebOnt-I5.26-001/member-owl2-ql",
+      "WebOnt-I5.26-002/member-owl2-ql",
+      "WebOnt-Nothing-001/member-owl2-ql",
+      "WebOnt-description-logic-104/member-owl2-ql"
+    ]
+  },
+  {
+    "id": "rl-allows-data-restriction-in-assertion",
+    "class": "wrong-label",
+    "reason": "The case is labelled as not RL, but its class assertions use only DataAllValuesFrom, DataHasValue and ObjectComplementOf, in places where OWL 2 RL allows them (Profiles, sections 4.2.3 and 4.2.5).",
+    "reference": "https://www.w3.org/TR/owl2-profiles/#Class_Expressions_3",
+    "checks": [
+      "consistent-integer-filler/not-member-owl2-rl",
+      "inconsistent-integer-filler/not-member-owl2-rl"
+    ]
+  },
+  {
+    "id": "rl-reflexive-property",
+    "class": "wrong-label",
+    "reason": "The case is labelled RL, but it has a ReflexiveObjectProperty axiom, which OWL 2 RL does not have (Profiles, section 4.2.5).",
+    "reference": "https://www.w3.org/TR/owl2-profiles/#Axioms_3",
+    "checks": [
+      "New-Feature-ReflexiveProperty-001/member-owl2-rl"
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+# The checksums of these files are pinned: git must never change a line ending.
+/corpus/** -text
+/sources/** -text
+/suites/** -text

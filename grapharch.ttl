@@ -1,6 +1,7 @@
 @prefix ga: <https://ekgf.org/ontology/grapharch#> .
 
-# The pinned W3C corpus is test input, not documentation: keep it out of the
-# site's Data chapter. Everything else is the zero-configuration site.
+# The pinned W3C corpus, the suite split from it and the sources of that suite
+# are test input, not documentation: keep them out of the site's Data chapter.
+# Everything else is the zero-configuration site.
 <urn:legra-ai:owl2-conformance:site-overlay> a ga:SiteOverlay ;
-    ga:excludeSourcePath "corpus" .
+    ga:excludeSourcePath "corpus" , "sources" , "suites" .
