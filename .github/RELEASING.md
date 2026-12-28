@@ -19,7 +19,9 @@ release remains a draft until registry publication succeeds. No manual tagging
 or direct Cargo publishing replaces this workflow.
 
 The [comparison](workflows/comparison.yml) with other crates runs beside it. The
-published crate contains none of it, so a release does not wait for it.
+published crate contains none of it, so a release does not wait for it. It still
+has to be green before a pull request is merged. It also runs on main, after each
+merge and every day, and opens an issue there when it fails.
 
 ## No stored secrets
 
@@ -32,6 +34,10 @@ a token for 30 minutes. The crate's settings on crates.io name:
 | Repository name | `owl2-conformance` |
 | Workflow filename | `ci.yml` |
 | Environment | `crates-io` |
+
+The publish job has to upload within 25 minutes, before the token expires. If it
+fails, run the failed jobs of that run again before anything else is merged: they
+ask for a new token and finish the same version.
 
 Whoever renames the workflow, the environment or the repository has to change
 them there too. The environment `crates-io` admits only the branch main.
