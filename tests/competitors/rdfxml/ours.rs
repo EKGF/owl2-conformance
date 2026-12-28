@@ -9,7 +9,7 @@ use oxrdf::{
     Triple,
 };
 use rdf_structural_model as model;
-use rdf_xml_codec::{Config, Error, RdfXmlReader, Syntax, Writer, XmlLiteralMode};
+use rdf_xml_codec::{Config, Error, RdfXmlReader, Syntax, Writer};
 
 use super::implementation::{Implementation, Refusal};
 use super::suite::Edition;
@@ -43,11 +43,7 @@ impl Ours {
             Edition::Rdf11 => Syntax::Rdf11,
             Edition::Rdf12 => Syntax::Rdf12,
         };
-        Ok(
-            Config::new(Self::iri(SCOPE)?, Self::iri(base)?, Self::bound())
-                .with_syntax(syntax)
-                .with_xml_literals(XmlLiteralMode::ExclusiveCanonical),
-        )
+        Ok(Config::new(Self::iri(SCOPE)?, Self::iri(base)?, Self::bound()).with_syntax(syntax))
     }
 
     async fn collect(xml: &[u8], config: Config) -> Result<Graph, Refusal> {
