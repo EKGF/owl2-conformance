@@ -4,8 +4,8 @@
     python3 -I scripts/split_w3c_owl2.py --check    compare it with the archive, write nothing
 
 The archive stays as it is. Everything in the suite comes from the archive, its licence and
-sources/w3c-owl2 (README, notice, errata, derived documents), so the same input gives the
-same bytes.
+sources/w3c-owl2 (README, notice, errata, documents in Turtle), so the same input gives the
+same bytes. Each document that can be read also gets a version in N-Triples, by w3c_owl2_facts.py.
 """
 import argparse
 from dataclasses import dataclass, field
@@ -18,6 +18,10 @@ import sys
 import xml.etree.ElementTree as ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
+# `python3 -I` does not look beside this file for modules.
+sys.path.insert(0, str(ROOT / "scripts"))
+from w3c_owl2_facts import FactsError, Functional, RdfXml  # noqa: E402
+
 ARCHIVE = ROOT / "corpus/owl2-testcases-all.rdf"
 ARCHIVE_SHA256 = "6236dab71c2264903131042808e79e4aa41afab528f7cf6e633d2e3926b89b04"
 ARCHIVE_IRI = "https://www.w3.org/2009/11/owl-test/approved/all.rdf"
@@ -25,9 +29,11 @@ RETRIEVED = "2026-12-19"
 LICENCE_IRI = "https://www.w3.org/copyright/document-license-2023/"
 SOURCES = ROOT / "sources/w3c-owl2"
 SUITE = ROOT / "suites/w3c-owl2"
-# The derived documents were written by hand for inference-engine, in this commit.
-DERIVED_TOOL = "by hand, for https://github.com/legra-ai/inference-engine"
-DERIVED_VERSION = "545387f9092d035694df7e233949267e01694f82"
+# The documents in Turtle were written by hand for inference-engine, in this commit.
+BY_HAND = ("by hand, for https://github.com/legra-ai/inference-engine",
+           "545387f9092d035694df7e233949267e01694f82")
+# Raise the version when the script gives other bytes.
+BY_SCRIPT = ("owl2-conformance scripts/w3c_owl2_facts.py", "1")
 
 RDF = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"
 OWL = "{http://www.w3.org/2002/07/owl#}"
@@ -56,6 +62,7 @@ class Syntax:
 RDF_XML = Syntax("rdfXml", "", "rdf", "application/rdf+xml", "rdf11-xml")
 FUNCTIONAL = Syntax("fs", "-fs", "ofn", "text/owl-functional", "owl2-functional")
 TURTLE = Syntax("", "-ttl", "derived.ttl", "text/turtle", "rdf11-turtle")
+N_TRIPLES = Syntax("", "-nt", "derived.nt", "application/n-triples", "rdf11-n-triples")
 # Every OWL 2 tool must read RDF/XML (Conformance, section 2.1), so it comes first.
 ARCHIVE_SYNTAXES = (RDF_XML, FUNCTIONAL)
 NORMATIVE = {RDF_XML: "RDFXML", FUNCTIONAL: "FUNCTIONAL"}
@@ -119,9 +126,10 @@ class Document:
     name: str
     syntax: Syntax
     path: str
-    base: str
+    base: str | None
     content: bytes
     derived_from: str | None = None
+    made: tuple[str, str] | None = None
 
     @classmethod
     def original(cls, name: str, syntax: Syntax, stem: str, text: str,
@@ -144,9 +152,21 @@ class Document:
         root = ElementTree.fromstring(self.content)
         return [e.attrib[f"{RDF}resource"] for e in root.iter(f"{OWL}imports")]
 
+    def facts(self, folder: str) -> "Document":
+        """The RDF graph of an original document, in N-Triples."""
+        try:
+            graph = (RdfXml(self.content, self.base) if self.syntax is RDF_XML
+                     else Functional(self.content))
+        except FactsError as error:
+            raise SplitError(f"{self.path}: {error}") from error
+        return Document(f"{self.name}{N_TRIPLES.suffix}", N_TRIPLES,
+                        f"{folder}/{self.name}.{N_TRIPLES.extension}", None,
+                        graph.text().encode(), self.name, BY_SCRIPT)
+
     def index(self) -> dict:
         derived = self.derived_from and {
-            "document": self.derived_from, "tool": DERIVED_TOOL, "version": DERIVED_VERSION}
+            "document": self.derived_from, "part": None,  # Always the whole document.
+            "tool": self.made[0], "version": self.made[1]}
         return {"name": self.name, "path": self.path, "media_type": self.syntax.media_type,
                 "base": self.base, "declared_encoding": self.declared_encoding(),
                 "sha256": sha256(self.content), "derived_from": derived}
@@ -161,6 +181,7 @@ class Case:
     roles: dict[str, list[Document]] = field(default_factory=dict)
     imported: list[Document] = field(default_factory=list)
     addresses: dict[str, str] = field(default_factory=dict)
+    facts: dict[str, Document] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         self.name = self.node.one("identifier")
@@ -198,7 +219,7 @@ class Case:
             premise = self.roles["premise"][0]
             self.roles["premise"].append(Document(
                 f"premise{TURTLE.suffix}", TURTLE, f"{folder}/premise.{TURTLE.extension}",
-                premise.base, derived.pop(self.id), premise.name))
+                premise.base, derived.pop(self.id), premise.name, BY_HAND))
         for number, iri in enumerate(sorted(self.node.all("importedOntology")), 1):
             address = others[iri].one("importedOntologyIRI")
             text = others[iri].ontology(RDF_XML, "InputOntology")
@@ -220,7 +241,19 @@ class Case:
                 self.addresses[iri] = known[iri]
 
     def documents(self) -> list[Document]:
+        """The documents that the checks can name: all but those in N-Triples."""
         return [d for documents in self.roles.values() for d in documents] + self.imported
+
+    def add_facts(self, refused: set[str]) -> None:
+        """Each original in N-Triples too, unless it is wrong and a reader must refuse it."""
+        for document in self.documents():
+            if document.derived_from is None and f"{self.id}/read-{document.name}" not in refused:
+                self.facts[document.name] = document.facts(f"cases/{self.id}")
+
+    def files(self) -> list[Document]:
+        """All documents, those in N-Triples directly after their originals."""
+        return [d for document in self.documents()
+                for d in (document, self.facts.get(document.name)) if d]
 
     def checks(self) -> list[dict]:
         profiles, semantics = self.tokens(PROFILES), self.tokens(SEMANTICS)
@@ -228,8 +261,9 @@ class Case:
 
         def add(name: str, kind: str, fields: dict, profiles: list, semantics: list) -> None:
             checks.append({"id": f"{self.id}/{name}", "kind": kind, **fields,
-                           "profiles": profiles, "semantics": semantics, "errata": [],
-                           "corrected": None})
+                           "profiles": profiles, "semantics": semantics,
+                           "recognized_datatypes": None,  # OWL 2 fixes its datatypes itself.
+                           "errata": [], "corrected": None})
 
         for test_type, kind, goal in LOGIC:
             if test_type in self.types:
@@ -261,13 +295,13 @@ class Case:
         descriptions = [plain(text) for text in self.node.all("description")]
         return {"id": self.id, "name": self.name, "iri": self.node.iri,
                 "title": " ".join(descriptions) or self.name,
-                "origin": "w3c-approved", "documents": [d.index() for d in self.documents()],
-                "imports": [{"iri": iri, "document": self.addresses[iri]}
+                "origin": "w3c-approved", "documents": [d.index() for d in self.files()],
+                "imports": [{"iri": iri, "document": self.addresses[iri], "reason": None}
                             for iri in sorted(self.addresses)],
                 "checks": self.checks()}
 
 
-def read_cases(archive: bytes) -> list[Case]:
+def read_cases(archive: bytes, refused: set[str]) -> list[Case]:
     if sha256(archive) != ARCHIVE_SHA256:
         raise SplitError(f"the archive has SHA-256 {sha256(archive)}, not {ARCHIVE_SHA256}")
     elements = ElementTree.fromstring(archive)
@@ -283,6 +317,7 @@ def read_cases(archive: bytes) -> list[Case]:
              for node in map(Node, elements.iter(f"{TEST}TestCase"))]
     for case in cases:
         case.add_documents(others, derived)
+        case.add_facts(refused)
     if derived:
         raise SplitError(f"derived documents without a case: {sorted(derived)}")
     return sorted(cases, key=lambda case: case.id)
@@ -347,9 +382,11 @@ def licence() -> bytes:
 
 def build(archive: bytes) -> dict[str, bytes]:
     """All files of the suite by path."""
-    cases = read_cases(archive)
-    indexed = [case.index() for case in cases]
     errata = json.loads((SOURCES / "errata.json").read_text(encoding="utf-8"))
+    refused = {name for erratum in errata for name, corrected in erratum["checks"].items()
+               if corrected == "refuse"}
+    cases = read_cases(archive, refused)
+    indexed = [case.index() for case in cases]
     index = {
         "format": 1,
         "suite": {"id": "w3c-owl2-2009", "title": "Approved W3C test cases of OWL 2",
@@ -361,7 +398,7 @@ def build(archive: bytes) -> dict[str, bytes]:
              "NOTICE.txt": (SOURCES / "NOTICE.txt").read_bytes(), "LICENSE": licence(),
              "AUTHORS.txt": authors(cases).encode()}
     others = len(files)
-    documents = [document for case in cases for document in case.documents()]
+    documents = [document for case in cases for document in case.files()]
     files |= {document.path: document.content for document in documents}
     if len({path.lower() for path in files}) != len(documents) + others:
         raise SplitError("two files have the same path, or paths that differ only in case")

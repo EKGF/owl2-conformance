@@ -3,7 +3,8 @@
 W3C published its approved test cases of OWL 2 as one large file. This folder has the same
 355 cases with one file per document, and `index.json` with the questions about them.
 
-- `cases/` has the documents, with the exact text of W3C. Files that end in `.derived.ttl` are ours.
+- `cases/` has the documents, with the exact text of W3C. Files that end in `.derived.nt`
+  or `.derived.ttl` are ours.
 - `index.json` has the cases, their checks and the known mistakes in them (errata).
 - `NOTICE.txt`, `LICENSE` and `AUTHORS.txt` say who made the cases and what you may do with them.
 
@@ -14,6 +15,31 @@ and from `sources/w3c-owl2/`, and a test compares the result.
 
 The `id` of a case has only the characters `A-Z a-z 0-9 . _ -`. The `name` is the exact identifier
 that W3C gave. They differ for 11 cases, such as `one-two`, which W3C calls `one=two`.
+
+## Versions in N-Triples
+
+Most documents are in RDF/XML. So that a program can work with the facts without a reader for it, each document
+also has a version in N-Triples, such as `premise.derived.nt` for `premise.rdf`. In `index.json` it is named
+`premise-nt`, with `derived_from`. No check names it: the original is the document that counts.
+
+- 489 are made from RDF/XML and 77 from Functional-Style Syntax. Where a case has both, the second is
+  `premise-fs.derived.nt`. An empty file is right: 11 premises say nothing.
+- `FS2RDF-no-builtin-prefixes-ar/premise.ofn` has no such version, because it is wrong (see below).
+- They are made from the text of W3C as it is, so they have the same mistakes. The text of each literal stays as it
+  was written, such as `"-0"`, and the output is the same on every run.
+- `scripts/w3c_owl2_facts.py` makes them. All 566 are the same as what another reader makes, which shares no code with
+  this script. A job of the CI repeats this with rdflib for all but 18. Those are in Functional-Style Syntax,
+  which rdflib does not read, and have no other syntax beside them.
+
+Two rules matter for a reader of RDF/XML, because common programs get them wrong:
+
+- 37 premises, such as `WebOnt-description-logic-602`, have `rdf:datatype="/2001/XMLSchema#int"`. This is relative to the
+  base address ([RDF/XML, section 2.14](https://www.w3.org/TR/2004/REC-rdf-syntax-grammar-20040210/#section-Syntax-ID-xml-base)),
+  so the datatype is `xsd:int`.
+- Three premises, `WebOnt-miscellaneous-202` to `-204`, have XML in a literal. The RDF/XML of 2004, on which OWL 2 is based,
+  asks for Exclusive XML Canonicalization
+  ([section 7.2.17](https://www.w3.org/TR/2004/REC-rdf-syntax-grammar-20040210/#parseTypeLiteralPropertyElt)).
+  RDF 1.1 has another rule there, which gives other text for the same XML.
 
 ## What each check asks
 

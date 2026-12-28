@@ -1,0 +1,2 @@
+<http://www.example.org#c1> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.example.org#d2> .
+<http://www.example.org#d1> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.example.org#c2> .

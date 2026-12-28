@@ -1,0 +1,7 @@
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://example.org/p> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+_:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+_:b1 <http://www.w3.org/2002/07/owl#datatypeComplementOf> <http://www.w3.org/2001/XMLSchema#positiveInteger> .
+<http://example.org/p> <http://www.w3.org/2000/01/rdf-schema#range> _:b1 .
+<http://example.org/i> <http://example.org/p> "-1"^^<http://www.w3.org/2001/XMLSchema#negativeInteger> .
+<http://example.org/i> <http://example.org/p> "A string" .

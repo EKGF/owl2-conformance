@@ -1,0 +1,5 @@
+_:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://www.w3.org/2002/03owlt/SymmetricProperty/premises003#Ghent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Thing> .
+<http://www.w3.org/2002/03owlt/SymmetricProperty/premises003#Antwerp> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Thing> .
+<http://www.w3.org/2002/03owlt/SymmetricProperty/premises003#Ghent> <http://www.w3.org/2002/03owlt/SymmetricProperty/premises003#path> <http://www.w3.org/2002/03owlt/SymmetricProperty/premises003#Antwerp> .
+<http://www.w3.org/2002/03owlt/SymmetricProperty/premises003#path> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
