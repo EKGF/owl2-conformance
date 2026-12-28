@@ -228,8 +228,9 @@ class Case:
 
         def add(name: str, kind: str, fields: dict, profiles: list, semantics: list) -> None:
             checks.append({"id": f"{self.id}/{name}", "kind": kind, **fields,
-                           "profiles": profiles, "semantics": semantics, "errata": [],
-                           "corrected": None})
+                           "profiles": profiles, "semantics": semantics,
+                           "recognized_datatypes": None,  # OWL 2 fixes its datatypes itself.
+                           "errata": [], "corrected": None})
 
         for test_type, kind, goal in LOGIC:
             if test_type in self.types:

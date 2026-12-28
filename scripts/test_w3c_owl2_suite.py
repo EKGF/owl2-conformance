@@ -70,10 +70,18 @@ class SplitTests(unittest.TestCase):
             folder = Path(name)
             split.write(files, folder)
             (folder / "LICENSE").unlink()
-            (folder / "NOTICE.txt").write_text("other")
-            (folder / "cases/new.rdf").write_text("new")
+            (folder / "NOTICE.txt").write_text("other", encoding="utf-8")
+            (folder / "cases/new.rdf").write_text("new", encoding="utf-8")
             self.assertEqual(split.differences(files, folder), [
                 "missing: LICENSE", "left over: cases/new.rdf", "different: NOTICE.txt"])
+
+    def test_no_check_chooses_its_datatypes(self):
+        """OWL 2 fixes them, so the field is null. The format has it in every check."""
+        for case in CASES.values():
+            for check in case["checks"]:
+                self.assertIsNone(check["recognized_datatypes"], check["id"])
+                self.assertEqual(list(check)[-4:],
+                                 ["semantics", "recognized_datatypes", "errata", "corrected"])
 
     def test_another_archive_is_refused(self):
         with self.assertRaisesRegex(split.SplitError, "SHA-256"):
