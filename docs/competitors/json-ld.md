@@ -56,7 +56,7 @@ Run by `tests/competitors` on the same pinned W3C fixtures for every row.
 | sophia_jsonld | 0.10.0 | 336 / 346 | 16 / 16 | 100 / 106 | n/a | 49 / 54 | n/a |
 | oxixml-jsonld | 0.1.3 | 341 / 346 | 16 / 16 | 102 / 106 | 100 / 106 | 54 / 54 | n/a |
 | rdf-reader-jsonld | 0.5.0 | 295 / 346 | 16 / 16 | 97 / 106 | n/a | n/a | n/a |
-| jsonld | 0.31.0 | 340 / 346 | 16 / 16 | 106 / 106 | 106 / 106 | n/a | n/a |
+| jsonld | 0.32.0 | 340 / 346 | 16 / 16 | 106 / 106 | 106 / 106 | n/a | n/a |
 <!-- /compliance:jsonld -->
 
 ### Evidence
