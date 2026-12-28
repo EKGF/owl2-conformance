@@ -1,0 +1,39 @@
+W3C test cases of OWL 2, one file per document
+==============================================
+
+Original W3C document:
+    "OWL 2 Web Ontology Language, approved test cases"
+    https://www.w3.org/2009/11/owl-test/approved/all.rdf
+
+Copyright © 2009 World Wide Web Consortium.
+https://www.w3.org/copyright/document-license-2023/
+
+Copyright © 2023 W3C®. This software or document includes material copied
+from or derived from "OWL 2 Web Ontology Language, approved test cases",
+https://www.w3.org/2009/11/owl-test/approved/all.rdf
+
+Status: the original document carries no status section. The server gives
+its date as 18 November 2009.
+
+Portions of the original
+------------------------
+Each file in cases/ holds the exact text of one property of the original,
+except the files that end in ".derived.ttl". Do not change them. Where a test
+case is wrong, index.json records an erratum and the file stays as it is.
+
+Works derived from the original
+-------------------------------
+The files that end in ".derived.ttl" were written by this project. The
+original has these documents only in the Functional-Style Syntax. Each file has
+the same axioms in Turtle, as the OWL 2 Mapping to RDF Graphs writes them.
+They are not test cases of W3C.
+
+index.json was made from the labels of the original. The errata in it are
+the view of this project, not of W3C. AUTHORS.txt names the authors of the
+test cases, as the original does.
+
+This folder is offered to help with the implementation of OWL 2. It is not a
+technical specification, and it is not a test suite issued by W3C.
+
+The files in this folder are distributed under the W3C Document License. Its
+full text is in LICENSE.
