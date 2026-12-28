@@ -6,7 +6,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = [*sorted(ROOT.glob("*.md")), *sorted((ROOT / "docs").rglob("*.md"))]
-REPOSITORY_FILE = re.compile(r"https://github\.com/legra-ai/owl2-conformance/(?:blob|tree|raw)/\S*")
+REPOSITORY_FILE = re.compile(r"https://github\.com/(?:EKGF|legra-ai)/owl2-conformance/(?:blob|tree|raw)/\S*")
 LINKED = re.compile(r"<https?://[^>\s]+>|\]\(https?://[^)\s]+\)")
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
 FORMATS = {

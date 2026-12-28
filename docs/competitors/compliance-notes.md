@@ -7,7 +7,7 @@ permalink: /competitors/compliance-notes/
 
 # Compliance notes
 
-Per-case ids are in [competitors-failures.tsv](https://legra-ai.github.io/owl2-conformance/data/datasets/docs/competitors-failures.tsv/).
+Per-case ids are in [competitors-failures.tsv](https://ekgf.org/owl2-conformance/data/datasets/docs/competitors-failures.tsv/).
 
 - **N-Triples / N-Quads / Turtle / TriG:** oxttl and sophia_turtle match our
   codecs on RDF 1.1 and 1.2 (oxttl's 1.2 only because other dev-dependencies

@@ -1,7 +1,7 @@
 # Release policy
 
 Cargo is the version authority. The active [CI workflow](workflows/ci.yml)
-uses the shared Legra tested-main release writer and publisher.
+uses the shared tested-main release actions of `legra-ai/github-actions`.
 
 The first publishable Cargo version is 0.0.1. The shared planner preserves the
 current version when no release tag exists; it does not invent the initial
@@ -10,14 +10,34 @@ including features and breaking changes. Keep accurate Conventional Commit
 breaking markers. Minor and major releases require explicit owner approval of
 the exact version and scope in the release-approval environment.
 
-Preparation is read-only outside main. On main, the release writer selects the
-revision and Cargo version; CI tests that revision, including the freshly
-extracted Cargo package (`scripts/test_package.py`). Only after those checks
-pass may the publisher tag that same revision and publish the same crate
-version. The GitHub release remains a draft until registry publication
-succeeds. No manual tagging or direct Cargo publishing replaces this workflow.
+Preparation is read-only outside main. On main it writes the version commit
+through GitHub's API with the token of the run, so GitHub signs that commit.
+The same run then tests that revision, including the freshly extracted Cargo
+package (`scripts/test_package.py`). Only after those checks pass may the
+publisher tag that same revision and publish the same crate version. The GitHub
+release remains a draft until registry publication succeeds. No manual tagging
+or direct Cargo publishing replaces this workflow.
 
-Required standard organization secrets are CRATES_IO_TOKEN,
-RELEASE_WRITER_APP_ID and RELEASE_WRITER_APP_KEY, selected for this repository.
-Their values are never copied into source or logs. The release-writer App must
-also cover this repository.
+The [comparison](workflows/comparison.yml) with other crates runs beside it. The
+published crate contains none of it, so a release does not wait for it.
+
+## No stored secrets
+
+crates.io trusts this repository (trusted publishing) and gives each publish job
+a token for 30 minutes. The crate's settings on crates.io name:
+
+| Field | Value |
+| --- | --- |
+| Repository owner | `EKGF` |
+| Repository name | `owl2-conformance` |
+| Workflow filename | `ci.yml` |
+| Environment | `crates-io` |
+
+Whoever renames the workflow, the environment or the repository has to change
+them there too. The environment `crates-io` admits only the branch main.
+
+## One published crate
+
+This repository publishes `owl2-conformance` and nothing else. The version is
+that of the `Cargo.toml` at the root. Other members of the workspace have
+`publish = false`.

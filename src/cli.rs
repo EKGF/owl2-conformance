@@ -31,7 +31,7 @@ https://www.w3.org/2009/11/owl-test/approved/all.rdf, compiled in unmodified.
 
 The report counts, for each check, how many test cases pass, fail, are a
 documented erratum of the test case, are undecided or are blocked. Results,
-errata and the checks are explained at https://legra-ai.github.io/owl2-conformance/
+errata and the checks are explained at https://ekgf.org/owl2-conformance/
 
 `bench` compares parsing speed with horned-owl. It is compiled only with the
 Cargo feature `bench`: cargo install owl2-conformance --features bench

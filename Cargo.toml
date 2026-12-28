@@ -4,9 +4,9 @@ version = "0.0.7"
 edition = "2024"
 rust-version = "1.99.1"
 description = "Runs the approved W3C OWL 2 test cases against the Legra OWL 2 codecs, RDF mapping and profile validator, and reports the results"
-repository = "https://github.com/legra-ai/owl2-conformance"
-homepage = "https://legra-ai.github.io/owl2-conformance/"
-documentation = "https://legra-ai.github.io/owl2-conformance/"
+repository = "https://github.com/EKGF/owl2-conformance"
+homepage = "https://ekgf.org/owl2-conformance/"
+documentation = "https://ekgf.org/owl2-conformance/"
 # The harness is Apache-2.0 (LICENSE). The package and the binary also hold
 # W3C's archive of the approved OWL 2 test cases, unmodified, under the W3C
 # Document License, which SPDX does not list: its text and the required

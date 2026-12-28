@@ -57,14 +57,14 @@ Each format page has, in order:
 ### Regenerating the compliance tables
 
 ```sh
-# one checkout per codec repository, at the commits pinned in .github/workflows/ci.yml
+# one checkout per codec repository, at the commits pinned in .github/workflows/comparison.yml
 OWL2_FIXTURES=<dir> cargo test --release --test competitors -- --write   # regenerate
 OWL2_FIXTURES=<dir> cargo test --release --test competitors              # check (CI)
 ```
 
 The CI job `competitor-compliance` checks out the five codec repositories at
 pinned commits, runs the harness and fails when the committed tables or
-[`competitors-failures.tsv`](https://legra-ai.github.io/owl2-conformance/data/datasets/docs/competitors-failures.tsv/) (every failed case id) are
+[`competitors-failures.tsv`](https://ekgf.org/owl2-conformance/data/datasets/docs/competitors-failures.tsv/) (every failed case id) are
 stale, in whichever format page they are. Competitors are development dependencies only. The Version column is the
 version in `Cargo.lock`; our own rows run the crate versions pinned in
 `Cargo.toml`, which may trail the latest published release (identity tables).
