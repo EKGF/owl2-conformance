@@ -50,13 +50,13 @@ Run by `tests/competitors` on the same pinned W3C fixtures for every row.
 <!-- compliance:jsonld -->
 | Implementation | Version | toRdf positive evaluation | toRdf positive syntax | toRdf negative evaluation (rejected) | toRdf negative evaluation (exact error code) | fromRdf round trip | fromRdf round trip (indexed writer, list cell types folded) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **rdf-jsonld-codec** (ours) | 0.0.4 | 346 / 346 | 16 / 16 | 106 / 106 | 106 / 106 | 53 / 54 | 54 / 54 |
+| **rdf-jsonld-codec** (ours) | 0.0.50 | 346 / 346 | 16 / 16 | 106 / 106 | 106 / 106 | 53 / 54 | 54 / 54 |
 | oxjsonld | 0.2.8 | 326 / 346 | 16 / 16 | 102 / 106 | 100 / 106 | 47 / 54 | n/a |
 | json-ld | 0.23.0 | 334 / 346 | 16 / 16 | 100 / 106 | n/a | 0 / 54 | n/a |
 | sophia_jsonld | 0.10.0 | 336 / 346 | 16 / 16 | 100 / 106 | n/a | 49 / 54 | n/a |
 | oxixml-jsonld | 0.1.3 | 341 / 346 | 16 / 16 | 102 / 106 | 100 / 106 | 54 / 54 | n/a |
 | rdf-reader-jsonld | 0.5.0 | 295 / 346 | 16 / 16 | 97 / 106 | n/a | n/a | n/a |
-| jsonld | 0.30.1 | 340 / 346 | 16 / 16 | 106 / 106 | 106 / 106 | n/a | n/a |
+| jsonld | 0.31.0 | 340 / 346 | 16 / 16 | 106 / 106 | 106 / 106 | n/a | n/a |
 <!-- /compliance:jsonld -->
 
 ### Evidence

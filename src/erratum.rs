@@ -7,9 +7,11 @@ use std::fmt;
 /// A known, documented reason a check cannot pass.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum Erratum {
-    /// The 2009 test documents redeclare a standard prefix (`xsd:`, `owl:`,
-    /// `rdf:`, `rdfs:`), which OWL 2 Structural Specification (2012) §3.7
-    /// forbids: "it MUST NOT declare a prefix name listed in Table 2".
+    /// A 2009 test document gives the standard prefixes (`xsd:`, `owl:`,
+    /// `rdf:`, `rdfs:`) another namespace, which OWL 2 Structural
+    /// Specification (2012) §3.7 forbids: "it MUST NOT declare a prefix name
+    /// listed in Table 2". Declaring one with its own namespace changes
+    /// nothing, and the reader allows it.
     StandardPrefixRedeclared,
     /// Manchester Syntax has no form for a subclass axiom whose subclass is
     /// a class expression (a general class axiom).

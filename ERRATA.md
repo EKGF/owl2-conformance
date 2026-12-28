@@ -11,15 +11,23 @@ input itself (`src/erratum.rs`), never by suppressing a failure message.
 
 ## Test cases that contradict the 2012 Recommendations
 
-### Standard prefixes redeclared (36 Functional-Style documents)
+### A standard prefix with another namespace (1 Functional-Style document)
 
 [OWL 2 Structural Specification (Second Edition) §3.7](https://www.w3.org/TR/owl2-syntax/#Functional-Style_Syntax)
 says an ontology document "MUST NOT declare a prefix name listed in Table 2"
-(`rdf:`, `rdfs:`, `xsd:`, `owl:`). The 2009 test documents still contain, for
-example, `Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)`. owl-functional-codec
-follows the Recommendation and refuses these documents with
-`ReadError::PrefixDeclaration`. Detection: the document has a `Prefix(` whose
-name is one of the four standard prefixes.
+(`rdf:`, `rdfs:`, `xsd:`, `owl:`). 36 of the 78 Functional-Style documents of
+2009 do so.
+
+- 35 of them give the prefix the namespace that it has anyway, for example
+  `Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)`. That changes no name, and
+  the OWL API writes such lines too, so owl-functional-codec reads these
+  documents. They pass.
+- The premise of `FS2RDF-no-builtin-prefixes-ar` gives all four another
+  namespace: `Prefix(xsd:=<http://example.org/>)`. The codec refuses it with
+  `ReadError::StandardPrefixNamespace`. This is the erratum.
+
+Detection: the reader refused the document, and it has a `Prefix(` whose name is
+one of the four standard prefixes.
 
 ### Profile labels that contradict the Profiles grammar
 
@@ -93,9 +101,9 @@ not affected.
 
 The RDF/XML conclusion of `New-Feature-ObjectPropertyChain-001` is
 `:Stewie :hasAunt :Carol` without declaring `:hasAunt`, which its
-Functional-Style conclusion declares. The RDF/XML conclusions of
-`New-Feature-ObjectPropertyChain-BJP-003` and `Chain2trans` use a property
-that only their premise declares. OWL 2 Conformance parses each ontology of a
+Functional-Style conclusion declares. The RDF/XML conclusion of
+`New-Feature-ObjectPropertyChain-BJP-003` uses `:p`, which only its premise
+declares. OWL 2 Conformance parses each ontology of a
 test on its own, and the reverse mapping can only type a property from a
 declaration (Mapping §3.1.3), so these graphs alone are not OWL 2 DL although
 the cases are labelled DL. Detection: the graph's refused roots all map once
@@ -153,9 +161,10 @@ named class in its `Class:` frame, and class and (negative) property
 assertions about a named individual in its `Individual:` frame. Checks (b) and
 (c) therefore compare a Manchester rendering with the original ontology plus
 the declarations of exactly those frame entities (`src/manchester_frames.rs`).
-Any other extra declaration, or any other difference, still fails. The two
-Manchester (b) errata are the `New-Feature-Keys-007` errata of its Functional
-source, reproduced.
+Any other extra declaration, or any other difference, still fails. Of the
+three Manchester (b) errata two are the `New-Feature-Keys-007` errata of its
+Functional source, reproduced. The third is the premise of
+`Inconsistent-integer-filler`, which has a general class axiom (next section).
 
 ### Manchester Syntax has no general class axioms
 
