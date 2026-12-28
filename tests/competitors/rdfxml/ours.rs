@@ -200,13 +200,16 @@ impl Implementation for Ours {
         runtime.block_on(Self::collect(xml, config))
     }
 
-    fn write(&self, graph: &Graph) -> Result<Vec<u8>, String> {
+    fn write(&self, graph: &Graph, edition: Edition) -> Result<Vec<u8>, String> {
         let triples = graph
             .iter()
             .map(|triple| Self::to_model(&triple.into_owned()))
             .collect::<Result<Vec<_>, _>>()?;
         Self::runtime()?.block_on(async {
-            let mut writer = Writer::new(Vec::new(), Self::bound());
+            let mut writer = match edition {
+                Edition::Rdf11 => Writer::new(Vec::new(), Self::bound()),
+                Edition::Rdf12 => Writer::new_rdf12(Vec::new(), Self::bound()),
+            };
             for triple in &triples {
                 writer
                     .write(triple)

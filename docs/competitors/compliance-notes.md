@@ -23,8 +23,8 @@ Per-case ids are in [competitors-failures.tsv](https://legra-ai.github.io/owl2-c
 - **RDF/XML:** oxrdfxml and sophia_xml (a wrapper) fail only the four
   exclusive-canonical XML literal cases; rio_xml and oxixml-rdfxml have no RDF 1.2;
   rdf-reader-rdfxml has no base-IRI setting (relative IRIs rejected); rdftk_io
-  accepts all 40 negatives and panics on 9 cases. Our writer refuses triple terms
-  and directional literals (RDF 1.2 round trip 3/29), a known gap.
+  accepts all 40 negatives and panics on 9 cases. Our writer has one mode for
+  each RDF version, and each suite is written in the mode of its version.
 - **RDFa:** cases are decided by the pinned SPARQL ASK queries. graph-rdfa-processor
   emits unparsable N-Triples (literal subjects, raw newlines), parsed leniently
   line by line; it and rudof_rdfa read HTML text only (XML and inlist columns n/a).

@@ -69,7 +69,7 @@ impl Implementation for RioXml {
         collected.finish()
     }
 
-    fn write(&self, graph: &Graph) -> Result<Vec<u8>, String> {
+    fn write(&self, graph: &Graph, _edition: Edition) -> Result<Vec<u8>, String> {
         let mut formatter = rio_xml::RdfXmlFormatter::new(Vec::new()).map_err(|e| e.to_string())?;
         for triple in graph {
             let triple = triple.into_owned();

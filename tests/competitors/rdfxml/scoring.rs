@@ -111,7 +111,7 @@ impl Scores {
     ) -> Verdict {
         let (graph, base, edition) = (expected.clone(), case.base.clone(), suite.edition);
         let outcome = Bounded::run(move || {
-            let document = implementation.write(&graph)?;
+            let document = implementation.write(&graph, edition)?;
             implementation
                 .read(&document, &base, edition)
                 .map_err(|refusal| format!("read back {refusal}"))
