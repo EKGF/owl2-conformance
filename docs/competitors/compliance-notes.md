@@ -51,8 +51,9 @@ Per-case ids are in [competitors-failures.tsv](https://legra-ai.github.io/owl2-c
 - **OWL syntaxes:** the corpus has Functional (78) and RDF/XML (486) renderings
   only; the OWL/XML and Manchester parse columns therefore use documents our
   writers produce from the Functional ontologies, so our own parse cell there is
-  n/a and covered by the writer round trip. horned-owl accepts the 36 Functional
-  documents our codec reports as the standard-prefix-redeclaration erratum, so its
+  n/a and covered by the writer round trip. horned-owl also accepts the
+  one Functional document that gives the standard prefixes another namespace,
+  which our codec refuses ([erratum](../../ERRATA.md)), so its
   parse is more lenient than the specification; its round trips fail on
   one-operand `ObjectIntersectionOf` collapse and extra `Declaration` axioms; its
   RDF/XML reader rejects the 22 `Rdfbased-sem-eqdis-*` cases with `ValidityError`.

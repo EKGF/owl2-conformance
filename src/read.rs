@@ -104,7 +104,7 @@ impl PropertyRoles {
 
 impl Syntax {
     /// Read one complete document of this syntax from `source`.
-    pub(crate) async fn read<R: AsyncRead + Unpin>(
+    pub(crate) async fn read<R: AsyncRead + Unpin + Send>(
         self,
         source: R,
         scope: &DocumentScope,
@@ -138,7 +138,7 @@ pub(crate) fn failure(error: impl std::fmt::Debug) -> ReadFailure {
     ReadFailure(format!("{error:?}"))
 }
 
-async fn read_functional<R: AsyncRead + Unpin>(
+async fn read_functional<R: AsyncRead + Unpin + Send>(
     source: R,
     scope: &DocumentScope,
 ) -> Result<ParsedOntology, ReadFailure> {

@@ -108,7 +108,6 @@ impl Ours {
         let options = ReadOptions {
             form: InputForm::General,
             processing_mode: mode(case.mode),
-            scope: iri("urn:w3c:tordf")?,
             base: Some(iri(&case.base)?),
             max_bytes: LIMIT,
             max_quads: LIMIT,
@@ -121,6 +120,7 @@ impl Ours {
             expand_context,
             produce_generalized_rdf: case.generalized,
             limits: ReadLimits::default(),
+            ..ReadOptions::new(iri("urn:w3c:tordf")?)
         };
         let mut reader = JsonLdReader::with_resolver(bytes, options, resolver).map_err(failure)?;
         let mut dataset = Dataset::default();

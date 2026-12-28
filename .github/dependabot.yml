@@ -12,14 +12,10 @@ updates:
       exclude:
         - async-fs-io
         - datalog-structural-model
-        - iri-namespace
-        - iri-rfc3987
+        - 'iri-*'
         - memory-budget
         - 'owl-*'
-        - 'rdf-*-codec'
-        - rdf-reasoning
-        - rdf-structural-model
-        - rdf-winnow
+        - 'rdf-*'
         - rhusky
         - sort-governor
         - xml-input
@@ -34,6 +30,22 @@ updates:
       - dependency-name: rdf-model
       - dependency-name: rdf-types
     groups:
+      # Dependabot leaves 0.0.x out of `compatible`. On their own our codecs stop
+      # at the last version that fits the other crates in the lock file, so they
+      # move together with the crates that they build on.
+      own-crates:
+        applies-to: version-updates
+        patterns:
+          - async-fs-io
+          - datalog-structural-model
+          - 'iri-*'
+          - memory-budget
+          - 'owl-*'
+          - 'rdf-*'
+          - rhusky
+          - sort-governor
+          - xml-input
+          - xsd-datatypes
       compatible:
         update-types: [minor, patch]
         patterns: ['*']

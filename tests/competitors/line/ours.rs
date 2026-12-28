@@ -231,7 +231,7 @@ impl Implementation for OurLine {
         };
         match runtime.block_on(read_lines(doc)) {
             Ok(quads) => Parsed::Graph(quads),
-            Err(LineError::Syntax) => Parsed::Rejected("syntax".to_owned()),
+            Err(LineError::Syntax(_)) => Parsed::Rejected("syntax".to_owned()),
             Err(other) => Parsed::Failed(other.to_string()),
         }
     }
