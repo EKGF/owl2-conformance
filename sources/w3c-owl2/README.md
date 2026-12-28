@@ -75,7 +75,7 @@ is right. It is null if no kind is, for example when two documents that should b
 
 W3C labels 149 entailment checks for the RDF-Based Semantics: 140 `entails` and 9 `not-entails`. All of them
 have been examined, and each has a program or an argument in the folder `sources/w3c-owl2/evidence` of the
-[repository](https://github.com/legra-ai/owl2-conformance).
+[repository](https://github.com/EKGF/owl2-conformance).
 
 | What W3C says | Right | Wrong |
 | --- | --- | --- |

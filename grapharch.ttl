@@ -3,5 +3,5 @@
 # The pinned W3C corpus, the suite split from it and the sources of that suite
 # are test input, not documentation: keep them out of the site's Data chapter.
 # Everything else is the zero-configuration site.
-<urn:legra-ai:owl2-conformance:site-overlay> a ga:SiteOverlay ;
+<urn:ekgf:owl2-conformance:site-overlay> a ga:SiteOverlay ;
     ga:excludeSourcePath "corpus" , "sources" , "suites" .
