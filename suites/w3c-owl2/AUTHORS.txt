@@ -1,14 +1,14 @@
 The authors of the test cases, as the archive of W3C names them.
 
-Consistent Datatype restrictions with Different Types: Birte Glimm
-Consistent owl:real range with DataOneOf: Birte Glimm
+Consistent-Datatype-restrictions-with-Different-Types (Consistent Datatype restrictions with Different Types): Birte Glimm
 Consistent-but-all-unsat: Uli
 Consistent-dateTime: Birte Glimm
-Contradicting datatype Restrictions: Birte Glimm
+Consistent-owl-real-range-with-DataOneOf (Consistent owl:real range with DataOneOf): Birte Glimm
+Contradicting-datatype-Restrictions (Contradicting datatype Restrictions): Birte Glimm
 Contradicting-dateTime-restrictions: Birte Glimm
 Datatype-DataComplementOf-001: Mike Smith
 Datatype-Float-Discrete-001: Michael Smith
-Different types in Datatype Restrictions and Complement: Birte Glimm
+Different-types-in-Datatype-Restrictions-and-Complement (Different types in Datatype Restrictions and Complement): Birte Glimm
 DisjointClasses-001: Mike Smith
 DisjointClasses-002: Mike Smith
 DisjointClasses-003: Mike Smith
@@ -16,10 +16,10 @@ FS2RDF-different-individuals-2-ar: Alan Ruttenberg
 FS2RDF-different-individuals-3-ar: Alan Ruttenberg
 FS2RDF-no-builtin-prefixes-ar: Alan Ruttenberg
 FS2RDF-same-individual-2-ar: Alan Ruttenberg
-Inconsistent Byte Filler: Birte Glimm
-Inconsistent Data Complement with the Restrictions: Birte Glimm
-Inconsistent Disjoint Dataproperties: Birte Glimm
-Minus Infinity is not in owl:real: Birte Glimm
+Inconsistent-Byte-Filler (Inconsistent Byte Filler): Birte Glimm
+Inconsistent-Data-Complement-with-the-Restrictions (Inconsistent Data Complement with the Restrictions): Birte Glimm
+Inconsistent-Disjoint-Dataproperties (Inconsistent Disjoint Dataproperties): Birte Glimm
+Minus-Infinity-is-not-in-owl-real (Minus Infinity is not in owl:real): Birte Glimm
 New-Feature-AnnotationAnnotations-001: Mike Smith
 New-Feature-AsymmetricProperty-001: Mike Smith
 New-Feature-AxiomAnnotations-001: Mike Smith
@@ -53,8 +53,8 @@ New-Feature-ReflexiveProperty-001: Mike Smith
 New-Feature-SelfRestriction-001: Mike Smith
 New-Feature-SelfRestriction-002: Mike Smith
 New-Feature-TopObjectProperty-001: Mike Smith
-Plus and Minus Zero Integer: Birte Glimm
-Plus and Minus Zero are Distinct: Birte Glimm
+Plus-and-Minus-Zero-Integer (Plus and Minus Zero Integer): Birte Glimm
+Plus-and-Minus-Zero-are-Distinct (Plus and Minus Zero are Distinct): Birte Glimm
 Qualified-cardinality-boolean: Evren Sirin
 WebOnt-AnnotationProperty-002: Jeremy J. Carroll
 WebOnt-AnnotationProperty-003: Jeremy J. Carroll
@@ -252,7 +252,7 @@ datatype-restriction-min-max-inconsistency: Birte Glimm
 functionality-clash: Birte Glimm
 inconsistent-integer-filler: Birte Glimm
 inconsistent_datatypes: Birte Glimm
-one=two: Alan Ruttenberg
+one-two (one=two): Alan Ruttenberg
 owl2-rl-anonymous-individual: Zhe Wu
 owl2-rl-invalid-leftside-allvaluesfrom: Zhe Wu
 owl2-rl-invalid-leftside-maxcard: Zhe Wu

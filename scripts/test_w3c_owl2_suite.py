@@ -14,7 +14,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 SUITE = ROOT / "suites/w3c-owl2"
 LOGIC = ("consistent", "inconsistent", "entails", "not-entails")
-TOP = {"index.json", "NOTICE.txt", "LICENSE", "AUTHORS.txt"}
+TOP = {"index.json", "README.md", "NOTICE.txt", "LICENSE", "AUTHORS.txt"}
 
 # `python3 -I` does not look beside this file for modules.
 sys.dont_write_bytecode = True
@@ -90,9 +90,17 @@ class SplitTests(unittest.TestCase):
             rebuild(ARCHIVE.replace(address, address + b"other-"))
 
     def test_an_erratum_for_an_unknown_check_is_refused(self):
-        erratum = {"id": "x", "class": "wrong-label", "checks": ["no/check"]}
+        erratum = {"id": "x", "class": "wrong-label", "checks": {"no/check": None}}
         with self.assertRaisesRegex(split.SplitError, "unknown check no/check"):
             split.add_errata([], [erratum])
+
+    def test_a_correction_that_cannot_be_right_is_refused(self):
+        for kind, corrected in (("member", "member"), ("member", "refuse"), ("same", "member"),
+                                ("entails", "not-member")):
+            check = {"id": "a/b", "kind": kind, "errata": [], "corrected": None}
+            erratum = {"id": "x", "class": "wrong-label", "checks": {"a/b": corrected}}
+            with self.assertRaisesRegex(split.SplitError, "cannot be right"):
+                split.add_errata([{"checks": [check]}], [erratum])
 
 
 class ContentTests(unittest.TestCase):
@@ -122,7 +130,8 @@ class ContentTests(unittest.TestCase):
 
     def test_the_archive_is_the_one_that_the_index_names(self):
         named = INDEX["suite"]["archive"]
-        archive = (SUITE / named["path"]).read_bytes()
+        self.assertEqual(named.keys(), {"file", "sha256"})
+        archive = (ROOT / "corpus" / named["file"]).read_bytes()
         self.assertEqual(hashlib.sha256(archive).hexdigest(), named["sha256"])
 
     def test_ids_are_unique_and_sorted(self):
@@ -131,6 +140,16 @@ class ContentTests(unittest.TestCase):
         checks = [check["id"] for case in INDEX["cases"] for check in case["checks"]]
         for names in (ids, checks, [erratum["id"] for erratum in INDEX["errata"]]):
             self.assertEqual(len({name.lower() for name in names}), len(names))
+
+    def test_the_id_is_a_safe_form_of_the_name_that_w3c_gave(self):
+        given = re.findall(r"<test:identifier [^>]*>(.*?)</test:identifier>", ARCHIVE.decode())
+        self.assertEqual(sorted(map(html.unescape, given)),
+                         sorted(case["name"] for case in CASES.values()))
+        for case in CASES.values():
+            self.assertRegex(case["id"], r"\A[A-Za-z0-9_][A-Za-z0-9._-]{0,119}\Z")
+            self.assertEqual(case["id"], re.sub(r"[^A-Za-z0-9._-]+", "-", case["name"]))
+        changed = [case["id"] for case in CASES.values() if case["id"] != case["name"]]
+        self.assertEqual(len(changed), 11)
 
     def test_every_name_in_a_case_is_one_of_its_documents(self):
         for case in CASES.values():
@@ -196,17 +215,25 @@ class CountTests(unittest.TestCase):
         self.assertEqual(CHECKS["WebOnt-imports-011/member-owl2-rl"]["documents"],
                          ["premise", "conclusion", "import-1"])
 
-    def test_a_standard_prefix_has_another_address_only_where_an_erratum_says_so(self):
-        """Structural Specification, section 3.7: no document may declare these prefixes."""
+    def test_the_readme_lists_every_document_that_repeats_a_standard_prefix(self):
+        """Structural Specification, section 3.7: to the letter, none may declare them."""
         standard = {"owl": "http://www.w3.org/2002/07/owl#",
                     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
                     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
                     "xsd": "http://www.w3.org/2001/XMLSchema#"}
         declared = re.compile(r"Prefix\(\s*(owl|rdf|rdfs|xsd):\s*=\s*<([^>]*)>")
-        found = {case["id"] for case in CASES.values() for d in case["documents"]
-                 if d["media_type"] == "text/owl-functional"
-                 for name, address in declared.findall(text(d)) if address != standard[name]}
-        self.assertEqual(found, {"FS2RDF-no-builtin-prefixes-ar"})
+        repeated, changed = {}, set()
+        for document in (d for case in CASES.values() for d in case["documents"]):
+            found = dict(declared.findall(text(document)))
+            path = document["path"].removeprefix("cases/")
+            if any(address != standard[name] for name, address in found.items()):
+                changed.add(path)
+            elif found:
+                repeated[path] = ", ".join(f"`{name}:`" for name in sorted(found))
+        self.assertEqual(changed, {"FS2RDF-no-builtin-prefixes-ar/premise.ofn"})
+        self.assertEqual(len(repeated), 35)
+        readme = (SUITE / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(dict(re.findall(r"(?m)^\| `(\S+\.ofn)` \| (.*) \|$", readme)), repeated)
 
     def test_imports(self):
         found = {name: case["imports"] for name, case in CASES.items() if case["imports"]}
@@ -237,8 +264,17 @@ class CountTests(unittest.TestCase):
         derived = {case["id"]: d["derived_from"]["document"] for case in CASES.values()
                    for d in case["documents"] if d["derived_from"]}
         self.assertEqual(derived, dict.fromkeys(
-            ("Plus and Minus Zero are Distinct", "functionality-clash", "string-integer-clash"),
+            ("Plus-and-Minus-Zero-are-Distinct", "functionality-clash", "string-integer-clash"),
             "premise"))
+
+    def test_corrections(self):
+        opposite = {"member": "not-member", "not-member": "member", "read": "refuse",
+                    "same": None}
+        for check in CHECKS.values():
+            right = opposite[check["kind"]] if check["errata"] else None
+            self.assertEqual(check["corrected"], right, check["id"])
+        self.assertEqual(Counter(c["corrected"] for c in CHECKS.values() if c["errata"]),
+                         {"not-member": 30, "member": 7, "refuse": 1, None: 6})
 
     def test_errata(self):
         """The numbers of ERRATA.md and of the table of profile verdicts in REPORT.md."""

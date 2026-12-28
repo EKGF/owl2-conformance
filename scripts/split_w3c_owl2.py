@@ -4,7 +4,8 @@
     python3 -I scripts/split_w3c_owl2.py --check    compare it with the archive, write nothing
 
 The archive stays as it is. Everything in the suite comes from the archive, its licence and
-sources/w3c-owl2 (notice, errata, derived documents), so the same input gives the same bytes.
+sources/w3c-owl2 (README, notice, errata, derived documents), so the same input gives the
+same bytes.
 """
 import argparse
 from dataclasses import dataclass, field
@@ -65,6 +66,8 @@ ROLES = {"premise": "PremiseOntology", "conclusion": "ConclusionOntology",
 LOGIC = (("ConsistencyTest", "consistent", None), ("InconsistencyTest", "inconsistent", None),
          ("PositiveEntailmentTest", "entails", "conclusion"),
          ("NegativeEntailmentTest", "not-entails", "nonconclusion"))
+# The kind that is right where a check is wrong. No kind says that two documents differ.
+CORRECTED = {"member": "not-member", "not-member": "member", "read": "refuse", "same": None}
 # Property and value of a label, and its token in conformance-profiles.
 PROFILES = (("species", "FULL", "owl2-full"), ("species", "DL", "owl2-dl"),
             ("profile", "EL", "owl2-el"), ("profile", "QL", "owl2-ql"),
@@ -158,8 +161,8 @@ class Case:
     addresses: dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
-        self.id = self.node.one("identifier")
-        self.slug = re.sub(r"[^A-Za-z0-9._-]+", "-", self.id)
+        self.name = self.node.one("identifier")
+        self.id = re.sub(r"[^A-Za-z0-9._-]+", "-", self.name)
         if self.node.one("status") != f"{TEST_IRI}Approved":
             raise SplitError(f"{self.id} is not approved")
         self.types = {t.removeprefix(TEST_IRI) for t in self.node.properties[f"{RDF}type"]}
@@ -177,7 +180,7 @@ class Case:
         return [token for _, _, token in labels if self.labels[token]]
 
     def add_documents(self, others: dict[str, Node], derived: dict[str, bytes]) -> None:
-        folder = f"cases/{self.slug}"
+        folder = f"cases/{self.id}"
         normative = {iri.removeprefix(TEST_IRI) for iri in self.node.all("normativeSyntax")}
         for role, suffix in ROLES.items():
             texts = {s: self.node.ontology(s, suffix) for s in ARCHIVE_SYNTAXES}
@@ -189,11 +192,11 @@ class Case:
                     raise SplitError(f"{self.id}: the {role} in {syntax.prefix} is not normative")
                 self.roles.setdefault(role, []).append(
                     Document.original(name, syntax, f"{folder}/{role}", texts[syntax]))
-        if self.slug in derived:
+        if self.id in derived:
             premise = self.roles["premise"][0]
             self.roles["premise"].append(Document(
                 f"premise{TURTLE.suffix}", TURTLE, f"{folder}/premise.{TURTLE.extension}",
-                premise.base, derived.pop(self.slug), premise.name))
+                premise.base, derived.pop(self.id), premise.name))
         for number, iri in enumerate(sorted(self.node.all("importedOntology")), 1):
             address = others[iri].one("importedOntologyIRI")
             text = others[iri].ontology(RDF_XML, "InputOntology")
@@ -223,7 +226,8 @@ class Case:
 
         def add(name: str, kind: str, fields: dict, profiles: list, semantics: list) -> None:
             checks.append({"id": f"{self.id}/{name}", "kind": kind, **fields,
-                           "profiles": profiles, "semantics": semantics, "errata": []})
+                           "profiles": profiles, "semantics": semantics, "errata": [],
+                           "corrected": None})
 
         for test_type, kind, goal in LOGIC:
             if test_type in self.types:
@@ -253,7 +257,8 @@ class Case:
 
     def index(self) -> dict:
         descriptions = [plain(text) for text in self.node.all("description")]
-        return {"id": self.id, "iri": self.node.iri, "title": " ".join(descriptions) or self.id,
+        return {"id": self.id, "name": self.name, "iri": self.node.iri,
+                "title": " ".join(descriptions) or self.name,
                 "origin": "w3c-approved", "documents": [d.index() for d in self.documents()],
                 "imports": [{"iri": iri, "document": self.addresses[iri]}
                             for iri in sorted(self.addresses)],
@@ -282,20 +287,31 @@ def read_cases(archive: bytes) -> list[Case]:
 
 
 def add_errata(cases: list[dict], errata: list[dict]) -> list[dict]:
-    """Give each check its errata; an erratum that names an unknown check is refused."""
+    """Give each check its errata, and the kind that is right instead.
+
+    An erratum that names an unknown check, or a kind that cannot be right, is refused.
+    """
     checks = {check["id"]: check for case in cases for check in case["checks"]}
     for erratum in errata:
-        for name in erratum["checks"]:
+        for name, corrected in erratum["checks"].items():
             if name not in checks:
                 raise SplitError(f"the erratum {erratum['id']} names the unknown check {name}")
-            checks[name]["errata"].append(erratum["id"])
+            check = checks[name]
+            if corrected not in (None, CORRECTED.get(check["kind"])):
+                raise SplitError(f"{name} is {check['kind']}, so {corrected} cannot be right")
+            if check["errata"] and check["corrected"] != corrected:
+                raise SplitError(f"the errata of {name} do not agree on what is right")
+            check["errata"].append(erratum["id"])
+            check["corrected"] = corrected
     return [{key: erratum[key] for key in ("id", "class", "reason", "reference")}
             for erratum in sorted(errata, key=lambda erratum: erratum["id"])]
 
 
 def authors(cases: list[Case]) -> str:
     lines = ["The authors of the test cases, as the archive of W3C names them.", ""]
-    lines += [f"{case.id}: {', '.join(case.node.all('creator'))}" for case in cases]
+    for case in cases:
+        name = "" if case.name == case.id else f" ({case.name})"
+        lines.append(f"{case.id}{name}: {', '.join(case.node.all('creator'))}")
     return "\n".join(lines) + "\n"
 
 
@@ -316,15 +332,16 @@ def build(archive: bytes) -> dict[str, bytes]:
         "format": 1,
         "suite": {"id": "w3c-owl2-2009", "title": "Approved W3C test cases of OWL 2",
                   "source": ARCHIVE_IRI, "retrieved": RETRIEVED, "licence": LICENCE_IRI,
-                  "archive": {"path": "../../corpus/owl2-testcases-all.rdf",
-                              "sha256": ARCHIVE_SHA256}},
+                  "archive": {"file": ARCHIVE.name, "sha256": ARCHIVE_SHA256}},
         "cases": indexed, "errata": add_errata(indexed, errata)}
     files = {"index.json": (json.dumps(index, indent=2, ensure_ascii=False) + "\n").encode(),
+             "README.md": (SOURCES / "README.md").read_bytes(),
              "NOTICE.txt": (SOURCES / "NOTICE.txt").read_bytes(), "LICENSE": licence(),
              "AUTHORS.txt": authors(cases).encode()}
+    others = len(files)
     documents = [document for case in cases for document in case.documents()]
     files |= {document.path: document.content for document in documents}
-    if len({path.lower() for path in files}) != len(documents) + 4:
+    if len({path.lower() for path in files}) != len(documents) + others:
         raise SplitError("two files have the same path, or paths that differ only in case")
     if len({case.id.lower() for case in cases}) != len(cases):
         raise SplitError("two cases have the same id, or ids that differ only in case")
