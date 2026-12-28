@@ -37,10 +37,16 @@ def text(document: dict) -> str:
     return (SUITE / document["path"]).read_bytes().decode("utf-8")
 
 
+def logic_checks(*wanted: str) -> list[dict]:
+    """The logic checks that have all these profiles and semantics."""
+    return [check for check in CHECKS.values() if check["kind"] in LOGIC
+            and set(wanted) <= {*check["profiles"], *check["semantics"]}]
+
+
 def logic(*wanted: str) -> Counter:
-    """Logic checks by kind, of the checks that have all these profiles and semantics."""
-    return Counter(check["kind"] for check in CHECKS.values() if check["kind"] in LOGIC
-                   and set(wanted) <= {*check["profiles"], *check["semantics"]})
+    """The same by kind, as W3C counts them: a check that was split by semantics counts once."""
+    return Counter(kind for _, kind in {(check["id"].partition("/")[0], check["kind"])
+                                        for check in logic_checks(*wanted)})
 
 
 def rebuild(archive: bytes) -> dict[str, bytes]:
@@ -93,6 +99,14 @@ class SplitTests(unittest.TestCase):
         erratum = {"id": "x", "class": "wrong-label", "checks": {"no/check": None}}
         with self.assertRaisesRegex(split.SplitError, "unknown check no/check"):
             split.add_errata([], [erratum])
+
+    def test_an_erratum_for_a_semantics_that_the_check_does_not_have_is_refused(self):
+        check = {"id": "a/b", "kind": "entails", "semantics": ["owl2-direct-semantics"],
+                 "errata": [], "corrected": None}
+        erratum = {"id": "x", "class": "wrong-label", "semantics": "owl2-rdf-based-semantics",
+                   "checks": {"a/b": "not-entails"}}
+        with self.assertRaisesRegex(split.SplitError, "cannot be split"):
+            split.add_errata([{"checks": [check]}], [erratum])
 
     def test_a_correction_that_cannot_be_right_is_refused(self):
         for kind, corrected in (("member", "member"), ("member", "refuse"), ("same", "member"),
@@ -187,7 +201,29 @@ class CountTests(unittest.TestCase):
             found = logic(*wanted)
             self.assertEqual(tuple(found[kind] for kind in LOGIC), counts, wanted)
         self.assertEqual(logic().total(), 507)
-        self.assertEqual(logic("owl2-rl", "owl2-rdf-based-semantics").total(), 98)
+        self.assertEqual(len(logic_checks()), 514)
+        self.assertEqual(len(CHECKS), 2913)
+        for_rl = logic_checks("owl2-rl", "owl2-rdf-based-semantics")
+        self.assertEqual(len(for_rl), 98)
+        self.assertEqual(sum(bool(check["errata"]) for check in for_rl), 7)
+
+    def test_checks_that_are_split_by_semantics(self):
+        halves = {name.removesuffix("-rdf-based") for name in CHECKS
+                  if name.endswith("/entails-rdf-based")}
+        self.assertEqual(halves, {f"{case}/entails" for case in (
+            "DisjointClasses-001", "DisjointClasses-003", "New-Feature-ObjectQCR-002",
+            "New-Feature-DisjointObjectProperties-002", "New-Feature-DisjointDataProperties-002",
+            "WebOnt-I5.26-010", "WebOnt-I5.5-005")})
+        for name in halves:
+            direct, rdf_based = CHECKS[name], CHECKS[f"{name}-rdf-based"]
+            self.assertEqual(direct["semantics"], ["owl2-direct-semantics"])
+            self.assertEqual(rdf_based["semantics"], ["owl2-rdf-based-semantics"])
+            self.assertEqual(rdf_based["errata"], ["class-or-list-need-not-exist"])
+            own = {"id", "semantics", "errata", "corrected"}
+            self.assertEqual({key: direct[key] for key in direct.keys() - own},
+                             {key: rdf_based[key] for key in rdf_based.keys() - own})
+            header = ["no-ontology-header"] if name == "WebOnt-I5.5-005/entails" else []
+            self.assertEqual((direct["errata"], direct["corrected"]), (header, None))
 
     def test_cases_for_rl_with_the_rdf_based_semantics(self):
         wanted = {"owl2-rl", "owl2-rdf-based-semantics"}
@@ -269,19 +305,22 @@ class CountTests(unittest.TestCase):
 
     def test_corrections(self):
         opposite = {"member": "not-member", "not-member": "member", "read": "refuse",
-                    "same": None}
+                    "same": None, "entails": "not-entails"}
         for check in CHECKS.values():
             right = opposite[check["kind"]] if check["errata"] else None
+            if check["id"] == "WebOnt-I5.5-005/entails":
+                right = None  # Without a header, nobody can say what the Direct Semantics gives.
             self.assertEqual(check["corrected"], right, check["id"])
         self.assertEqual(Counter(c["corrected"] for c in CHECKS.values() if c["errata"]),
-                         {"not-member": 30, "member": 7, "refuse": 1, None: 6})
+                         {"not-member": 30, "member": 7, "not-entails": 7, "refuse": 1, None: 7})
 
     def test_errata(self):
         """The numbers of ERRATA.md and of the table of profile verdicts in REPORT.md."""
         wrong = [check for check in CHECKS.values() if check["errata"]]
         labels = Counter(c["profile"] for c in wrong if "profile" in c)
         self.assertEqual(labels, {"owl2-dl": 9, "owl2-el": 13, "owl2-ql": 7, "owl2-rl": 8})
-        self.assertEqual({c["id"] for c in wrong if "profile" not in c}, {
+        self.assertEqual({c["id"] for c in wrong if "profile" not in c
+                          and c["kind"] != "entails"}, {
             "FS2RDF-no-builtin-prefixes-ar/read-premise-fs",
             "FS2RDF-no-builtin-prefixes-ar/same-premise",
             "New-Feature-Keys-007/same-premise", "New-Feature-Keys-007/same-nonconclusion",

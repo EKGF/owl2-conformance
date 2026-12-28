@@ -67,7 +67,9 @@ LOGIC = (("ConsistencyTest", "consistent", None), ("InconsistencyTest", "inconsi
          ("PositiveEntailmentTest", "entails", "conclusion"),
          ("NegativeEntailmentTest", "not-entails", "nonconclusion"))
 # The kind that is right where a check is wrong. No kind says that two documents differ.
-CORRECTED = {"member": "not-member", "not-member": "member", "read": "refuse", "same": None}
+CORRECTED = {"consistent": "inconsistent", "inconsistent": "consistent", "entails": "not-entails",
+             "not-entails": "entails", "member": "not-member", "not-member": "member",
+             "read": "refuse", "same": None}
 # Property and value of a label, and its token in conformance-profiles.
 PROFILES = (("species", "FULL", "owl2-full"), ("species", "DL", "owl2-dl"),
             ("profile", "EL", "owl2-el"), ("profile", "QL", "owl2-ql"),
@@ -286,17 +288,37 @@ def read_cases(archive: bytes) -> list[Case]:
     return sorted(cases, key=lambda case: case.id)
 
 
+def split_check(case: dict, check: dict, semantics: str) -> dict:
+    """The half of a check for one semantics. The check itself keeps the other semantics."""
+    if semantics not in check["semantics"] or len(check["semantics"]) < 2:
+        raise SplitError(f"{check['id']} cannot be split for {semantics}")
+    check["semantics"] = [other for other in check["semantics"] if other != semantics]
+    suffix = semantics.removeprefix("owl2-").removesuffix("-semantics")
+    half = {**check, "id": f"{check['id']}-{suffix}", "semantics": [semantics], "errata": []}
+    case["checks"].insert(case["checks"].index(check) + 1, half)
+    return half
+
+
 def add_errata(cases: list[dict], errata: list[dict]) -> list[dict]:
     """Give each check its errata, and the kind that is right instead.
 
-    An erratum that names an unknown check, or a kind that cannot be right, is refused.
+    An erratum that names a semantics is about that semantics only, so its checks are split first.
+    All others name a check as it is after that. An erratum that names an unknown check, or a kind
+    that cannot be right, is refused.
     """
-    checks = {check["id"]: check for case in cases for check in case["checks"]}
-    for erratum in errata:
+    checks = {check["id"]: (case, check) for case in cases for check in case["checks"]}
+
+    def find(name: str, erratum: dict) -> tuple[dict, dict]:
+        if name not in checks:
+            raise SplitError(f"the erratum {erratum['id']} names the unknown check {name}")
+        return checks[name]
+
+    for erratum in sorted(errata, key=lambda erratum: "semantics" not in erratum):
         for name, corrected in erratum["checks"].items():
-            if name not in checks:
-                raise SplitError(f"the erratum {erratum['id']} names the unknown check {name}")
-            check = checks[name]
+            case, check = find(name, erratum)
+            if "semantics" in erratum:
+                check = split_check(case, check, erratum["semantics"])
+                checks[check["id"]] = case, check
             if corrected not in (None, CORRECTED.get(check["kind"])):
                 raise SplitError(f"{name} is {check['kind']}, so {corrected} cannot be right")
             if check["errata"] and check["corrected"] != corrected:

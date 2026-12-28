@@ -31,6 +31,10 @@ label holds if it holds for each of them, so `not-member` means that at least on
 the profile. An imported document is listed because it is part of the ontology that imports it. It is
 not judged alone. Documents in a second syntax are not listed: `same` asks about those.
 
+**`profiles` are labels of the documents.** For a logic check they say in which profiles W3C puts the
+documents of the case. They do not depend on `semantics`, which says under which semantics the
+question is asked. When a check is split by semantics, both halves keep the same `profiles`.
+
 W3C states or denies each label for every case. None is missing, so nothing was guessed.
 
 ## Errata
@@ -38,6 +42,26 @@ W3C states or denies each label for every case. None is missing, so nothing was 
 W3C's files stay as they are, also where they are wrong. A check with a known mistake names an
 erratum, with the reason and a link to the specification. `corrected` is the kind of check that
 is right. It is null if no kind is, for example when two documents that should be the same are not.
+
+### Seven conclusions that do not follow under the RDF-Based Semantics
+
+W3C labels these cases as entailments under both semantics of OWL 2:
+`DisjointClasses-001`, `DisjointClasses-003`, `New-Feature-DisjointDataProperties-002`,
+`New-Feature-DisjointObjectProperties-002`, `New-Feature-ObjectQCR-002`, `WebOnt-I5.26-010` and
+`WebOnt-I5.5-005`.
+
+They follow under the Direct Semantics. Under the RDF-Based Semantics they do not. So each of them has two
+checks: `entails` for the Direct Semantics, and `entails-rdf-based`, which has an erratum with `not-entails` as
+the right answer. This contradicts approved tests of W3C, so please check it yourself. The folder
+`sources/w3c-owl2/evidence` of the
+[repository](https://github.com/legra-ai/owl2-conformance) has the explanation, with the
+sections of the specification, and a program that shows it in a few seconds.
+
+`WebOnt-I5.5-005/entails` has an erratum of its own: its documents have no ontology header, so strictly the Direct
+Semantics does not cover them.
+
+**Still open:** other cases also have a class expression or a list in their conclusion. They are being examined.
+Until that is done, no erratum for such a case does not mean that its label was found to be right.
 
 ## Standard prefixes: two readings of the specification
 

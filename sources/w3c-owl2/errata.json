@@ -10,6 +10,22 @@
     }
   },
   {
+    "id": "class-or-list-need-not-exist",
+    "class": "wrong-label",
+    "semantics": "owl2-rdf-based-semantics",
+    "reason": "The conclusion says that a certain class, restriction or list exists. Under the RDF-Based Semantics these are things in the universe, and the premise does not make this one exist (RDF-Based Semantics, sections 7.1 and 8). So the conclusion does not follow, although the case is labelled RDF-BASED. It does follow under the Direct Semantics.",
+    "reference": "https://www.w3.org/TR/owl2-rdf-based-semantics/#Example_on_Semantic_Differences",
+    "checks": {
+      "DisjointClasses-001/entails": "not-entails",
+      "DisjointClasses-003/entails": "not-entails",
+      "New-Feature-DisjointDataProperties-002/entails": "not-entails",
+      "New-Feature-DisjointObjectProperties-002/entails": "not-entails",
+      "New-Feature-ObjectQCR-002/entails": "not-entails",
+      "WebOnt-I5.26-010/entails": "not-entails",
+      "WebOnt-I5.5-005/entails": "not-entails"
+    }
+  },
+  {
     "id": "conclusion-without-declaration",
     "class": "wrong-file",
     "reason": "The conclusion in RDF/XML uses a property that only another document of the case declares. Each document is read on its own, so this one is not an OWL 2 DL document (Mapping to RDF Graphs, section 3.1.3).",
@@ -108,9 +124,10 @@
   {
     "id": "no-ontology-header",
     "class": "wrong-label",
-    "reason": "The case is labelled DL, and EL, QL and RL, but its RDF graphs have no owl:Ontology header. The mapping needs exactly one (Mapping to RDF Graphs, section 3.1.2).",
+    "reason": "The case is labelled DL, and EL, QL and RL, but its RDF graphs have no owl:Ontology header. The mapping needs exactly one (Mapping to RDF Graphs, section 3.1.2). So they are not OWL 2 DL documents, and strictly the Direct Semantics, which is defined for those only, says nothing about them.",
     "reference": "https://www.w3.org/TR/owl2-mapping-to-rdf/#Parsing_of_the_Ontology_Header_and_Declarations",
     "checks": {
+      "WebOnt-I5.5-005/entails": null,
       "WebOnt-I5.5-005/member-owl2-dl": "not-member",
       "WebOnt-I5.5-005/member-owl2-el": "not-member",
       "WebOnt-I5.5-005/member-owl2-ql": "not-member",

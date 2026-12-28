@@ -114,6 +114,7 @@ jobs:
       - run: python3 scripts/test_documentation.py
       - run: python3 scripts/test_grapharch_pages.py
       - run: python3 -I scripts/test_w3c_owl2_suite.py
+      - run: python3 -I scripts/test_w3c_owl2_evidence.py
       - run: cargo clippy --locked --bins -- -D warnings
       - run: cargo clippy --locked --bins --features bench -- -D warnings
       - name: Verify the corpus pin
