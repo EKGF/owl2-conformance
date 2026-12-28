@@ -201,29 +201,50 @@ class CountTests(unittest.TestCase):
             found = logic(*wanted)
             self.assertEqual(tuple(found[kind] for kind in LOGIC), counts, wanted)
         self.assertEqual(logic().total(), 507)
-        self.assertEqual(len(logic_checks()), 514)
-        self.assertEqual(len(CHECKS), 2913)
+        self.assertEqual(len(logic_checks()), 685)
+        self.assertEqual(len(CHECKS), 3084)
+        found = Counter(check["kind"] for check in logic_checks())
+        self.assertEqual(tuple(found[kind] for kind in LOGIC), (304, 139, 233, 9))
         for_rl = logic_checks("owl2-rl", "owl2-rdf-based-semantics")
         self.assertEqual(len(for_rl), 98)
         self.assertEqual(sum(bool(check["errata"]) for check in for_rl), 7)
 
     def test_checks_that_are_split_by_semantics(self):
-        halves = {name.removesuffix("-rdf-based") for name in CHECKS
-                  if name.endswith("/entails-rdf-based")}
-        self.assertEqual(halves, {f"{case}/entails" for case in (
-            "DisjointClasses-001", "DisjointClasses-003", "New-Feature-ObjectQCR-002",
-            "New-Feature-DisjointObjectProperties-002", "New-Feature-DisjointDataProperties-002",
-            "WebOnt-I5.26-010", "WebOnt-I5.5-005")})
-        for name in halves:
-            direct, rdf_based = CHECKS[name], CHECKS[f"{name}-rdf-based"]
-            self.assertEqual(direct["semantics"], ["owl2-direct-semantics"])
-            self.assertEqual(rdf_based["semantics"], ["owl2-rdf-based-semantics"])
-            self.assertEqual(rdf_based["errata"], ["class-or-list-need-not-exist"])
-            own = {"id", "semantics", "errata", "corrected"}
-            self.assertEqual({key: direct[key] for key in direct.keys() - own},
-                             {key: rdf_based[key] for key in rdf_based.keys() - own})
-            header = ["no-ontology-header"] if name == "WebOnt-I5.5-005/entails" else []
-            self.assertEqual((direct["errata"], direct["corrected"]), (header, None))
+        """Two errata are about one semantics. The half with the mistake has the new id."""
+        direct, rdf_based = "owl2-direct-semantics", "owl2-rdf-based-semantics"
+        for suffix, own, erratum, count in (
+                ("-rdf-based", rdf_based, "class-or-list-need-not-exist", 24),
+                ("-direct", direct, "no-ontology-header-for-direct-semantics", 154)):
+            halves = [name for name in CHECKS if name.endswith(suffix)
+                      and CHECKS[name]["kind"] in LOGIC]
+            self.assertEqual(halves, [c["id"] for c in CHECKS.values() if erratum in c["errata"]])
+            self.assertEqual(len(halves), count)
+            for name in halves:
+                half, other = CHECKS[name], CHECKS[name.removesuffix(suffix)]
+                self.assertEqual((half["semantics"], half["errata"]), ([own], [erratum]))
+                self.assertEqual(other["semantics"], [rdf_based if own == direct else direct])
+                differ = {"id", "semantics", "errata", "corrected"}
+                self.assertEqual({key: half[key] for key in half.keys() - differ},
+                                 {key: other[key] for key in other.keys() - differ})
+                self.assertEqual(other["errata"], ["no-ontology-header"]
+                                 if name == "WebOnt-I5.5-005/entails-rdf-based" else [])
+
+    def test_every_case_without_a_header_has_an_erratum_for_the_direct_semantics(self):
+        """Mapping to RDF Graphs, section 3.1.2: each pattern has a triple with owl:Ontology."""
+        header = re.compile(r"owl:Ontology\b(?!Property)|owl#Ontology\b(?!Property)|<Ontology\b")
+        without = {name for name, case in CASES.items() if any(
+            document["media_type"] == "application/rdf+xml" and not header.search(text(document))
+            for document in case["documents"])}
+        named = {name for name in CASES if name.startswith("rdfbased-sem-")}
+        self.assertEqual(len(named), 87)
+        self.assertEqual(without, named | {"WebOnt-I5.5-005"})
+        for case in (CASES[name] for name in without):
+            for check in case["checks"]:
+                if check["kind"] in LOGIC and "owl2-direct-semantics" in check["semantics"]:
+                    self.assertEqual(len(check["errata"]), 1, check["id"])
+                    self.assertTrue(check["errata"][0].startswith("no-ontology-header"))
+        for name in named:
+            self.assertIn(f"{name}/not-member-owl2-dl", CHECKS)
 
     def test_cases_for_rl_with_the_rdf_based_semantics(self):
         wanted = {"owl2-rl", "owl2-rdf-based-semantics"}
@@ -305,14 +326,14 @@ class CountTests(unittest.TestCase):
 
     def test_corrections(self):
         opposite = {"member": "not-member", "not-member": "member", "read": "refuse",
-                    "same": None, "entails": "not-entails"}
+                    "same": None, "entails": "not-entails"} | dict.fromkeys(LOGIC[:2])
         for check in CHECKS.values():
             right = opposite[check["kind"]] if check["errata"] else None
-            if check["id"] == "WebOnt-I5.5-005/entails":
+            if check["kind"] in LOGIC and "owl2-direct-semantics" in check["semantics"]:
                 right = None  # Without a header, nobody can say what the Direct Semantics gives.
             self.assertEqual(check["corrected"], right, check["id"])
         self.assertEqual(Counter(c["corrected"] for c in CHECKS.values() if c["errata"]),
-                         {"not-member": 30, "member": 7, "not-entails": 7, "refuse": 1, None: 7})
+                         {"not-member": 30, "member": 7, "not-entails": 24, "refuse": 1, None: 161})
 
     def test_errata(self):
         """The numbers of ERRATA.md and of the table of profile verdicts in REPORT.md."""
@@ -320,7 +341,7 @@ class CountTests(unittest.TestCase):
         labels = Counter(c["profile"] for c in wrong if "profile" in c)
         self.assertEqual(labels, {"owl2-dl": 9, "owl2-el": 13, "owl2-ql": 7, "owl2-rl": 8})
         self.assertEqual({c["id"] for c in wrong if "profile" not in c
-                          and c["kind"] != "entails"}, {
+                          and c["kind"] not in LOGIC}, {
             "FS2RDF-no-builtin-prefixes-ar/read-premise-fs",
             "FS2RDF-no-builtin-prefixes-ar/same-premise",
             "New-Feature-Keys-007/same-premise", "New-Feature-Keys-007/same-nonconclusion",

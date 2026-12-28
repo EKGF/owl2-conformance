@@ -1,12 +1,12 @@
-"""One OWL 2 RDF-Based interpretation, built to make seven conclusions of W3C cases false.
+"""Builds one OWL 2 RDF-Based interpretation from the premise of a case and a small model.
 
-README.md in this folder explains it in words, and countermodel.py checks it. The names IR, LV,
-IP, IC, IEXT and ICEXT are those of the specification: https://www.w3.org/TR/owl2-rdf-based-semantics/
+README.md in this folder explains it in words, models.py has the models, and countermodel.py checks
+the result. The names IR, LV, IP, IC, IEXT and ICEXT are those of the specification:
+https://www.w3.org/TR/owl2-rdf-based-semantics/
 
 The universe is infinite: IR = B + LV + W.
   B   Finite: one element for each term of the vocabulary (all rdf:_n share one), for each name and
-      blank node of the premises, and gina (the only Girl), rex (the only Dog) and junk (ill-typed
-      literals and all other names).
+      blank node of the premise and the model, and a few spare things.
   LV  The value spaces of the 33 datatypes, and nothing else.
   W   A term w(a, p, b) for all a and b in IR and p in IP. If (a, b) is not in IEXT(p), then the term is
       the negative property assertion that Table 5.15 demands. Otherwise it is an ordinary thing.
@@ -14,6 +14,8 @@ The universe is infinite: IR = B + LV + W.
 A class extension is a finite set of tokens. The token of an element of B is the element itself, ("LV",
 region) stands for a part of the data values, and "W" for all terms w(a, p, b).
 """
+from dataclasses import dataclass, field
+import re
 
 W_TOKEN = "W"
 
@@ -90,23 +92,33 @@ VALUES |= {("lit", f"{value} (2)"): ("LV", name) for name, value, _ in REGIONS
            if str(value).startswith("some")
            or name in ("xml", "dateTime", "dateTimeStamp", "language")}
 
-# What the premises say about their own names, by property.
-FACTS = {
-    "fatherOf": [("Peter", "Stewie"), ("Peter", "Meg")],
-    "hasFather": [("Stewie", "Peter")],
-    "hasMother": [("Stewie", "Lois")],
-    "hasChild": [("Stewie", "StewieJr")],
-    "hasName": [("Peter", ("lit", "Peter Griffin"))],
-    "hasAddress": [("Peter_Griffin", ("lit", "Peter Griffin"))],
-    "hasZip": [("Petre", ("lit", "Peter Griffin"))],
-    "owl:onProperty": [("_:r", "fatherOf")],
-    "owl:onClass": [("_:r", "Woman")],
-    "owl:maxQualifiedCardinality": [("_:r", ("lit", 1))],
-}
-LISTS = {"k": ("Boy", "Girl", "Dog"), "m": ("hasFather", "hasMother", "hasChild"),
-         "n": ("hasName", "hasAddress", "hasZip")}
-INDIVIDUALS = """Stewie Peter Lois StewieJr Meg Peter_Griffin Petre gina rex junk _:o _:ad _:adc
- _:adp""".split()
+CARDINALITIES = {"owl:minCardinality": "min", "owl:maxCardinality": "max",
+                 "owl:cardinality": "exact", "owl:minQualifiedCardinality": "min",
+                 "owl:maxQualifiedCardinality": "max", "owl:qualifiedCardinality": "exact"}
+RESTRICTION_PARTS = ["owl:onProperty", "owl:onClass", "owl:onDataRange", "owl:someValuesFrom",
+                     "owl:allValuesFrom", "owl:hasValue", "owl:hasSelf", *CARDINALITIES]
+# The ends of these properties are classes: the subject (s), the value (o) or both.
+CLASS_ENDS = {"rdfs:subClassOf": "so", "owl:equivalentClass": "so", "owl:disjointWith": "so",
+              "owl:complementOf": "so", "owl:someValuesFrom": "so", "owl:allValuesFrom": "so",
+              "owl:onClass": "so", "owl:intersectionOf": "s", "owl:unionOf": "s", "owl:oneOf": "s",
+              "owl:hasKey": "s", "owl:onProperty": "s", "rdfs:domain": "o", "rdfs:range": "o",
+              "rdf:type": "o"}
+SPARE = ("_:other", "_:junk", "_:ad", "_:adc", "_:adp")
+
+
+@dataclass
+class Model:
+    """What a counter-model adds to its premise. All names are the last part of an IRI.
+
+    members: the members of a class, for the classes that the premise does not define.
+    pairs: more pairs of a property, beside those that the premise states.
+    same: names that stand for the same thing as another name.
+    """
+
+    members: dict[str, str] = field(default_factory=dict)
+    pairs: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
+    same: dict[str, str] = field(default_factory=dict)
+
 
 # The nine properties with infinitely many pairs. What holds between them is stated here by hand;
 # README.md has the arguments.
@@ -130,13 +142,6 @@ CHARACTERISTICS = {
 }
 
 
-def token(x):
-    """The token that stands for this element in a class extension."""
-    if x in VALUES:
-        return VALUES[x]
-    return W_TOKEN if isinstance(x, tuple) and x[0] == "w" else x
-
-
 def compose(first, second) -> set:
     """All (x, z) with (x, y) in the first and (y, z) in the second."""
     after = {}
@@ -149,70 +154,210 @@ def pairwise(items, test) -> bool:
     return all(test(a, b) for i, a in enumerate(items) for j, b in enumerate(items) if i != j)
 
 
+def integer_region(number: int) -> str:
+    """The part of LV with this integer: the datatypes cannot tell its integers apart."""
+    return next(name for name, value, _ in REGIONS
+                if isinstance(value, int) and integer_types(value) == integer_types(number))
+
+
+def string_region(text: str) -> str:
+    for pattern, name in ((r"[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*", "language"),
+                          (r"[A-Za-z_][\w.-]*", "ncname"), (r"[\w.-]+", "nmtoken")):
+        if re.fullmatch(pattern, text):
+            return name
+    if text != " ".join(text.split()):
+        raise ValueError(f"no region is known for the string {text!r}")
+    return "token"
+
+
 class Interpretation:
-    """The interpretation. Every "if and only if" condition is computed until nothing changes.
+    """The interpretation. Every "if and only if" condition is computed until nothing changes."""
 
-    `extra_classes` maps a new class to the elements that it lacks, and `extra_lists` a new name to
-    the members of a list. Both are for the tests: they show which addition makes a conclusion true.
-    """
-
-    def __init__(self, extra_classes=None, extra_lists=None):
-        extra_classes, lists = extra_classes or {}, LISTS | (extra_lists or {})
-        self.data_properties = frozenset(
-            [*FACETS, TOP_DATA, "owl:bottomDataProperty", "hasName", "hasAddress", "hasZip"])
-        self.properties = self.data_properties.union(
-            OTHER_PROPERTIES, ANNOTATION_PROPERTIES, ONTOLOGY_PROPERTIES,
-            ("fatherOf", "hasFather", "hasMother", "hasChild", "p"))
-        self.datatypes = frozenset([*DATATYPES, "rdfs:Literal"])
-        self.classes = self.datatypes.union(
-            CLASSES, ("Boy", "Girl", "Dog", "Woman", "a", "_:r"), extra_classes)
+    def __init__(self, premise: list[tuple], model: Model):
+        self.values, self.same, self.iris = dict(VALUES), model.same, {}
+        self.premise = self.elements(premise)
+        self.model = model
+        self.facts = [(x, p, y) for x, p, y in self.premise
+                      if p in ("rdf:first", "rdf:rest", "owl:members", "owl:distinctMembers")
+                      or p in RESTRICTION_PARTS or not self.is_vocabulary(p)]
+        self.facts += [(self.element(x), p, self.element(y))
+                       for p, pairs in model.pairs.items() for x, y in pairs]
+        self.name_properties()
+        self.name_classes()
         self.pairs = {p: frozenset() for p in self.properties if p not in INFINITE}
-        self.pairs |= {p: frozenset(pairs) for p, pairs in FACTS.items()}
+        for p in {p for _, p, _ in self.facts}:
+            self.pairs[p] = frozenset((x, y) for x, q, y in self.facts if p == q)
+        first, rest = dict(self.pairs["rdf:first"]), dict(self.pairs["rdf:rest"])
         self.sequences = {"rdf:nil": ()}
-        for name, items in lists.items():
-            cells = [f"_:{name}{i}" for i in range(1, len(items) + 1)]
-            self.sequences |= {cell: tuple(items[i:]) for i, cell in enumerate(cells)}
-            self.pairs["rdf:first"] |= set(zip(cells, items))
-            self.pairs["rdf:rest"] |= set(zip(cells, [*cells[1:], "rdf:nil"]))
-        self.named = self.properties | self.classes | self.sequences.keys() | set(INDIVIDUALS)
+        for cell in first:
+            items, node = [], cell
+            while node != "rdf:nil":
+                items.append(first[node])
+                node = rest[node]
+            self.sequences[cell] = tuple(items)
+        self.ontologies = self.typed("owl:Ontology") or frozenset(["_:o"])
+        things = {term for x, _, y in self.premise + self.facts for term in (x, y)}
+        self.named = frozenset().union(
+            self.properties, self.classes, self.sequences, self.ontologies, SPARE,
+            things - self.values.keys(), *(names.split() for names in model.members.values()))
         self.universe = self.named | DATA_TOKENS | {W_TOKEN}
         self.members = self.first_members()
-        self.members |= {c: self.universe - set(lacks) for c, lacks in extra_classes.items()}
-        self.rounds = 0
-        while self.step():
-            self.rounds += 1
-            if self.rounds > 60:
-                raise RuntimeError("the conditions do not settle")
+        self.define_classes()
+        self.settle(self.step)
+
+    @staticmethod
+    def settle(step) -> None:
+        for _ in range(200):
+            if not step():
+                return
+        raise RuntimeError("the conditions do not settle")
+
+    @staticmethod
+    def is_vocabulary(term) -> bool:
+        return isinstance(term, str) and term.startswith(("rdf:", "rdfs:", "owl:", "xsd:"))
+
+    def element(self, term: str):
+        """The element that a term of a document, or a name of a model, denotes."""
+        if term.startswith("<"):
+            name = re.split("[#/]", term[1:-1])[-1] or "_:ontology"
+            if self.iris.setdefault(name, term) != term:
+                raise ValueError(f"{term} and {self.iris[name]} would get the same name")
+            return self.same.get(name, name)
+        if not term.startswith('"'):
+            return term
+        text, kind = re.fullmatch(r'"(.*)"\^\^(.*)', term, re.DOTALL).groups()
+        if kind == "xsd:boolean":
+            return "lit", {"true": "some boolean", "false": "some boolean (2)"}[text]
+        value, region = ((text, string_region(text)) if kind == "xsd:string"
+                         else (int(text), integer_region(int(text))))
+        self.values.setdefault(("lit", value), ("LV", region))
+        return "lit", value
+
+    def elements(self, triples: list[tuple]) -> list[tuple]:
+        return [tuple(map(self.element, triple)) for triple in triples]
+
+    def typed(self, *kinds) -> frozenset:
+        return frozenset(x for x, p, y in self.premise if p == TYPE and y in kinds)
+
+    def name_properties(self) -> None:
+        kinds = [c for c in CLASSES if c.endswith("Property")]
+        if self.typed("owl:AnnotationProperty", "owl:OntologyProperty"):
+            raise ValueError("no model has annotation or ontology properties of its own")
+        self.data_properties = self.typed("owl:DatatypeProperty").union(
+            FACETS, (TOP_DATA, "owl:bottomDataProperty"))
+        self.own_properties = sorted(self.typed(*kinds) | {
+            p for _, p, _ in self.facts if not self.is_vocabulary(p)})
+        self.properties = self.data_properties.union(
+            OTHER_PROPERTIES, ANNOTATION_PROPERTIES, ONTOLOGY_PROPERTIES, self.own_properties)
+
+    def name_classes(self) -> None:
+        self.datatypes = frozenset([*DATATYPES, "rdfs:Literal"])
+        found = {end for x, p, y in self.premise for name, end in (("s", x), ("o", y))
+                 if name in CLASS_ENDS.get(p, "")}
+        found |= self.typed("owl:Class", "owl:Restriction") | self.model.members.keys()
+        self.own_classes = sorted(found - self.datatypes - {*CLASSES})
+        self.classes = self.datatypes.union(CLASSES, self.own_classes)
 
     def first_members(self) -> dict[str, frozenset]:
         members = {c: frozenset() for c in self.classes}
-        members |= {c: self.universe for c in ("owl:Thing", "rdfs:Resource", "_:r")}
+        members |= {c: self.universe for c in ("owl:Thing", "rdfs:Resource")}
         members |= {c: self.classes for c in ("rdfs:Class", "owl:Class")}
         members |= {c: self.datatypes for c in ("rdfs:Datatype", "owl:DataRange")}
         members |= {c: self.properties for c in ("rdf:Property", "owl:ObjectProperty")}
         members |= {d: frozenset(("LV", name) for name, _, names in REGIONS if d in names)
                     for d in DATATYPES}
-        members |= {c: frozenset(some) for c, some in {
+        members |= {c: self.typed(c).union(some) for c, some in {
             "rdfs:Literal": DATA_TOKENS, "rdf:List": self.sequences,
             "owl:DatatypeProperty": self.data_properties,
             "owl:AnnotationProperty": ANNOTATION_PROPERTIES,
-            "owl:OntologyProperty": ONTOLOGY_PROPERTIES, "owl:Ontology": ["_:o"],
-            "rdfs:ContainerMembershipProperty": ["rdf:_n"], "owl:Restriction": ["_:r"],
-            "owl:NegativePropertyAssertion": [W_TOKEN], "owl:AllDifferent": ["_:ad"],
-            "owl:AllDisjointClasses": ["_:adc"], "owl:AllDisjointProperties": ["_:adp"],
-            "Boy": ["Stewie"], "Girl": ["gina"], "Dog": ["rex"], "Woman": ["Meg"]}.items()}
-        return members
+            "owl:OntologyProperty": ONTOLOGY_PROPERTIES, "owl:Ontology": self.ontologies,
+            "rdfs:ContainerMembershipProperty": ["rdf:_n"], "owl:Restriction": (),
+            "owl:NamedIndividual": (), "owl:NegativePropertyAssertion": [W_TOKEN],
+            "owl:AllDifferent": ["_:ad"], "owl:AllDisjointClasses": ["_:adc"],
+            "owl:AllDisjointProperties": ["_:adp"]}.items()}
+        return members | {c: frozenset(map(self.element, names.split()))
+                          for c, names in self.model.members.items()}
+
+    def define_classes(self) -> None:
+        """Give each class that the premise defines the members that its definition demands."""
+        definitions = {}
+        for x, p, y in self.premise:
+            if x not in self.model.members and p in (
+                    "owl:onProperty", "owl:complementOf", "owl:intersectionOf", "owl:unionOf",
+                    "owl:oneOf", "owl:equivalentClass"):
+                definitions.setdefault(x, []).append((p, y))
+        after = {p: {} for p in self.own_properties}
+        for p, found in after.items():
+            for x, y in self.pairs[p]:
+                found.setdefault(x, set()).add(y)
+
+        def step() -> bool:
+            changed = False
+            for c, wanted in definitions.items():
+                for p, y in wanted:
+                    found = self.defined(c, p, y, after)
+                    changed |= found != self.members[c]
+                    self.members[c] = found
+            return changed
+        self.settle(step)
+
+    def defined(self, c, p, y, after) -> frozenset:
+        match p:
+            case "owl:onProperty":
+                return self.restriction(c, after[y])
+            case "owl:complementOf":
+                return self.universe - self.members[y]
+            case "owl:equivalentClass":
+                return self.members[y]
+            case "owl:oneOf":
+                return frozenset(map(self.token, self.sequences[y]))
+        extensions = [self.members[d] for d in self.sequences[y]]
+        return (self.universe.intersection(*extensions) if p == "owl:intersectionOf"
+                else frozenset().union(*extensions))
+
+    def restriction(self, node, after: dict) -> frozenset:
+        """The members that Table 5.6 gives. `after` has the values of each subject."""
+        def parts(name):
+            return [y for x, y in self.pairs[name] if x == node]
+
+        def having(test) -> frozenset:
+            return frozenset(x for x, ys in after.items() if test(x, ys))
+
+        def count(c, ys) -> int:
+            return sum(self.token(y) in self.members[c] for y in ys)
+        found = [having(lambda _, ys, c=c: count(c, ys) > 0) for c in parts("owl:someValuesFrom")]
+        # A subject without a value is always in these.
+        found += [self.universe - having(lambda _, ys, c=c: count(c, ys) < len(ys))
+                  for c in parts("owl:allValuesFrom")]
+        found += [having(lambda _, ys, a=a: a in ys) for a in parts("owl:hasValue")]
+        found += [having(lambda x, ys: x in ys) for _ in parts("owl:hasSelf")]
+        kind = (parts("owl:onClass") + parts("owl:onDataRange") + ["owl:Thing"])[0]
+        for name, bound in CARDINALITIES.items():
+            for _, limit in parts(name):
+                low = (self.universe if limit == 0 or bound == "max"
+                       else having(lambda _, ys, n=limit: count(kind, ys) >= n))
+                high = having(lambda _, ys, n=limit: count(kind, ys) > n)
+                found.append(low if bound == "min" else low - high)
+        if len(set(found)) != 1:
+            raise ValueError(f"the premise does not define the restriction {node} in one way")
+        return found[0]
+
+    def token(self, x):
+        """The token that stands for this element in a class extension."""
+        if x in self.values:
+            return self.values[x]
+        return W_TOKEN if isinstance(x, tuple) and x[0] == "w" else x
 
     def holds(self, p, x, y) -> bool:
         """Whether (x, y) is in IEXT(p). Exact for all x and y in IR."""
         if p == TYPE:
-            return isinstance(y, str) and y in self.classes and token(x) in self.members[y]
+            return isinstance(y, str) and y in self.classes and self.token(x) in self.members[y]
         if p in (SAME, DIFFERENT):
             return (x == y) == (p == SAME)
         if p == TOP:
             return True
         if p == TOP_DATA:
-            return y in VALUES
+            return y in self.values
         if p not in ABOUT_W:
             return (x, y) in self.pairs[p]
         if not (isinstance(x, tuple) and x[0] == "w"):
@@ -221,7 +366,7 @@ class Interpretation:
         if self.holds(q, source, target):
             return False
         if p == VALUE:
-            return y == target and target in VALUES and q in self.data_properties
+            return y == target and target in self.values and q in self.data_properties
         return y == {SOURCE: source, ASSERTION: q, TARGET: target}[p]
 
     def is_subproperty(self, p, q) -> bool:
@@ -234,11 +379,15 @@ class Interpretation:
             return frozenset((p, q)) in DISJOINT
         if p in INFINITE:
             p, q = q, p
+        if q not in INFINITE:
+            return self.pairs[p].isdisjoint(self.pairs[q])
         return not any(self.holds(q, x, y) for x, y in self.pairs[p])
 
     def are_inverse(self, p, q) -> bool:
         if p in INFINITE or q in INFINITE:
             return p == q and p in (SAME, DIFFERENT, TOP)
+        if len(self.pairs[p]) != len(self.pairs[q]):
+            return False
         return self.pairs[p] == {(y, x) for x, y in self.pairs[q]}
 
     def has_characteristic(self, p, kind) -> bool:
@@ -258,12 +407,15 @@ class Interpretation:
                 return all((y, x) in pairs for x, y in pairs)
             case "owl:AsymmetricProperty":
                 return all((y, x) not in pairs for x, y in pairs)
-        return compose(pairs, pairs) <= pairs  # owl:TransitiveProperty
+        after = {}  # What is left is owl:TransitiveProperty.
+        for x, y in pairs:
+            after.setdefault(x, set()).add(y)
+        return all(after.get(y, set()) <= after[x] for x, y in pairs)
 
     def subjects(self, p) -> frozenset:
         if p in INFINITE:
             return frozenset([W_TOKEN]) if p in ABOUT_W else self.universe
-        return frozenset(token(x) for x, _ in self.pairs[p])
+        return frozenset(self.token(x) for x, _ in self.pairs[p])
 
     def objects(self, p) -> frozenset:
         if p == TYPE:
@@ -273,14 +425,14 @@ class Interpretation:
         if p == ASSERTION:
             return self.properties - {TOP}
         return (self.universe if p in INFINITE
-                else frozenset(token(y) for _, y in self.pairs[p]))
+                else frozenset(self.token(y) for _, y in self.pairs[p]))
 
     def is_key(self, c, properties) -> bool:
         members = self.members[c]
         if not properties:
             return not members or (len(members) == 1 and members <= self.named)
-        subjects = sorted({x for q in properties for x, _ in self.pairs[q] if token(x) in members},
-                          key=str)
+        subjects = sorted({x for q in properties for x, _ in self.pairs[q]
+                           if self.token(x) in members}, key=str)
         shared = {q: compose(self.pairs[q], {(y, x) for x, y in self.pairs[q]}) for q in properties}
         return not any(x != y and all((x, y) in shared[q] for q in properties)
                        for x in subjects for y in subjects)
@@ -303,12 +455,15 @@ class Interpretation:
         return changed
 
     def class_pairs(self) -> dict[str, frozenset]:
-        members = self.members
-        tests = {"rdfs:subClassOf": lambda c, d: members[c] <= members[d],
-                 "owl:equivalentClass": lambda c, d: members[c] == members[d],
-                 "owl:disjointWith": self.are_disjoint_classes,
-                 "owl:complementOf": lambda c, d: members[c] == self.universe - members[d]}
-        return {name: frozenset((c, d) for c in self.classes for d in self.classes if test(c, d))
+        # A set as an integer, with one bit for each token: much faster to compare.
+        bits = {x: 1 << i for i, x in enumerate(self.universe)}
+        members = {c: sum(bits[x] for x in self.members[c]) for c in self.classes}
+        everything = sum(bits.values())
+        tests = {"rdfs:subClassOf": lambda c, d: not c & ~d, "owl:equivalentClass": int.__eq__,
+                 "owl:disjointWith": lambda c, d: not c & d,
+                 "owl:complementOf": lambda c, d: c == everything ^ d}
+        return {name: frozenset((c, d) for c, one in members.items()
+                                for d, other in members.items() if test(one, other))
                 for name, test in tests.items()}
 
     def are_disjoint_classes(self, c, d) -> bool:
@@ -330,11 +485,15 @@ class Interpretation:
     def sequence_pairs(self) -> dict[str, frozenset]:
         new = {name: set() for name in (
             "owl:intersectionOf", "owl:unionOf", "owl:oneOf", "owl:disjointUnionOf", "owl:hasKey",
-            "owl:propertyChainAxiom", "owl:distinctMembers", "owl:members")}
+            "owl:propertyChainAxiom")}
+        # The pairs that the premise states stay; Conditions tests whether they are right.
+        new |= {name: {(x, y) for x, p, y in self.facts if p == name}
+                for name in ("owl:distinctMembers", "owl:members")}
         for s, items in self.sequences.items():
             of_classes = self.classes.issuperset(items)
             of_properties = self.properties.issuperset(items)
-            new["owl:oneOf"] |= self.with_members(frozenset(items), s)
+            new["owl:oneOf"] |= self.with_members(
+                frozenset(map(self.token, items)), s)
             if of_classes:
                 extensions = [self.members[c] for c in items]
                 union = self.with_members(frozenset().union(*extensions), s)

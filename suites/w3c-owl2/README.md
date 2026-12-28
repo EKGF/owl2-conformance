@@ -33,7 +33,9 @@ not judged alone. Documents in a second syntax are not listed: `same` asks about
 
 **`profiles` are labels of the documents.** For a logic check they say in which profiles W3C puts the
 documents of the case. They do not depend on `semantics`, which says under which semantics the
-question is asked. When a check is split by semantics, both halves keep the same `profiles`.
+question is asked. When a check is split by semantics, both halves keep the same `profiles`. A check is split
+when a known mistake is about one of its two semantics. The half with the mistake gets a new id, with the
+semantics at the end.
 
 W3C states or denies each label for every case. None is missing, so nothing was guessed.
 
@@ -43,25 +45,42 @@ W3C's files stay as they are, also where they are wrong. A check with a known mi
 erratum, with the reason and a link to the specification. `corrected` is the kind of check that
 is right. It is null if no kind is, for example when two documents that should be the same are not.
 
-### Seven conclusions that do not follow under the RDF-Based Semantics
+### Entailments under the RDF-Based Semantics
 
-W3C labels these cases as entailments under both semantics of OWL 2:
-`DisjointClasses-001`, `DisjointClasses-003`, `New-Feature-DisjointDataProperties-002`,
-`New-Feature-DisjointObjectProperties-002`, `New-Feature-ObjectQCR-002`, `WebOnt-I5.26-010` and
-`WebOnt-I5.5-005`.
+W3C labels 149 entailment checks for the RDF-Based Semantics: 140 `entails` and 9 `not-entails`. All of them
+have been examined, and each has a program or an argument in the folder `sources/w3c-owl2/evidence` of the
+[repository](https://github.com/legra-ai/owl2-conformance).
 
-They follow under the Direct Semantics. Under the RDF-Based Semantics they do not. So each of them has two
-checks: `entails` for the Direct Semantics, and `entails-rdf-based`, which has an erratum with `not-entails` as
-the right answer. This contradicts approved tests of W3C, so please check it yourself. The folder
-`sources/w3c-owl2/evidence` of the
-[repository](https://github.com/legra-ai/owl2-conformance) has the explanation, with the
-sections of the specification, and a program that shows it in a few seconds.
+| What W3C says | Right | Wrong |
+| --- | --- | --- |
+| It follows | 116 | 24 |
+| It does not follow | 9 | 0 |
 
-`WebOnt-I5.5-005/entails` has an erratum of its own: its documents have no ontology header, so strictly the Direct
-Semantics does not cover them.
+The 24 follow under the Direct Semantics, but not under the RDF-Based Semantics. Their conclusions say that a certain
+class, restriction or list exists, and nothing in the premise makes it exist. So each of them has two checks:
+`entails` for the Direct Semantics, and `entails-rdf-based`, which has the erratum `class-or-list-need-not-exist` with
+`not-entails` as the right answer. This contradicts approved tests of W3C, so please check it yourself. The folder
+has the explanation, with the sections of the specification, and a program that shows it.
 
-**Still open:** other cases also have a class expression or a list in their conclusion. They are being examined.
-Until that is done, no erratum for such a case does not mean that its label was found to be right.
+The checks `consistent` and `inconsistent` have not been examined in this way.
+
+### Cases without an ontology header
+
+The 87 cases `rdfbased-sem-*` and the case `WebOnt-I5.5-005` are labelled for both semantics, but their documents have no
+ontology header. Then no OWL 2 ontology can be read from them, and the Direct Semantics has nothing to say. W3C itself says
+of the 87 that they are not in OWL 2 DL. So their checks are split too. The one without a suffix, such as `entails`,
+is for the RDF-Based Semantics and has no erratum for this. The one that ends in `-direct` is for the Direct Semantics
+and has the erratum `no-ontology-header-for-direct-semantics`. Its `corrected` is null: no answer is right.
+
+`WebOnt-I5.5-005/entails` was split already for the reason above. There, `entails` is the half for the Direct
+Semantics, and it has the erratum `no-ontology-header`.
+
+### A doubt without an erratum
+
+`WebOnt-I5.26-009` is labelled DL. Its conclusion says that a class is equivalent to itself, as
+`EquivalentClasses(X X)`. The Structural Specification asks for at least two class expressions, and says that
+duplicates SHOULD be removed, which leaves one. But the Mapping to RDF Graphs (table 16) does not ask for two
+different ones, and SHOULD is not MUST. So the label stays.
 
 ## Standard prefixes: two readings of the specification
 

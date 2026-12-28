@@ -3844,11 +3844,33 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "New-Feature-DataQCR-001/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [
+            "premise-fs"
+          ],
+          "goal": "conclusion",
+          "goal_alternatives": [
+            "conclusion-fs"
+          ],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "New-Feature-DataQCR-001/read-premise",
@@ -7735,11 +7757,33 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "New-Feature-ObjectQCR-001/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [
+            "premise-fs"
+          ],
+          "goal": "conclusion",
+          "goal_alternatives": [
+            "conclusion-fs"
+          ],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "New-Feature-ObjectQCR-001/read-premise",
@@ -9193,11 +9237,34 @@
             "owl2-el"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "New-Feature-SelfRestriction-002/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [
+            "premise-fs"
+          ],
+          "goal": "conclusion",
+          "goal_alternatives": [
+            "conclusion-fs"
+          ],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl",
+            "owl2-el"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "New-Feature-SelfRestriction-002/read-premise",
@@ -11665,11 +11732,29 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "WebOnt-I5.2-006/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "WebOnt-I5.2-006/read-premise",
@@ -11987,11 +12072,29 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "WebOnt-I5.24-003/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "WebOnt-I5.24-003/read-premise",
@@ -12916,11 +13019,29 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "WebOnt-I5.26-009/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "WebOnt-I5.26-009/read-premise",
@@ -13722,10 +13843,29 @@
             "owl2-rl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "WebOnt-I5.5-005/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl",
+            "owl2-el",
+            "owl2-ql",
+            "owl2-rl"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -15840,11 +15980,29 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "WebOnt-SymmetricProperty-002/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "WebOnt-SymmetricProperty-002/read-premise",
@@ -16402,11 +16560,29 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "WebOnt-TransitiveProperty-002/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "WebOnt-TransitiveProperty-002/read-premise",
@@ -17010,11 +17186,29 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "WebOnt-cardinality-001/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "WebOnt-cardinality-001/read-premise",
@@ -17171,11 +17365,29 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "WebOnt-cardinality-002/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "WebOnt-cardinality-002/read-premise",
@@ -17332,11 +17544,29 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "WebOnt-cardinality-003/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "WebOnt-cardinality-003/read-premise",
@@ -17493,11 +17723,29 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "WebOnt-cardinality-004/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "WebOnt-cardinality-004/read-premise",
@@ -28978,11 +29226,29 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "WebOnt-description-logic-901/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "WebOnt-description-logic-901/read-premise",
@@ -31536,11 +31802,29 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "WebOnt-equivalentClass-006/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "WebOnt-equivalentClass-006/read-premise",
@@ -34742,11 +35026,29 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "WebOnt-unionOf-003/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "WebOnt-unionOf-003/read-premise",
@@ -34903,11 +35205,29 @@
             "owl2-dl"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "WebOnt-unionOf-004/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "WebOnt-unionOf-004/read-premise",
@@ -35066,11 +35386,30 @@
             "owl2-el"
           ],
           "semantics": [
-            "owl2-direct-semantics",
-            "owl2-rdf-based-semantics"
+            "owl2-direct-semantics"
           ],
           "errata": [],
           "corrected": null
+        },
+        {
+          "id": "bnode2somevaluesfrom/entails-rdf-based",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full",
+            "owl2-dl",
+            "owl2-el"
+          ],
+          "semantics": [
+            "owl2-rdf-based-semantics"
+          ],
+          "errata": [
+            "class-or-list-need-not-exist"
+          ],
+          "corrected": "not-entails"
         },
         {
           "id": "bnode2somevaluesfrom/read-premise",
@@ -37851,10 +38190,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-bool-complement-inst/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -37977,10 +38331,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-bool-intersection-inst-comp/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -37994,10 +38363,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-bool-intersection-inst-comp/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -38136,10 +38522,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-bool-intersection-inst-expr/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -38153,10 +38554,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-bool-intersection-inst-expr/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -38295,10 +38713,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-bool-intersection-term/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -38312,10 +38745,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-bool-intersection-term/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -38454,10 +38904,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-bool-union-inst-comp/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -38471,10 +38936,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-bool-union-inst-comp/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -38613,10 +39095,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-bool-union-term/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -38630,10 +39127,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-bool-union-term/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -38772,10 +39286,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-chain-def/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -38789,10 +39318,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-chain-def/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -38922,10 +39468,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-char-asymmetric-inst/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -39039,10 +39600,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-char-asymmetric-term/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -39165,10 +39741,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-char-functional-inst/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -39182,10 +39773,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-char-functional-inst/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -39324,10 +39932,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-char-inversefunc-data/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -39341,10 +39964,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-char-inversefunc-data/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -39483,10 +40123,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-char-inversefunc-inst/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -39500,10 +40155,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-char-inversefunc-inst/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -39633,10 +40305,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-char-irreflexive-inst/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -39759,10 +40446,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-char-symmetric-inst/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -39776,10 +40478,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-char-symmetric-inst/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -39918,10 +40637,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-char-transitive-inst/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -39935,10 +40669,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-char-transitive-inst/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -40068,10 +40819,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-class-nothing-ext/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -40194,10 +40960,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-class-nothing-term/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -40211,10 +40992,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-class-nothing-term/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -40353,10 +41151,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-class-nothing-type/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -40370,10 +41183,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-class-nothing-type/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -40512,10 +41342,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-class-thing-term/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -40529,10 +41374,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-class-thing-term/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -40671,10 +41533,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-class-thing-type/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -40688,10 +41565,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-class-thing-type/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -40830,10 +41724,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-enum-inst-included/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -40847,10 +41756,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-enum-inst-included/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -40980,10 +41906,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-different-irrflxv/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -41097,10 +42038,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-different-sameas/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -41214,10 +42170,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-disclass-eqclass/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -41331,10 +42302,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-disclass-inst/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -41448,10 +42434,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-disclass-irrflxv/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -41565,10 +42566,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-disprop-eqprop/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -41682,10 +42698,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-disprop-inst/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -41799,10 +42830,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-disprop-irrflxv/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -41925,10 +42971,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqclass-inst/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -41942,10 +43003,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqclass-inst/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -42084,10 +43162,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqclass-rflxv/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -42101,10 +43194,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqclass-rflxv/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -42243,10 +43353,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqclass-subclass-1/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -42260,10 +43385,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqclass-subclass-1/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -42402,10 +43544,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqclass-subclass-2/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -42419,10 +43576,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqclass-subclass-2/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -42561,10 +43735,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqclass-subst/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -42578,10 +43767,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqclass-subst/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -42720,10 +43926,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqclass-sym/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -42737,10 +43958,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqclass-sym/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -42879,10 +44117,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqclass-trans/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -42896,10 +44149,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqclass-trans/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -43038,10 +44308,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqprop-inst/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -43055,10 +44340,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqprop-inst/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -43197,10 +44499,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqprop-rflxv/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -43214,10 +44531,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqprop-rflxv/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -43356,10 +44690,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqprop-subprop-1/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -43373,10 +44722,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqprop-subprop-1/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -43515,10 +44881,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqprop-subprop-2/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -43532,10 +44913,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqprop-subprop-2/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -43674,10 +45072,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqprop-subst/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -43691,10 +45104,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqprop-subst/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -43833,10 +45263,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqprop-sym/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -43850,10 +45295,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqprop-sym/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -43992,10 +45454,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqprop-trans/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -44009,10 +45486,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-eqprop-trans/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -44151,10 +45645,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-sameas-rflxv/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -44168,10 +45677,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-sameas-rflxv/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -44310,10 +45836,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-sameas-subst/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -44327,10 +45868,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-sameas-subst/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -44469,10 +46027,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-sameas-sym/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -44486,10 +46059,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-sameas-sym/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -44628,10 +46218,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-sameas-trans/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -44645,10 +46250,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-eqdis-sameas-trans/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -44787,10 +46409,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-inv-inst/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -44804,10 +46441,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-inv-inst/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -44946,10 +46600,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-key-def/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -44963,10 +46632,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-key-def/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -45096,10 +46782,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-ndis-alldifferent-fw/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -45213,10 +46914,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-ndis-alldifferent-fw-distinctmembers/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -45330,10 +47046,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-ndis-alldisjointclasses-fw/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -45447,10 +47178,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-ndis-alldisjointproperties-fw/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -45564,10 +47310,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-npa-dat-fw/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -45681,10 +47442,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-npa-ind-fw/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -45807,10 +47583,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-backwardcompatiblewith-type-annot/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -45824,10 +47615,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-backwardcompatiblewith-type-annot/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -45966,10 +47774,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-comment-type/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -45983,10 +47806,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-comment-type/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -46125,10 +47965,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-deprecated-type/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -46142,10 +47997,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-deprecated-type/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -46284,10 +48156,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-incompatiblewith-type-annot/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -46301,10 +48188,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-incompatiblewith-type-annot/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -46443,10 +48347,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-isdefinedby-type/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -46460,10 +48379,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-isdefinedby-type/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -46602,10 +48538,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-label-type/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -46619,10 +48570,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-label-type/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -46761,10 +48729,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-priorversion-type-annot/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -46778,10 +48761,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-priorversion-type-annot/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -46920,10 +48920,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-seealso-type/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -46937,10 +48952,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-seealso-type/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -47079,10 +49111,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-versioninfo-type/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -47096,10 +49143,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-prop-versioninfo-type/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -47238,10 +49302,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfs-domain-cond/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -47255,10 +49334,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfs-domain-cond/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -47397,10 +49493,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfs-range-cond/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -47414,10 +49525,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfs-range-cond/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -47556,10 +49684,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfs-subclass-cond/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -47573,10 +49716,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfs-subclass-cond/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -47715,10 +49875,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfs-subclass-trans/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -47732,10 +49907,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfs-subclass-trans/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -47874,10 +50066,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfs-subprop-cond/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -47891,10 +50098,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfs-subprop-cond/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -48033,10 +50257,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfs-subprop-trans/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -48050,10 +50289,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfs-subprop-trans/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -48192,10 +50448,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfsext-domain-subprop/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -48209,10 +50480,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfsext-domain-subprop/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -48351,10 +50639,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfsext-domain-superclass/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -48368,10 +50671,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfsext-domain-superclass/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -48510,10 +50830,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfsext-range-subprop/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -48527,10 +50862,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfsext-range-subprop/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -48669,10 +51021,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfsext-range-superclass/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -48686,10 +51053,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-rdfsext-range-superclass/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -48828,10 +51212,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-allvalues-cmp-class/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -48845,10 +51244,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-allvalues-cmp-class/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -48987,10 +51403,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-allvalues-cmp-prop/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -49004,10 +51435,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-allvalues-cmp-prop/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -49146,10 +51594,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-allvalues-inst-obj/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -49163,10 +51626,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-allvalues-inst-obj/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -49305,10 +51785,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-hasvalue-cmp-prop/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -49322,10 +51817,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-hasvalue-cmp-prop/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -49464,10 +51976,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-hasvalue-inst-obj/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -49481,10 +52008,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-hasvalue-inst-obj/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -49623,10 +52167,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-hasvalue-inst-subj/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -49640,10 +52199,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-hasvalue-inst-subj/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -49782,10 +52358,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-maxcard-inst-obj-one/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -49799,10 +52390,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-maxcard-inst-obj-one/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -49932,10 +52540,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-maxcard-inst-obj-zero/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -50058,10 +52681,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-maxqcr-inst-obj-one/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -50075,10 +52713,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-maxqcr-inst-obj-one/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -50208,10 +52863,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-maxqcr-inst-obj-zero/inconsistent-direct",
+          "kind": "inconsistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -50334,10 +53004,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-somevalues-cmp-class/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -50351,10 +53036,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-somevalues-cmp-class/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -50493,10 +53195,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-somevalues-cmp-prop/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -50510,10 +53227,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-somevalues-cmp-prop/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -50652,10 +53386,25 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-somevalues-inst-subj/consistent-direct",
+          "kind": "consistent",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -50669,10 +53418,27 @@
             "owl2-full"
           ],
           "semantics": [
-            "owl2-direct-semantics",
             "owl2-rdf-based-semantics"
           ],
           "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rdfbased-sem-restrict-somevalues-inst-subj/entails-direct",
+          "kind": "entails",
+          "premise": "premise",
+          "premise_alternatives": [],
+          "goal": "conclusion",
+          "goal_alternatives": [],
+          "profiles": [
+            "owl2-full"
+          ],
+          "semantics": [
+            "owl2-direct-semantics"
+          ],
+          "errata": [
+            "no-ontology-header-for-direct-semantics"
+          ],
           "corrected": null
         },
         {
@@ -51145,7 +53911,13 @@
     {
       "id": "no-ontology-header",
       "class": "wrong-label",
-      "reason": "The case is labelled DL, and EL, QL and RL, but its RDF graphs have no owl:Ontology header. The mapping needs exactly one (Mapping to RDF Graphs, section 3.1.2). So they are not OWL 2 DL documents, and strictly the Direct Semantics, which is defined for those only, says nothing about them.",
+      "reason": "The case is labelled DL, and EL, QL and RL, but its RDF graphs have no ontology header. \"It MUST be possible to match exactly one such pattern to G in exactly one way\" (Mapping to RDF Graphs, section 3.1.2), and each pattern for the header has a triple with rdf:type owl:Ontology. So they are not OWL 2 DL documents, and strictly the Direct Semantics, which is defined for those only, says nothing about them.",
+      "reference": "https://www.w3.org/TR/owl2-mapping-to-rdf/#Parsing_of_the_Ontology_Header_and_Declarations"
+    },
+    {
+      "id": "no-ontology-header-for-direct-semantics",
+      "class": "wrong-label",
+      "reason": "The case is labelled DIRECT, but its RDF graphs have no ontology header. \"It MUST be possible to match exactly one such pattern to G in exactly one way\" (Mapping to RDF Graphs, section 3.1.2), and each pattern for the header has a triple with rdf:type owl:Ontology. So no ontology can be read from them, and the Direct Semantics, which is defined for ontologies, has no answer. The label for the RDF-Based Semantics is right.",
       "reference": "https://www.w3.org/TR/owl2-mapping-to-rdf/#Parsing_of_the_Ontology_Header_and_Declarations"
     },
     {
