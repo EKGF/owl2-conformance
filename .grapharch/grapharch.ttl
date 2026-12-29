@@ -1,7 +1,12 @@
 @prefix ga: <https://ekgf.org/ontology/grapharch#> .
+@prefix artgov: <https://ekgf.org/ontology/artifact-governance#> .
 
 # The pinned W3C corpus, the suite split from it and the sources of that suite
 # are test input, not documentation: keep them out of the site's Data chapter.
 # Everything else is the zero-configuration site.
 <urn:ekgf:owl2-conformance:site-overlay> a ga:SiteOverlay ;
     ga:excludeSourcePath "corpus" , "sources" , "suites" .
+
+# Family "Tools", described in https://github.com/EKGF/.github/blob/main/.grapharch/families.ttl
+<https://github.com/EKGF/owl2-conformance> a artgov:Repository ;
+    artgov:inFamily <urn:uuid:0d353cbb-242f-4215-ac19-ed1d2cc95ac6> .
