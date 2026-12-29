@@ -57,7 +57,7 @@ Run by `tests/competitors` on the same pinned W3C fixtures for every row.
 <!-- compliance:line -->
 | Implementation | Version | N-Triples 1.1 syntax | N-Triples 1.1 round-trip | N-Quads 1.1 syntax | N-Quads 1.1 round-trip | N-Triples 1.2 syntax | N-Triples 1.2 round-trip | N-Quads 1.2 syntax | N-Quads 1.2 round-trip | N-Triples 1.2 canonical | N-Quads 1.2 canonical |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **rdf-line-codec** (ours) | 0.0.39 | 70 / 70 | 41 / 41 | 87 / 87 | 53 / 53 | 34 / 34 | 8 / 8 | 31 / 31 | 7 / 7 | 41 / 41 | 41 / 41 |
+| **rdf-line-codec** (ours) | 0.0.42 | 70 / 70 | 41 / 41 | 87 / 87 | 53 / 53 | 34 / 34 | 8 / 8 | 31 / 31 | 7 / 7 | 41 / 41 | 41 / 41 |
 | oxttl | 0.2.6 | 70 / 70 | 41 / 41 | 87 / 87 | 53 / 53 | 33 / 34 | 7 / 8 | 31 / 31 | 7 / 7 | 41 / 41 | 41 / 41 |
 | rio_turtle | 0.8.6 | 70 / 70 | 41 / 41 | 87 / 87 | 53 / 53 | 20 / 34 | 0 / 8 | 18 / 31 | 0 / 7 | 25 / 41 | 27 / 41 |
 | sophia_turtle | 0.10.0 | 70 / 70 | 41 / 41 | 87 / 87 | 53 / 53 | 34 / 34 | 8 / 8 | 31 / 31 | 7 / 7 | 41 / 41 | 41 / 41 |
