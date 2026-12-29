@@ -3,6 +3,8 @@
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
+use super::committed::Comparison;
+
 /// The directory of the comparison pages; each format has its own page there.
 const DOCUMENTS: &str = "docs/competitors";
 /// Where every failed case id is listed (diff-able, not prose).
@@ -272,7 +274,8 @@ impl Report {
 
     /// Replaces the `<!-- compliance:NAME -->` region of every format's page and
     /// writes the failure list, or, without `write`, fails when any of them
-    /// differs from what is committed.
+    /// differs from what is committed. A new version of our own crate with the
+    /// same results is no difference (see [`Comparison`]).
     pub fn publish(&self, write: bool) -> Result<(), String> {
         let mut formats: Vec<Format> = self.rows.iter().map(|row| row.format).collect();
         formats.sort();
@@ -286,9 +289,8 @@ impl Report {
                 .map_err(|e| format!("{name}: {e}"))?;
             if write {
                 std::fs::write(&path, document).map_err(|e| format!("{name}: {e}"))?;
-            } else if committed != document {
-                report_difference(&name, &committed, &document);
-                stale = true;
+            } else {
+                stale |= is_stale(&name, &committed, &document);
             }
         }
         let failures = self.failures();
@@ -296,10 +298,7 @@ impl Report {
             return std::fs::write(FAILURES, failures).map_err(|e| format!("{FAILURES}: {e}"));
         }
         let committed_failures = std::fs::read_to_string(FAILURES).unwrap_or_default();
-        if committed_failures != failures {
-            report_difference(FAILURES, &committed_failures, &failures);
-            stale = true;
-        }
+        stale |= is_stale(FAILURES, &committed_failures, &failures);
         if stale {
             return Err("compliance tables are stale: rerun with -- --write and commit".to_owned());
         }
@@ -324,6 +323,20 @@ impl Report {
     }
 }
 
+/// Whether a committed file has to be written again; says why, and which of
+/// our versions gave the results that it has.
+fn is_stale(name: &str, committed: &str, generated: &str) -> bool {
+    let comparison = Comparison::between(committed, generated);
+    let remeasured = comparison.remeasured().to_string();
+    if !remeasured.is_empty() {
+        eprintln!("{name}: the same results with another version\n{remeasured}");
+    }
+    if comparison.is_stale() {
+        eprintln!("{name}: stale\n{}", comparison.different());
+    }
+    comparison.is_stale()
+}
+
 fn replace_region(document: &str, name: &str, table: &str) -> Result<String, String> {
     let begin = format!("<!-- compliance:{name} -->");
     let end = format!("<!-- /compliance:{name} -->");
@@ -345,22 +358,4 @@ fn replace_region(document: &str, name: &str, table: &str) -> Result<String, Str
 /// Reads a file as bytes, panicking with the path on failure (fixtures are pinned).
 pub fn read(path: &Path) -> Vec<u8> {
     std::fs::read(path).unwrap_or_else(|e| panic!("{}: {e}", path.display()))
-}
-
-/// Prints the first differing lines of a committed file and its regeneration.
-fn report_difference(name: &str, committed: &str, generated: &str) {
-    let committed: Vec<&str> = committed.lines().collect();
-    let generated: Vec<&str> = generated.lines().collect();
-    let mut shown = 0;
-    for index in 0..committed.len().max(generated.len()) {
-        let old = committed.get(index).copied().unwrap_or("<missing>");
-        let new = generated.get(index).copied().unwrap_or("<missing>");
-        if old != new && shown < 20 {
-            eprintln!(
-                "{name}:{}\n  committed: {old}\n  generated: {new}",
-                index + 1
-            );
-            shown += 1;
-        }
-    }
 }

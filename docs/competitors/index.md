@@ -65,9 +65,11 @@ OWL2_FIXTURES=<dir> cargo test --release --test competitors              # check
 The CI job `competitor-compliance` checks out the five codec repositories at
 pinned commits, runs the harness and fails when the committed tables or
 [`competitors-failures.tsv`](https://ekgf.org/owl2-conformance/data/datasets/docs/competitors-failures.tsv/) (every failed case id) are
-stale, in whichever format page they are. Competitors are development dependencies only. The Version column is the
-version in `Cargo.lock`; our own rows run the crate versions pinned in
-`Cargo.toml`, which may trail the latest published release (identity tables).
+stale, in whichever format page they are. A new version of one of our own crates that
+gives the same results does not make a table stale: its row keeps the version with which
+the results were measured. Competitors are development dependencies only. The Version column is the
+version in `Cargo.lock` when the table was generated; our own rows may trail the latest
+published release (identity tables).
 For OWL formats the fixtures are this repository's pinned W3C OWL 2 corpus
 ([SOURCE.md](../../SOURCE.md)); our rows there equal [REPORT.md](../../REPORT.md).
 

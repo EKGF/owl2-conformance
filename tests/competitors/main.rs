@@ -10,6 +10,7 @@
 //! OWL2_FIXTURES=... cargo test --release --test competitors -- --write
 //! ```
 
+mod committed;
 mod common;
 mod jsonld;
 mod line;
