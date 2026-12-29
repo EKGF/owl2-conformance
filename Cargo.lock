@@ -510,7 +510,7 @@ version = "3.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "faf9468729b8cbcea668e36183cb69d317348c2e08e994829fb56ebfdfbaac34"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -681,7 +681,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
 dependencies = [
  "quote",
- "syn 2.0.119",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -1117,7 +1117,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3103,9 +3103,9 @@ checksum = "1a80800c0488c3a21695ea981a54918fbb37abf04f4d0720c453632255e2ff0e"
 
 [[package]]
 name = "owl-functional-codec"
-version = "0.0.29"
+version = "0.0.30"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ed10dcda42a5252000324124d4bfe5ac19442f90122ecfb0b08329374cd6db56"
+checksum = "3e86c7042dcbd30159d67cc161e73b4686256ec9b8adafcf2fe3ecbcee839cc5"
 dependencies = [
  "iri-namespace",
  "iri-rfc3987",
@@ -3119,9 +3119,9 @@ dependencies = [
 
 [[package]]
 name = "owl-json-codec"
-version = "0.0.17"
+version = "0.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d211f11e738488000812fe6ccd8a585d4328c2d61e5312709d9812a04dddf8e1"
+checksum = "d9259dcd9e4e635caf04e72e52bc7656f355aa71a186186952a046389882cde2"
 dependencies = [
  "futures-util",
  "iri-namespace",
@@ -3139,9 +3139,9 @@ dependencies = [
 
 [[package]]
 name = "owl-manchester-codec"
-version = "0.0.34"
+version = "0.0.39"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "87d8d6a8970501dcba57f2bc066dfd8600f0928030effd23e56beb60f170db91"
+checksum = "3e828d933fadce8a0b86b726f8d0b60b0d2d102ef584688a52c64a4287bf3f79"
 dependencies = [
  "iri-namespace",
  "iri-rfc3987",
@@ -3155,9 +3155,9 @@ dependencies = [
 
 [[package]]
 name = "owl-profile-validator"
-version = "0.0.43"
+version = "0.0.45"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "db5cd639119755039d1956fa0e6c073749ff83ea91b09054614009bef6eabdf1"
+checksum = "6349cb50fef9252f3c1a0e1a5800f72618fc395230e0fc73a38ba0a0521fabdb"
 dependencies = [
  "futures-core",
  "iri-rfc3987",
@@ -3168,9 +3168,9 @@ dependencies = [
 
 [[package]]
 name = "owl-rdf-mapping"
-version = "0.0.31"
+version = "0.0.42"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "15fd87eb3fab7a2e7270675cfb961ae57adc0568113346737fcce650d7ec8e1b"
+checksum = "98d5b029610629c5cd66858f5ef4753108b7ae78f507441ba0822809701714d1"
 dependencies = [
  "async-fs-io",
  "blake3",
@@ -3192,11 +3192,12 @@ dependencies = [
 
 [[package]]
 name = "owl-structural-model"
-version = "2.3.59"
+version = "2.3.62"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a3a7d9485f9518763679bef39677bf871b4a1e8ee4e326b739e8c9f6110eecb5"
+checksum = "d1d23be182e2fb93ba4c80cebd2789d0469ee72ad5c47606485558968d1876d7"
 dependencies = [
  "futures-core",
+ "hashbrown 0.17.2",
  "iri-rfc3987",
  "rdf-structural-model",
  "rhusky",
@@ -3206,9 +3207,9 @@ dependencies = [
 
 [[package]]
 name = "owl-xml-codec"
-version = "0.0.36"
+version = "0.0.37"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3b9b1dbdc15904390262194c34ef56116fc8db8f6955b3481998e43ceb936389"
+checksum = "971f18aaa7c1f2e1bbfa4b7a529583e528ea11cc6d673fb1718d0786afc20f60"
 dependencies = [
  "iri-namespace",
  "iri-rfc3987",
@@ -3221,7 +3222,7 @@ dependencies = [
  "smallvec",
  "thiserror 2.0.24",
  "tokio",
- "xml-input 0.0.4",
+ "xml-input",
 ]
 
 [[package]]
@@ -3304,7 +3305,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b505081fd0e3308e8039558559ca5b1b7f4c4e295ca1fcb7e02de95db2a306cb"
 dependencies = [
  "dashmap",
- "getrandom 0.3.4",
+ "getrandom 0.4.4",
  "libc",
  "oxiri 0.2.11",
  "oxrdf",
@@ -3316,7 +3317,7 @@ dependencies = [
  "sparesults",
  "spareval",
  "spargebra",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -3517,7 +3518,7 @@ dependencies = [
  "oxiri 0.2.11",
  "oxrdf",
  "ryu-js 1.0.4",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
  "tokio",
 ]
 
@@ -3533,7 +3534,7 @@ dependencies = [
  "oxsdatatypes",
  "rand 0.10.5",
  "sha2 0.11.3",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -3546,7 +3547,7 @@ dependencies = [
  "oxrdf",
  "oxrdfxml",
  "oxttl",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -3559,7 +3560,7 @@ dependencies = [
  "oxiri 0.2.11",
  "oxrdf",
  "quick-xml 0.42.0",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
  "tokio",
 ]
 
@@ -3569,7 +3570,7 @@ version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b1be10653cd3233084af84f5c13956751749187bcc23893fb6a6648450b31700"
 dependencies = [
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -3582,7 +3583,7 @@ dependencies = [
  "oxilangtag",
  "oxiri 0.2.11",
  "oxrdf",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
  "tokio",
 ]
 
@@ -4416,7 +4417,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4572,9 +4573,9 @@ dependencies = [
 
 [[package]]
 name = "rdf-jsonld-codec"
-version = "0.0.56"
+version = "0.0.57"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c351ab5c250c7357a77885a5ae0f98965ebf48fa12eef87d92e7642bcd9a1293"
+checksum = "e7ba30e09a94bdd13e69c982f0eb8ae1636c394c38bfd19f12e358ef03168d12"
 dependencies = [
  "borrow-or-share",
  "iri-rfc3987",
@@ -4591,9 +4592,9 @@ dependencies = [
 
 [[package]]
 name = "rdf-line-codec"
-version = "0.0.41"
+version = "0.0.42"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "988e53aa38f7ab97e668a6e16c355941058432c26a53abbfb4d16f4cc07966a6"
+checksum = "ff6ca4208e8818f4663670eabd026b74e8ade5d98fe1330a2fca742f634b0160"
 dependencies = [
  "borrow-or-share",
  "iri-rfc3987",
@@ -4622,9 +4623,9 @@ dependencies = [
 
 [[package]]
 name = "rdf-rdfa-codec"
-version = "0.0.33"
+version = "0.0.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "21899522a83ecdc0513a5a93b61f2e7e6fae390d30f114672b1ecbe4b6c59677"
+checksum = "d9bee43bd756714b2c81ab03d146cfc5f0a68b63b5c54f0df29ef53358ed930b"
 dependencies = [
  "encoding_rs",
  "html5ever 0.40.1",
@@ -4637,7 +4638,7 @@ dependencies = [
  "rdf-structural-model",
  "thiserror 2.0.24",
  "tokio",
- "xml-input 0.0.5",
+ "xml-input",
  "xsd-datatypes",
 ]
 
@@ -4796,9 +4797,9 @@ dependencies = [
 
 [[package]]
 name = "rdf-turtle-codec"
-version = "0.0.66"
+version = "0.0.67"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8edcb7642fe170c5d904c158c03386ad85fafc24671ea65e536f787ccb933a23"
+checksum = "4fd0c36f0bf7980ad2396d13398494effae52d4ff3c0e0afd7d46edea92cae55"
 dependencies = [
  "borrow-or-share",
  "iri-namespace",
@@ -4872,9 +4873,9 @@ dependencies = [
 
 [[package]]
 name = "rdf-xml-codec"
-version = "0.0.57"
+version = "0.0.58"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "96114d95d1681755b51f9f6cb47355ac4cdabd53c10d0a41b38c19c4f5341df4"
+checksum = "03140ecbb493783a9b1b322dbe205dda679457c4a0ae907ff97ebb74161ca7d0"
 dependencies = [
  "borrow-or-share",
  "iri-namespace",
@@ -4885,7 +4886,7 @@ dependencies = [
  "rdf-structural-model",
  "thiserror 2.0.24",
  "tokio",
- "xml-input 0.0.5",
+ "xml-input",
 ]
 
 [[package]]
@@ -5325,7 +5326,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.52.0",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -5888,7 +5889,7 @@ dependencies = [
  "memchr",
  "oxrdf",
  "quick-xml 0.42.0",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -5911,7 +5912,7 @@ dependencies = [
  "sparesults",
  "spargebra",
  "sparopt",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -5925,7 +5926,7 @@ dependencies = [
  "oxrdf",
  "peg",
  "rand 0.10.5",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -6255,10 +6256,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.4",
  "once_cell",
  "rustix",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -7213,19 +7214,6 @@ name = "writeable"
 version = "0.6.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
-
-[[package]]
-name = "xml-input"
-version = "0.0.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e92556972e5193d90f717c6a7f7b9476c2516b7bda620df108ae68447d722a14"
-dependencies = [
- "encoding_rs",
- "iri-namespace",
- "memchr",
- "thiserror 2.0.24",
- "tokio",
-]
 
 [[package]]
 name = "xml-input"

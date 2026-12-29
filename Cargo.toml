@@ -34,18 +34,21 @@ include = [
 bench = ["dep:horned-owl"]
 
 [dependencies]
-owl-profile-validator = "0.0.43"
-owl-functional-codec = "0.0.29"
-owl-xml-codec = "0.0.36"
-owl-manchester-codec = "0.0.34"
-owl-json-codec = "0.0.17"
-owl-rdf-mapping = "0.0.31"
-rdf-xml-codec = "0.0.57"
-rdf-turtle-codec = "0.0.66"
-rdf-line-codec = "0.0.41"
-owl-structural-model = "2.3.34"
-rdf-structural-model = "0.7.46"
-iri-rfc3987 = "0.3.31"
+# These three come first: Dependabot takes the crates in this order, one at a
+# time, and leaves a crate out without a word when it needs a newer version of a
+# shared crate than Cargo.lock still has at that moment.
+iri-rfc3987 = "0.3.33"
+rdf-structural-model = "0.7.51"
+owl-structural-model = "2.3.62"
+owl-profile-validator = "0.0.45"
+owl-functional-codec = "0.0.30"
+owl-xml-codec = "0.0.37"
+owl-manchester-codec = "0.0.39"
+owl-json-codec = "0.0.18"
+owl-rdf-mapping = "0.0.42"
+rdf-xml-codec = "0.0.58"
+rdf-turtle-codec = "0.0.67"
+rdf-line-codec = "0.0.42"
 futures-util = { version = "0.3", default-features = false, features = ["std"] }
 tokio = { version = "1", features = ["fs", "io-util", "macros", "rt", "time"] }
 horned-owl = { version = "7.1.0", optional = true }
@@ -60,8 +63,8 @@ path = "src/main.rs"
 [dev-dependencies]
 # the competitor harness measures horned-owl whether or not `bench` is on
 horned-owl = "7.1.0"
-rdf-jsonld-codec = "0.0.56"
-rdf-rdfa-codec = "0.0.33"
+rdf-jsonld-codec = "0.0.57"
+rdf-rdfa-codec = "0.0.34"
 # the pinned RDFa suites decide each case with a SPARQL ASK query, as the codec's own tests do
 oxigraph = { version = "0.5", default-features = false }
 regex = "1"

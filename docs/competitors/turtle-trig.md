@@ -53,7 +53,7 @@ Run by `tests/competitors` on the same pinned W3C fixtures for every row.
 <!-- compliance:turtle -->
 | Implementation | Version | Turtle 1.1 syntax | Turtle 1.1 evaluation | Turtle 1.1 round-trip | TriG 1.1 syntax | TriG 1.1 evaluation | TriG 1.1 round-trip | Turtle 1.2 syntax | Turtle 1.2 evaluation | Turtle 1.2 round-trip | TriG 1.2 syntax | TriG 1.2 evaluation | TriG 1.2 round-trip |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **rdf-turtle-codec** (ours) | 0.0.59 | 168 / 168 | 145 / 145 | 145 / 145 | 213 / 213 | 143 / 143 | 143 / 143 | 77 / 77 | 32 / 32 | 32 / 32 | 38 / 38 | 26 / 26 | 26 / 26 |
+| **rdf-turtle-codec** (ours) | 0.0.67 | 168 / 168 | 145 / 145 | 145 / 145 | 213 / 213 | 143 / 143 | 143 / 143 | 77 / 77 | 32 / 32 | 32 / 32 | 38 / 38 | 26 / 26 | 26 / 26 |
 | oxttl | 0.2.6 | 168 / 168 | 145 / 145 | 145 / 145 | 213 / 213 | 143 / 143 | 143 / 143 | 77 / 77 | 32 / 32 | 32 / 32 | 38 / 38 | 26 / 26 | 26 / 26 |
 | rio_turtle | 0.8.6 | 168 / 168 | 145 / 145 | 145 / 145 | 213 / 213 | 143 / 143 | 143 / 143 | 48 / 77 | 0 / 32 | 0 / 32 | 26 / 38 | 0 / 26 | 0 / 26 |
 | sophia_turtle | 0.10.0 | 168 / 168 | 145 / 145 | 145 / 145 | 213 / 213 | 143 / 143 | 143 / 143 | 77 / 77 | 32 / 32 | 32 / 32 | 38 / 38 | 26 / 26 | 26 / 26 |
