@@ -48,7 +48,7 @@ Forks of oxttl (same API): pometry-oxttl 0.2.5, oxttl_elevont 0.2.0-beta.1, incr
 
 ## Compliance, measured
 
-Run by `tests/competitors` on the same pinned W3C fixtures for every row.
+Run by `program/tests/competitors` on the same pinned W3C fixtures for every row.
 
 <!-- compliance:turtle -->
 | Implementation | Version | Turtle 1.1 syntax | Turtle 1.1 evaluation | Turtle 1.1 round-trip | TriG 1.1 syntax | TriG 1.1 evaluation | TriG 1.1 round-trip | Turtle 1.2 syntax | Turtle 1.2 evaluation | Turtle 1.2 round-trip | TriG 1.2 syntax | TriG 1.2 evaluation | TriG 1.2 round-trip |

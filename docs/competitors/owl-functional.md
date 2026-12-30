@@ -39,7 +39,7 @@ Our codec: `owl-functional-codec` (first row of every table).
 
 ## Compliance, measured
 
-Run by `tests/competitors` on the same pinned W3C fixtures for every row.
+Run by `program/tests/competitors` on the same pinned W3C fixtures for every row.
 
 <!-- compliance:functional -->
 | Implementation | Version | Functional parse | Functional = reference | Functional writer round trip |

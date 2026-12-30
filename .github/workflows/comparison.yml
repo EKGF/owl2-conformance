@@ -40,13 +40,13 @@ jobs:
         with: { repository: legra-ai/rdf-jsonld-codec, ref: c16c2597ae7b687dbcf01ff6f718df63ca7a09db, path: fixtures/rdf-jsonld-codec }
       - uses: actions/checkout@v7
         with: { repository: legra-ai/rdf-rdfa-codec, ref: b4972dcc7a47b7ca3ebab042d3408de584ace4d7, path: fixtures/rdf-rdfa-codec }
-      - run: cargo clippy --locked --tests --features bench -- -D warnings
+      - run: cargo clippy --locked -p owl2-conformance-program --tests --features bench -- -D warnings
       - name: Test when a committed table is stale
-        run: cargo test --locked --release --test competitor_tables
+        run: cargo test --locked --release -p owl2-conformance-program --test competitor_tables
       - name: Run every competitor over the pinned suites and require the committed tables
         env:
           OWL2_FIXTURES: ${{ github.workspace }}/fixtures
-        run: cargo test --locked --release --test competitors
+        run: cargo test --locked --release -p owl2-conformance-program --test competitors
 
   report:
     # Nobody looks at a run that starts by itself: a failure on main opens an issue.

@@ -46,7 +46,7 @@ Each format page has, in order:
    `no_std`/WASM). Our codec is the first row.
 2. **Compliance, measured**: pass/total of every Rust implementation on the
    **same pinned W3C fixtures our codecs use**, run by
-   the `tests/competitors` harness. These tables are
+   the `program/tests/competitors` harness. These tables are
    generated; do not edit them (see
    [Regenerating the compliance tables](#regenerating-the-compliance-tables)). Cases that crash or exceed their
    time limit count as failures. Project claims are never used here.
@@ -58,8 +58,8 @@ Each format page has, in order:
 
 ```sh
 # one checkout per codec repository, at the commits pinned in .github/workflows/comparison.yml
-OWL2_FIXTURES=<dir> cargo test --release --test competitors -- --write   # regenerate
-OWL2_FIXTURES=<dir> cargo test --release --test competitors              # check (CI)
+OWL2_FIXTURES=<dir> cargo test --release -p owl2-conformance-program --test competitors -- --write   # regenerate
+OWL2_FIXTURES=<dir> cargo test --release -p owl2-conformance-program --test competitors              # check (CI)
 ```
 
 The CI job `competitor-compliance` checks out the five codec repositories at

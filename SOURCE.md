@@ -6,8 +6,8 @@ permalink: /source/
 
 # Source of the pinned W3C OWL 2 test cases
 
-The harness runs W3C's own archive of the approved OWL 2 test cases. The
-file is copied byte for byte: it is never edited, and it is compiled into the
+The [program](docs/program.md) runs W3C's own archive of the approved OWL 2 test
+cases. The file is copied byte for byte: it is never edited, and it is compiled into the
 `owl2-conformance` binary as it is.
 
 | Field | Value |
@@ -53,8 +53,9 @@ document's status. It gives no right to change the document.
 Copyright © 2009 World Wide Web Consortium.
 <https://www.w3.org/copyright/document-license-2023/>
 
-The file `corpus/LICENSE` in the repository and in the crate holds this
-notice and the full licence text, and `owl2-conformance --notice` prints it.
+The file `corpus/LICENSE` holds this notice and the full licence text, and
+`owl2-conformance --notice` prints it. The crate `owl2-conformance` has the same
+cases as one file for each document, with the licence and a notice beside them.
 The rest of the project is under the Apache License 2.0.
 
 Because the file may not be changed, a test case that is wrong stays as it
