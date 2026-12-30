@@ -1,0 +1,5 @@
+<http://example.org/C> <http://www.w3.org/2002/07/owl#allValuesFrom> <http://example.org/E> .
+<http://example.org/C> <http://www.w3.org/2002/07/owl#onProperty> <http://example.org/p> .
+<http://example.org/D> <http://www.w3.org/2002/07/owl#allValuesFrom> <http://example.org/F> .
+<http://example.org/D> <http://www.w3.org/2002/07/owl#onProperty> <http://example.org/p> .
+<http://example.org/E> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://example.org/F> .

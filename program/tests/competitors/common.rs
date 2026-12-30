@@ -6,9 +6,9 @@ use std::path::{Path, PathBuf};
 use super::committed::Comparison;
 
 /// The directory of the comparison pages; each format has its own page there.
-const DOCUMENTS: &str = "docs/competitors";
+const DOCUMENTS: &str = "../docs/competitors";
 /// Where every failed case id is listed (diff-able, not prose).
-const FAILURES: &str = "docs/competitors-failures.tsv";
+const FAILURES: &str = "../docs/competitors-failures.tsv";
 
 /// The format whose matrix a row belongs to; it names the page and the marker in it.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
@@ -158,7 +158,7 @@ impl Outcomes {
 /// competitor), the highest is the one the harness depends on directly.
 /// An unknown package yields `?`, which shows up in the diff.
 pub fn locked_version(package: &str) -> String {
-    let lock = include_str!("../../Cargo.lock");
+    let lock = include_str!("../../../Cargo.lock");
     let header = format!("name = \"{package}\"");
     let mut versions: Vec<(Vec<u64>, String)> = Vec::new();
     let mut lines = lock.lines();

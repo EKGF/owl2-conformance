@@ -6,8 +6,8 @@
 //!
 //! ```sh
 //! OWL2_FIXTURES=<dir holding one checkout per codec repository> \
-//!     cargo test --release --test competitors            # check
-//! OWL2_FIXTURES=... cargo test --release --test competitors -- --write
+//!     cargo test --release -p owl2-conformance-program --test competitors            # check
+//! OWL2_FIXTURES=... cargo test --release -p owl2-conformance-program --test competitors -- --write
 //! ```
 
 mod committed;

@@ -1,130 +1,51 @@
-[package]
-name = "owl2-conformance"
+[workspace]
+members = ["program"]
+
+[workspace.package]
 version = "0.0.11"
 edition = "2024"
 rust-version = "1.99.1"
-description = "Runs the approved W3C OWL 2 test cases against the Legra OWL 2 codecs, RDF mapping and profile validator, and reports the results"
 repository = "https://github.com/EKGF/owl2-conformance"
 homepage = "https://ekgf.org/owl2-conformance/"
-documentation = "https://ekgf.org/owl2-conformance/"
-# The harness is Apache-2.0 (LICENSE). The package and the binary also hold
-# W3C's archive of the approved OWL 2 test cases, unmodified, under the W3C
-# Document License, which SPDX does not list: its text and the required
-# notice are in corpus/LICENSE.
 license = "Apache-2.0 AND LicenseRef-W3C-Document-License-2023"
+
+[package]
+name = "owl2-conformance"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Conformance suites for OWL 2: the approved test cases of the W3C, and a case for each rule of OWL 2 RL"
+repository.workspace = true
+homepage.workspace = true
+# The code and our own cases are Apache-2.0 (LICENSE). The package also holds
+# the W3C's approved test cases of OWL 2 under the W3C Document License, which
+# SPDX does not list: see suites/w3c-owl2/LICENSE and NOTICE.txt.
+license.workspace = true
 readme = "README.md"
-keywords = ["owl", "owl2", "ontology", "conformance", "w3c"]
-categories = ["command-line-utilities", "science", "development-tools::testing"]
-# The competitor comparison (tests/competitors, docs/) needs the codec
-# repositories' fixtures and is not part of the installable harness.
+keywords = ["owl", "owl2", "conformance", "reasoning", "w3c"]
+categories = ["development-tools::testing"]
+# The program and its comparison with other tools are in program/, which is a
+# package of its own and is not published.
 include = [
     "/src",
-    "/corpus",
+    "/suites",
+    "/tests",
+    "/build.rs",
     "/Cargo.toml",
     "/Cargo.lock",
     "/README.md",
-    "/REPORT.md",
-    "/ERRATA.md",
-    "/SOURCE.md",
     "/LICENSE",
 ]
 
-[features]
-# The `bench` subcommand, which compares parsing speed with horned-owl.
-bench = ["dep:horned-owl"]
-
 [dependencies]
-# These three come first: Dependabot takes the crates in this order, one at a
-# time, and leaves a crate out without a word when it needs a newer version of a
-# shared crate than Cargo.lock still has at that moment.
-iri-rfc3987 = "0.3.33"
-rdf-structural-model = "0.7.51"
-owl-structural-model = "2.3.62"
-owl-profile-validator = "0.0.45"
-owl-functional-codec = "0.0.30"
-owl-xml-codec = "0.0.37"
-owl-manchester-codec = "0.0.39"
-owl-json-codec = "0.0.18"
-owl-rdf-mapping = "0.0.42"
-rdf-xml-codec = "0.0.58"
-rdf-turtle-codec = "0.0.67"
-rdf-line-codec = "0.0.42"
-futures-util = { version = "0.3", default-features = false, features = ["std"] }
-tokio = { version = "1", features = ["fs", "io-util", "macros", "rt", "time"] }
-horned-owl = { version = "7.1.0", optional = true }
-thiserror = "2"
+conformance-core = "0.0"
 
-[[bin]]
-name = "owl2-conformance"
-path = "src/main.rs"
-
-# Competitor compliance harness (tests/competitors): every crate below is a
-# development dependency, so none of them reaches the conformance binary.
 [dev-dependencies]
-# the competitor harness measures horned-owl whether or not `bench` is on
-horned-owl = "7.1.0"
-rdf-jsonld-codec = "0.0.57"
-rdf-rdfa-codec = "0.0.34"
-# the pinned RDFa suites decide each case with a SPARQL ASK query, as the codec's own tests do
-oxigraph = { version = "0.5", default-features = false }
-regex = "1"
-serde_json = "1"
-# rudof_rdfa returns rudof_rdf's in-memory graph, which needs rudof_rdf's traits to be read
-rudof_rdf = { version = "0.3.49", default-features = false }
-oxrdf = { version = "0.3", features = ["rdfc-10"] }
-oxttl = "0.2.6"
+# A second reader of RDF/XML, to check our conversions. Not used by the crate
+# itself.
 oxrdfxml = "0.2.6"
-oxjsonld = "0.2.8"
-oxiri = "0.3.1"
-rio_api = "0.8.6"
-rio_turtle = "0.8.6"
-rio_xml = "0.8.6"
-# rio_xml names its base IRI type from oxiri 0.2 (the oxiri above is 0.3).
-oxiri02 = { package = "oxiri", version = "0.2" }
-sophia_iri = "0.10.0"
-# the model type oxixml-rdfxml consumes and produces
-oxixml-model = "0.1.3"
-# the statement trait of the triples rdf-reader-rdfxml yields
-sophia_api = "0.10.0"
-sophia_turtle = "0.10.0"
-sophia_xml = "0.10.0"
-sophia_jsonld = "0.10.0"
-nquads-syntax = "0.21.0"
-turtle-syntax = "6.0.0"
-json-ld = "0.23.0"
-oxixml-turtle = "0.1.3"
-oxixml-rdfxml = "0.1.3"
-oxixml-jsonld = "0.1.3"
-oxixml-rdfa = "0.1.3"
-rudof_rdfa = "0.3.49"
-graph-rdfa-processor = "0.4.0"
-# rdf-model and objio are the reader crates' own interfaces: without them their
-# output terms (rdf-model) and rdftk_io's readers (objio, rdftk_core) cannot be read.
-rdf-model = { version = "=0.5.0", default-features = false, features = ["oxrdf"] }
-objio = "0.1.1"
-rdftk_core = "0.5.7"
-rdf-reader-ntriples = "0.5.0"
-rdf-reader-nquads = "0.5.0"
-rdf-reader-turtle = "0.5.0"
-rdf-reader-trig = "0.5.0"
-rdf-reader-rdfxml = "0.5.0"
-rdf-reader-jsonld = "0.5.0"
-rdftk_io = "0.3.4"
-horned-pest = "0.2.0"
-horned-profile = "7.1.0"
-tree-sitter-owl-ms = "1.5.1"
-# Drives the tree-sitter-owl-ms grammar; the grammar crate exports only its language function.
-tree-sitter = "0.27"
-snomed-owl = "0.67.0"
-purrdf-rdf = "5.1.2"
-turtle-syntax-next = "7.0.1"
-# turtle-syntax-next names its blank-node generator and base IRI from these versions
-rdf-types-022 = { package = "rdf-types", version = "0.22.5" }
-iref3 = { package = "iref", version = "3" }
-jsonld = "0.32.0"
-tree-sitter-owl-fn = "1.5.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
-[[test]]
-name = "competitors"
-path = "tests/competitors/main.rs"
-harness = false
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"

@@ -1,0 +1,94 @@
+# The rules of OWL 2 RL (OWL 2 Profiles, tables 4 to 9), in the notation of the cases.
+# Read "T(?x, owl:sameAs, ?y)" of the specification as "?x owl:sameAs ?y". "false" is a contradiction.
+# "?l[?a ...]" is LIST[?l, ?a, ...]: "each ?a" holds for every member, "some ?a" for any one member,
+# "two ?a ?b" for two members at different places. "chain" and "key" are the lists of prp-spo2 and prp-key.
+
+# Table 4. eq-ref holds for every term of every fact, eq-diff2 and eq-diff3 for any two places in the list.
+eq-ref: ?s ?p ?o => ?s owl:sameAs ?s . ?p owl:sameAs ?p . ?o owl:sameAs ?o
+eq-sym: ?x owl:sameAs ?y => ?y owl:sameAs ?x
+eq-trans: ?x owl:sameAs ?y . ?y owl:sameAs ?z => ?x owl:sameAs ?z
+eq-rep-s: ?s owl:sameAs ?s2 . ?s ?p ?o => ?s2 ?p ?o
+eq-rep-p: ?p owl:sameAs ?p2 . ?s ?p ?o => ?s ?p2 ?o
+eq-rep-o: ?o owl:sameAs ?o2 . ?s ?p ?o => ?s ?p ?o2
+eq-diff1: ?x owl:sameAs ?y . ?x owl:differentFrom ?y => false
+eq-diff2: ?x a owl:AllDifferent . ?x owl:members ?l . two ?l ?a ?b . ?a owl:sameAs ?b => false
+eq-diff3: ?x a owl:AllDifferent . ?x owl:distinctMembers ?l . two ?l ?a ?b . ?a owl:sameAs ?b => false
+
+# Table 5
+prp-ap: => rdfs:label a owl:AnnotationProperty . rdfs:comment a owl:AnnotationProperty . rdfs:seeAlso a owl:AnnotationProperty . rdfs:isDefinedBy a owl:AnnotationProperty . owl:deprecated a owl:AnnotationProperty . owl:versionInfo a owl:AnnotationProperty . owl:priorVersion a owl:AnnotationProperty . owl:backwardCompatibleWith a owl:AnnotationProperty . owl:incompatibleWith a owl:AnnotationProperty
+prp-dom: ?p rdfs:domain ?c . ?x ?p ?y => ?x a ?c
+prp-rng: ?p rdfs:range ?c . ?x ?p ?y => ?y a ?c
+prp-fp: ?p a owl:FunctionalProperty . ?x ?p ?y1 . ?x ?p ?y2 => ?y1 owl:sameAs ?y2
+prp-ifp: ?p a owl:InverseFunctionalProperty . ?x1 ?p ?y . ?x2 ?p ?y => ?x1 owl:sameAs ?x2
+prp-irp: ?p a owl:IrreflexiveProperty . ?x ?p ?x => false
+prp-symp: ?p a owl:SymmetricProperty . ?x ?p ?y => ?y ?p ?x
+prp-asyp: ?p a owl:AsymmetricProperty . ?x ?p ?y . ?y ?p ?x => false
+prp-trp: ?p a owl:TransitiveProperty . ?x ?p ?y . ?y ?p ?z => ?x ?p ?z
+prp-spo1: ?p1 rdfs:subPropertyOf ?p2 . ?x ?p1 ?y => ?x ?p2 ?y
+prp-spo2: ?p owl:propertyChainAxiom ?l . chain ?l ?u ?v => ?u ?p ?v
+prp-eqp1: ?p1 owl:equivalentProperty ?p2 . ?x ?p1 ?y => ?x ?p2 ?y
+prp-eqp2: ?p1 owl:equivalentProperty ?p2 . ?x ?p2 ?y => ?x ?p1 ?y
+prp-pdw: ?p1 owl:propertyDisjointWith ?p2 . ?x ?p1 ?y . ?x ?p2 ?y => false
+prp-adp: ?x a owl:AllDisjointProperties . ?x owl:members ?l . two ?l ?p ?q . ?u ?p ?v . ?u ?q ?v => false
+prp-inv1: ?p1 owl:inverseOf ?p2 . ?x ?p1 ?y => ?y ?p2 ?x
+prp-inv2: ?p1 owl:inverseOf ?p2 . ?x ?p2 ?y => ?y ?p1 ?x
+prp-key: ?c owl:hasKey ?l . ?x a ?c . ?y a ?c . key ?l ?x ?y => ?x owl:sameAs ?y
+prp-npa1: ?x owl:sourceIndividual ?i1 . ?x owl:assertionProperty ?p . ?x owl:targetIndividual ?i2 . ?i1 ?p ?i2 => false
+prp-npa2: ?x owl:sourceIndividual ?i . ?x owl:assertionProperty ?p . ?x owl:targetValue ?v . ?i ?p ?v => false
+
+# Table 6
+cls-thing: => owl:Thing a owl:Class
+cls-nothing1: => owl:Nothing a owl:Class
+cls-nothing2: ?x a owl:Nothing => false
+cls-int1: ?c owl:intersectionOf ?l . some ?l ?d . ?y a ?d . all ?l ?y => ?y a ?c
+cls-int2: ?c owl:intersectionOf ?l . ?y a ?c . some ?l ?d => ?y a ?d
+cls-uni: ?c owl:unionOf ?l . some ?l ?d . ?y a ?d => ?y a ?c
+cls-com: ?c1 owl:complementOf ?c2 . ?x a ?c1 . ?x a ?c2 => false
+cls-svf1: ?x owl:someValuesFrom ?y . ?x owl:onProperty ?p . ?u ?p ?v . ?v a ?y => ?u a ?x
+cls-svf2: ?x owl:someValuesFrom owl:Thing . ?x owl:onProperty ?p . ?u ?p ?v => ?u a ?x
+cls-avf: ?x owl:allValuesFrom ?y . ?x owl:onProperty ?p . ?u a ?x . ?u ?p ?v => ?v a ?y
+cls-hv1: ?x owl:hasValue ?y . ?x owl:onProperty ?p . ?u a ?x => ?u ?p ?y
+cls-hv2: ?x owl:hasValue ?y . ?x owl:onProperty ?p . ?u ?p ?y => ?u a ?x
+cls-maxc1: ?x owl:maxCardinality "0"^^xsd:nonNegativeInteger . ?x owl:onProperty ?p . ?u a ?x . ?u ?p ?y => false
+cls-maxc2: ?x owl:maxCardinality "1"^^xsd:nonNegativeInteger . ?x owl:onProperty ?p . ?u a ?x . ?u ?p ?y1 . ?u ?p ?y2 => ?y1 owl:sameAs ?y2
+cls-maxqc1: ?x owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger . ?x owl:onProperty ?p . ?x owl:onClass ?c . ?u a ?x . ?u ?p ?y . ?y a ?c => false
+cls-maxqc2: ?x owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger . ?x owl:onProperty ?p . ?x owl:onClass owl:Thing . ?u a ?x . ?u ?p ?y => false
+cls-maxqc3: ?x owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger . ?x owl:onProperty ?p . ?x owl:onClass ?c . ?u a ?x . ?u ?p ?y1 . ?y1 a ?c . ?u ?p ?y2 . ?y2 a ?c => ?y1 owl:sameAs ?y2
+cls-maxqc4: ?x owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger . ?x owl:onProperty ?p . ?x owl:onClass owl:Thing . ?u a ?x . ?u ?p ?y1 . ?u ?p ?y2 => ?y1 owl:sameAs ?y2
+cls-oo: ?c owl:oneOf ?l . some ?l ?y => ?y a ?c
+
+# Table 7
+cax-sco: ?c1 rdfs:subClassOf ?c2 . ?x a ?c1 => ?x a ?c2
+cax-eqc1: ?c1 owl:equivalentClass ?c2 . ?x a ?c1 => ?x a ?c2
+cax-eqc2: ?c1 owl:equivalentClass ?c2 . ?x a ?c2 => ?x a ?c1
+cax-dw: ?c1 owl:disjointWith ?c2 . ?x a ?c1 . ?x a ?c2 => false
+cax-adc: ?x a owl:AllDisjointClasses . ?x owl:members ?l . two ?l ?c ?d . ?z a ?c . ?z a ?d => false
+
+# Table 8. "type", "same", "other" and "outside" compare the values of literals.
+dt-type1: => rdf:PlainLiteral a rdfs:Datatype . rdf:XMLLiteral a rdfs:Datatype . rdfs:Literal a rdfs:Datatype . xsd:decimal a rdfs:Datatype . xsd:integer a rdfs:Datatype . xsd:nonNegativeInteger a rdfs:Datatype . xsd:nonPositiveInteger a rdfs:Datatype . xsd:positiveInteger a rdfs:Datatype . xsd:negativeInteger a rdfs:Datatype . xsd:long a rdfs:Datatype . xsd:int a rdfs:Datatype . xsd:short a rdfs:Datatype . xsd:byte a rdfs:Datatype . xsd:unsignedLong a rdfs:Datatype . xsd:unsignedInt a rdfs:Datatype . xsd:unsignedShort a rdfs:Datatype . xsd:unsignedByte a rdfs:Datatype . xsd:float a rdfs:Datatype . xsd:double a rdfs:Datatype . xsd:string a rdfs:Datatype . xsd:normalizedString a rdfs:Datatype . xsd:token a rdfs:Datatype . xsd:language a rdfs:Datatype . xsd:Name a rdfs:Datatype . xsd:NCName a rdfs:Datatype . xsd:NMTOKEN a rdfs:Datatype . xsd:boolean a rdfs:Datatype . xsd:hexBinary a rdfs:Datatype . xsd:base64Binary a rdfs:Datatype . xsd:anyURI a rdfs:Datatype . xsd:dateTime a rdfs:Datatype . xsd:dateTimeStamp a rdfs:Datatype
+dt-type2: type ?lt ?dt => ?lt a ?dt
+dt-eq: same ?lt1 ?lt2 => ?lt1 owl:sameAs ?lt2
+dt-diff: other ?lt1 ?lt2 => ?lt1 owl:differentFrom ?lt2
+dt-not-type: ?lt a ?dt . outside ?lt ?dt => false
+
+# Table 9
+scm-cls: ?c a owl:Class => ?c rdfs:subClassOf ?c . ?c owl:equivalentClass ?c . ?c rdfs:subClassOf owl:Thing . owl:Nothing rdfs:subClassOf ?c
+scm-sco: ?c1 rdfs:subClassOf ?c2 . ?c2 rdfs:subClassOf ?c3 => ?c1 rdfs:subClassOf ?c3
+scm-eqc1: ?c1 owl:equivalentClass ?c2 => ?c1 rdfs:subClassOf ?c2 . ?c2 rdfs:subClassOf ?c1
+scm-eqc2: ?c1 rdfs:subClassOf ?c2 . ?c2 rdfs:subClassOf ?c1 => ?c1 owl:equivalentClass ?c2
+scm-op: ?p a owl:ObjectProperty => ?p rdfs:subPropertyOf ?p . ?p owl:equivalentProperty ?p
+scm-dp: ?p a owl:DatatypeProperty => ?p rdfs:subPropertyOf ?p . ?p owl:equivalentProperty ?p
+scm-spo: ?p1 rdfs:subPropertyOf ?p2 . ?p2 rdfs:subPropertyOf ?p3 => ?p1 rdfs:subPropertyOf ?p3
+scm-eqp1: ?p1 owl:equivalentProperty ?p2 => ?p1 rdfs:subPropertyOf ?p2 . ?p2 rdfs:subPropertyOf ?p1
+scm-eqp2: ?p1 rdfs:subPropertyOf ?p2 . ?p2 rdfs:subPropertyOf ?p1 => ?p1 owl:equivalentProperty ?p2
+scm-dom1: ?p rdfs:domain ?c1 . ?c1 rdfs:subClassOf ?c2 => ?p rdfs:domain ?c2
+scm-dom2: ?p2 rdfs:domain ?c . ?p1 rdfs:subPropertyOf ?p2 => ?p1 rdfs:domain ?c
+scm-rng1: ?p rdfs:range ?c1 . ?c1 rdfs:subClassOf ?c2 => ?p rdfs:range ?c2
+scm-rng2: ?p2 rdfs:range ?c . ?p1 rdfs:subPropertyOf ?p2 => ?p1 rdfs:range ?c
+scm-hv: ?c1 owl:hasValue ?i . ?c1 owl:onProperty ?p1 . ?c2 owl:hasValue ?i . ?c2 owl:onProperty ?p2 . ?p1 rdfs:subPropertyOf ?p2 => ?c1 rdfs:subClassOf ?c2
+scm-svf1: ?c1 owl:someValuesFrom ?y1 . ?c1 owl:onProperty ?p . ?c2 owl:someValuesFrom ?y2 . ?c2 owl:onProperty ?p . ?y1 rdfs:subClassOf ?y2 => ?c1 rdfs:subClassOf ?c2
+scm-svf2: ?c1 owl:someValuesFrom ?y . ?c1 owl:onProperty ?p1 . ?c2 owl:someValuesFrom ?y . ?c2 owl:onProperty ?p2 . ?p1 rdfs:subPropertyOf ?p2 => ?c1 rdfs:subClassOf ?c2
+scm-avf1: ?c1 owl:allValuesFrom ?y1 . ?c1 owl:onProperty ?p . ?c2 owl:allValuesFrom ?y2 . ?c2 owl:onProperty ?p . ?y1 rdfs:subClassOf ?y2 => ?c1 rdfs:subClassOf ?c2
+scm-avf2: ?c1 owl:allValuesFrom ?y . ?c1 owl:onProperty ?p1 . ?c2 owl:allValuesFrom ?y . ?c2 owl:onProperty ?p2 . ?p1 rdfs:subPropertyOf ?p2 => ?c2 rdfs:subClassOf ?c1
+scm-int: ?c owl:intersectionOf ?l . some ?l ?d => ?c rdfs:subClassOf ?d
+scm-uni: ?c owl:unionOf ?l . some ?l ?d => ?d rdfs:subClassOf ?c

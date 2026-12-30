@@ -1,189 +1,176 @@
 # owl2-conformance
 
-**Runs the official W3C test cases for OWL 2 against the Legra OWL and RDF
-crates, and publishes the result: what passes, what fails, and where a test
-case itself is wrong.**
+**Test how well your product follows OWL 2: with the approved test cases of the W3C, and with small cases for each rule of
+OWL 2 RL.**
 
-OWL 2 is the W3C language for writing down knowledge as an *ontology*. One
-ontology can be written in several file formats (*syntaxes*): Functional-Style,
-OWL/XML, Manchester, RDF/XML and Turtle, and the newer
-[OWL/JSON](https://legra-ai.github.io/owl-json-codec/spec/owl-json/). The W3C published a set of
-[approved test cases](https://www.w3.org/TR/owl2-conformance/) so that every
-tool reads these formats the same way and agrees on which simpler subset of
-OWL (a *profile*: EL, QL or RL) an ontology fits.
+OWL is the W3C's language for saying what the words in your data mean. This crate has questions such as "does this follow
+from that?" and "is there a contradiction in this?", with the right answers. You connect your product through one trait of
+[`conformance-core`](https://github.com/EKGF/conformance-core). It asks the questions, judges the answers and shows the results.
 
-This repository is the test harness that runs those 355 approved cases. It is
-a program, not a library: [install it](#install-and-run) with
-`cargo install owl2-conformance` and run the same cases yourself. For each
-case it checks that our crates
+Your product depends on this crate, as a development dependency. This crate depends on no reader or reasoner.
 
-- read every file of the case,
-- get the same ontology from every format,
-- write the ontology and read it back unchanged, and
-- give the profile verdict the test case states.
+## The suites
 
-The crates under test are
-[owl-functional-codec](https://legra-ai.github.io/owl-functional-codec/),
-[owl-xml-codec](https://legra-ai.github.io/owl-xml-codec/),
-[owl-manchester-codec](https://legra-ai.github.io/owl-manchester-codec/),
-[owl-json-codec](https://legra-ai.github.io/owl-json-codec/),
-[owl-rdf-mapping](https://legra-ai.github.io/owl-rdf-mapping/),
-[rdf-xml-codec](https://legra-ai.github.io/rdf-xml-codec/),
-[rdf-turtle-codec](https://legra-ai.github.io/rdf-turtle-codec/) and
-[owl-profile-validator](https://legra-ai.github.io/owl-profile-validator/).
-
-## Where to start
-
-| If you want to… | Read |
+| Type | What it has |
 | --- | --- |
-| See the current pass counts | [Results](REPORT.md) |
-| Know why some checks are counted as an erratum, not a pass | [Errata](ERRATA.md) |
-| Compare features and W3C compliance with other RDF and OWL tools | [Comparison with other tools](docs/competitors/index.md) |
-| Know where the test cases come from and how the copy is verified | [Source of the test cases](SOURCE.md) |
-| Run the test cases on your own machine | [Install and run](#install-and-run), below |
-| Understand exactly what each check does | [Checks](#checks), below |
+| `W3c` | The 355 approved test cases of the W3C, with 3,084 checks. The files are as the W3C published them. Known mistakes are listed apart, with a reason |
+| `RlRules` | 163 cases of our own, with 279 checks, for the 78 rules of OWL 2 RL |
 
-CI runs the harness on every change and fails when the
-[results](REPORT.md) differ from the committed page, so every improvement or
-regression is an explicit diff.
+`W3c` has selections of checks that belong together:
 
-## Install and run
+| Method | Checks |
+| --- | --- |
+| `rl_with_rdf_based_semantics()` | What follows from ontologies in OWL 2 RL, as RDF graphs. Take this one for a product that applies rules |
+| `logic(language, semantics)` | The same for OWL 2 Full, DL, EL, QL or RL, with the Direct or the RDF-Based Semantics |
+| `membership(language)` | Which ontologies are in a language |
+| `reading_rdf_xml()`, `reading_functional_syntax()` | Which documents can be read |
+| `same_in_both_syntaxes()` | Whether two documents in different syntaxes state the same ontology |
 
-The harness is one command-line program. It needs
-[Rust](https://www.rust-lang.org/tools/install) 1.99.1 or later.
+For another choice, use `Selection` of `conformance-core` with `W3c::suite()`.
 
-```sh
-cargo install owl2-conformance --locked
-owl2-conformance --output report.md
+## Connect a rules engine
+
+Put this in `tests/owl2.rs`, and `harness = false` for that test in `Cargo.toml`:
+
+```rust,no_run
+use owl2_conformance::conformance_core::index::MediaType;
+use owl2_conformance::conformance_core::judge::Answer;
+use owl2_conformance::conformance_core::product::{
+    Asked, FactSink, Product, ProductIdentity, Question, Reply,
+};
+use owl2_conformance::conformance_core::runner::Runner;
+use owl2_conformance::{RlRules, W3c};
+use std::process::ExitCode;
+
+struct MyRules;
+
+impl Product for MyRules {
+    fn identity(&self) -> Option<ProductIdentity> {
+        Some(ProductIdentity { name: "my-rules".into(), version: "1.0.0".into(), iri: None })
+    }
+
+    fn reads(&self, media_type: &MediaType) -> bool {
+        ["application/rdf+xml", "text/turtle", "application/n-triples"].contains(&media_type.as_str())
+    }
+
+    async fn answer(&self, question: &Question, facts: &mut FactSink) -> Reply {
+        let (Asked::Consistency { premise } | Asked::Entailment { premise, .. }) = &question.asked
+        else {
+            return Answer::Unsupported("it only applies rules".into()).into();
+        };
+        // Read the premise and what it imports from `question.imports`. Send its facts, and all that follow, in N-Quads.
+        let _document = premise.open().await.expect("the suite is not damaged");
+        facts.send_all("<urn:a> <urn:p> <urn:b> .\n".as_bytes()).await.expect("the facts are right");
+        Reply::Facts { contradiction: false }
+    }
+}
+
+#[tokio::main]
+async fn main() -> ExitCode {
+    let w3c = W3c::open().expect("the suite is in the crate");
+    let rules = RlRules::open().expect("the suite is in the crate");
+    Runner::new(MyRules).select(w3c.rl_with_rdf_based_semantics()).select(rules.all()).main().await
+}
 ```
 
-The first line builds the program from
-[crates.io](https://crates.io/crates/owl2-conformance); `--locked` builds it
-with the versions of our crates that produced the published
-[results](REPORT.md). The second line runs the 355 approved test cases, which
-takes a few seconds, and writes the results to `report.md`. Without
-`--output` the results are printed on the screen.
+`cargo test --test owl2` then has a test for each check. A reasoner that proves things returns an answer, such as
+`Answer::Proved`, and sends no facts.
 
-The test cases are built into the program, so it needs no other file and no
-network. They are W3C's own archive of the approved cases, unchanged
-([Source of the test cases](SOURCE.md)).
+There is no special trait for a reasoner or a rules engine. `Product` takes both kinds of answer, and another trait would save
+no more than the three lines that choose the premise.
 
-The report is the same page as [Results](REPORT.md). It has one table for each
-of the four checks described [below](#checks). Each row counts how many
-checks **passed**, how many **failed** (a defect in our crates), how many are
-an **erratum** (the test case itself contradicts the W3C specification; each
-one is explained in [Errata](ERRATA.md)), how many are **undecided** and how
-many are **blocked**. After the tables the report lists every failure by test
-case. If your report differs from the published one, the crates changed
-between the two runs.
+- **Facts that hold in every graph count too.** Some checks ask for them, such as "`owl:Thing` is a class". So send them.
+- **Give each name its facts.** If your product keeps one name for things that are the same, write the facts for all names.
+- **Follow `owl:imports`.** `question.imports` has the documents that a case needs. Never use the network.
 
-| Command | What it does |
+## What the results say
+
+The table has a row for each kind of check, and never one total. A product that does nothing already passes every check where
+there is nothing to find: 58 of the 98 checks for OWL 2 RL with the RDF-Based Semantics. Those are in a column of their own.
+
+Seven of those 98 checks are wrong themselves. They say that something follows, but it follows only under the Direct
+Semantics. They count neither for nor against a product.
+
+The rules of OWL 2 RL do not find everything that follows. So a product that has all the rules and nothing else does not pass all
+the W3C's checks. `RlRules` asks only for what the rules find.
+
+## The cases for the rules
+
+- Each of the 78 rules has a case where it finds something.
+- Where the last member of a list matters, there are cases with three members in which only the last ones decide.
+- Some cases need a rule and the value of a literal: `-other-spelling` and `-other-datatype` in the name say that a number is written in
+  two ways. For OWL 2 a value is more than what is equal: one moment with two time zone offsets is two values (`dt-diff-time-zones`).
+- A list, a key or a chain of properties has no maximum. The cases with `-long` have 33 properties or 40 classes.
+- In the rules, a list is short for some facts. So a place with two values makes two lists, and each counts
+  (`cls-uni-two-in-one-place`).
+- Negative cases look like the others, but nothing follows. The title says why.
+- Each case with a goal also asks whether its premise is free of contradictions. From a contradiction follows everything, so an
+  engine that sees one everywhere would pass without this.
+- RDF cannot say that a literal is the subject of a fact. So the cases for `dt-type2`, `dt-eq`, `dt-diff` and `dt-not-type` look at what
+  other rules make of such a fact.
+- Eight rules say only what other rules say together: `eq-sym`, `eq-trans`, `prp-eqp1`, `prp-eqp2`, `cls-int2`, `cls-uni`, `cax-eqc1`
+  and `cax-eqc2`. Without one of them a product still finds the same, and passes. That is right.
+
+Some cases need the meaning of a datatype, such as that `"1"` and `"01"` are the same `xsd:integer`. OWL 2 RL always has these
+datatypes, so the index does not list them. If one of these cases fails, look first at how your product handles them:
+
+| Cases | Datatypes that they need |
 | --- | --- |
-| `owl2-conformance` | Runs the built-in test cases and prints the report |
-| `owl2-conformance --output report.md` | The same, written to `report.md` (`-o` for short) |
-| `owl2-conformance --corpus cases.rdf` | Runs the test cases of another manifest in the [OWL 2 test-case format](https://www.w3.org/TR/owl2-conformance/#Test_Case_Format) |
-| `owl2-conformance --notice` | Prints the source, copyright and licence of the built-in test cases |
-| `owl2-conformance --help` | Lists every option |
+| `cls-maxc1`, `cls-maxc2`, `cls-maxqc1`, `cls-maxqc2`, `cls-maxqc3`, `cls-maxqc4` | `xsd:nonNegativeInteger` |
+| `dt-eq`, `dt-diff`, `dt-not-type`, `dt-not-type-two-names` | `xsd:integer` |
+| `cls-hv2-other-spelling`, `cls-oo-other-spelling`, `prp-npa2-other-spelling`, `prp-pdw-other-spelling` | `xsd:integer` |
+| `cls-maxc2-other-datatype` | `xsd:integer` and `xsd:nonNegativeInteger` |
+| `prp-key-other-spelling` | `xsd:decimal` and `xsd:integer` |
+| `prp-fp-integer-and-double` | `xsd:double` and `xsd:integer` |
+| `dt-diff-time-zones` | `xsd:dateTime` |
+| `dt-not-type-in-plain-text` | `rdf:PlainLiteral` and `xsd:integer` |
+| `dt-type2` | `xsd:decimal` and `xsd:integer` |
+| `dt-type1` | All datatypes of OWL 2 RL |
+
+In all other cases the answer is the same without them. `scripts/check_rules.py` proves both.
+
+The choice of the cases never comes from a product either: **the text decides whether there is a case, never what a product can do.** If the
+text settles an answer, a case belongs here, also if no product that we know passes it. A product that fails it can say so in its list of
+known failures, with the reason. If the text leaves the answer open, there is no case, also if all products agree.
+
+The results come from the specification and not from a product. `sources/owl2-rl-rules/rules.txt` has the 78 rules
+as in the specification, and `scripts/check_rules.py` applies them to every case. It also leaves out the rule that a case is about, to see
+that the case depends on it. For a negative case this proves less, because the rules find only a part of what follows. The
+reason in the title is an argument by hand.
 
 ## Checks
 
-For every approved case and every ontology role (premise, conclusion,
-non-conclusion, input):
+The repository also has a program that runs the W3C's test cases against the Legra OWL and RDF crates. It is not in this crate. It checks
+that they (a) read every document, (b) get the same ontology from every syntax, (c) write an ontology and read it back unchanged, and
+(d) say in which profiles it is.
 
-- **(a)** every provided rendering parses with our reader for its syntax;
-- **(b)** all renderings of a role give the same structural ontology,
-  reported per syntax. Every RDF rendering is reverse-mapped as a whole graph
-  (OWL 2 Mapping §3) by owl-rdf-mapping's indexed `DocumentReader`, and the
-  other renderings are compared with the normative RDF/XML one. The corpus
-  renders ontologies only in Functional-Style and RDF/XML, so each Functional
-  ontology is also written in OWL/XML, Manchester, Turtle and both forms of
-  OWL/JSON (`.owjl` lines and `.owj` pretty) and read back (the Turtle graph
-  reverse-mapped): every syntax is compared with the
-  normative mapping. A written rendering that reproduces its Functional
-  source inherits that source's documented erratum. Anonymous individuals
-  are local to their document, so axiom sets are compared modulo a bijective
-  renaming of them. A Manchester rendering also agrees when it adds only the
-  declarations its frames must add (Manchester Syntax §4.2; see
-  [ERRATA.md](ERRATA.md)). A role with a single rendering has nothing to compare and
-  is listed as not applicable;
-- **(c)** each writer round-trips the role's reference ontology (the mapped
-  RDF/XML rendering, or else the first rendering read): Functional, OWL/XML,
-  Manchester and both forms of OWL/JSON write it and must read back the same axioms; RDF/XML and
-  Turtle write the owl-rdf-mapping forward mapping, and the triples read back
-  are reverse-mapped and must give the same axioms. A role whose RDF graph
-  does not map to OWL round-trips its triples instead, compared modulo
-  blank-node labels;
-- **(d)** owl-profile-validator's DL, EL, QL and RL verdicts, taken over all
-  ontologies of the case, match the case's `test:species` / `test:profile`.
-  The four verdicts of an ontology come from one `MembershipScan` of the
-  validator: the harness asks "is this closure in OWL 2 DL, EL, QL, RL" once,
-  and the validator reads the closure once and runs every check of each
-  target, the OWL 2 DL restrictions included for a profile.
-  The harness assembles no verdict from single checks. Verdicts are taken on
-  the normative RDF/XML rendering. An RDF graph that the reverse mapping
-  refuses is not an OWL 2 DL ontology document, so it is outside every
-  profile. Imported ontologies come from the manifest's
-  `test:importedOntology` entries: their declarations type the importing
-  document's reverse mapping, and the scan reads the imports closure as a
-  stream, one ontology document after another: its ontology header (ontology
-  and version IRI), its ontology annotations, then its axioms. Imports may
-  be circular, so the declarations of the whole closure are gathered before
-  any document is mapped.
+| Page | What it has |
+| --- | --- |
+| [The program](https://ekgf.org/owl2-conformance/program/) | How to run it, and what each check does |
+| [Results](https://ekgf.org/owl2-conformance/report/) | What passes and what fails |
+| [Errata](https://ekgf.org/owl2-conformance/errata/) | The mistakes in the test cases that the program found |
+| [Comparison with other tools](https://ekgf.org/owl2-conformance/competitors/) | The same tests with other crates, and their features |
+| [Source of the test cases](https://ekgf.org/owl2-conformance/source/) | Where the W3C's test cases come from |
 
-  A scan answers member, not a member, or **undecided** (no violation found,
-  but a check ran out of its work budget or met a literal beyond its
-  limits). One ontology that is not a member settles the case. Otherwise an
-  undecided ontology leaves the case undecided: it is counted in its own
-  column and listed under "Undecided", never as a pass and never as a
-  failure. A label that contradicts the Profiles grammar is reported as an
-  erratum with its normative citation ([ERRATA.md](ERRATA.md)).
+Up to version 0.0.11 this crate was that program. If you installed it with `cargo install owl2-conformance`, see the page about the program
+for the new command.
 
-Every reader and writer is Tokio-async; each round trip runs writer and reader
-concurrently over an 8 KiB `tokio::io::duplex` pipe, so the writer is
-back-pressured by the reader and no intermediate document exists.
+## Work on the suites
 
-In a checkout of this repository, this regenerates the committed results:
+| Command | What it does |
+| --- | --- |
+| `python3 scripts/split_w3c_owl2.py` | Writes `suites/w3c-owl2` from `corpus/` and `sources/w3c-owl2` |
+| `uv run scripts/write_rules.py` | Writes `suites/owl2-rl-rules` from `sources/owl2-rl-rules/cases.toml` |
+| `python3 scripts/check_rules.py` | Proves the results of the cases for the rules |
+| `python3 scripts/test_mistakes.py` | Shows that cases about values, lists and names find the mistakes they are for |
+| `python3 scripts/test_package.py` | Checks what is in the package, and its size |
 
-```sh
-cargo run --locked --release -- --output REPORT.md
-```
+The first two have the option `--check`: change nothing, and fail if something differs. Do not edit the files in `suites/`.
 
-## Benchmark against horned-owl
+The W3C has its documents in RDF/XML or in the Functional-Style Syntax. The suite also has them in N-Triples, so that a conclusion can be
+compared with the facts of a product. A test compares those made from RDF/XML with their originals through another program.
 
-The `bench` command links horned-owl, so it is compiled only with the Cargo
-feature `bench`, which is off by default: an installed harness does not
-depend on horned-owl unless you ask for it
-(`cargo install owl2-conformance --locked --features bench`).
+## Licence
 
-```sh
-cargo build --release --features bench
-for engine in baseline legra horned-owl; do
-  /usr/bin/time -l target/release/owl2-conformance bench $engine functional 3000
-done   # also: owl-xml 3000, rdf-xml 100
-```
-
-Each run is one process, so `/usr/bin/time` gives that engine's peak RSS;
-`baseline` only loads the corpus. Only documents both engines accept are
-timed. OWL/XML documents are written by owl-xml-codec from the parsed
-Functional documents. For RDF/XML both engines parse the triples and map the
-whole graph to OWL (rdf-xml-codec and owl-rdf-mapping for Legra).
-
-## Related projects
-
-The harness tests the crates listed above. They build on
-[owl-structural-model](https://legra-ai.github.io/owl-structural-model/), the
-OWL 2 value types; its
-[ecosystem map](https://legra-ai.github.io/owl-structural-model/ECOSYSTEM/)
-lists the whole family.
-
-## License
-
-The harness is licensed under Apache-2.0.
-
-The test cases in `corpus/owl2-testcases-all.rdf`, which are also built into
-the program, are a W3C document: Copyright © 2009 World Wide Web Consortium,
-distributed unchanged under the
-[W3C Document License](https://www.w3.org/copyright/document-license-2023/).
-The original is <https://www.w3.org/2009/11/owl-test/approved/all.rdf>; the
-full notice is in `corpus/LICENSE` and on the
-[Source of the test cases](SOURCE.md) page.
+The code and our own cases: Apache-2.0, see `LICENSE`. The test cases of the W3C and the files made from them: the W3C Document License, see
+`suites/w3c-owl2/NOTICE.txt`.

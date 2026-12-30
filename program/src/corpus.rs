@@ -9,10 +9,10 @@
 use std::path::PathBuf;
 
 /// W3C's archive of the approved OWL 2 test cases, unmodified.
-const EMBEDDED: &[u8] = include_bytes!("../corpus/owl2-testcases-all.rdf");
+const EMBEDDED: &[u8] = include_bytes!("../../corpus/owl2-testcases-all.rdf");
 
 /// The notice the W3C document licence requires on every copy.
-const NOTICE: &str = include_str!("../corpus/LICENSE");
+const NOTICE: &str = include_str!("../../corpus/LICENSE");
 
 /// The manifest a run reads.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]

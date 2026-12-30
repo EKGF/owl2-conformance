@@ -1,0 +1,3 @@
+<http://example.org/C> <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/C> <http://www.w3.org/2002/07/owl#onProperty> <http://example.org/p> .
+<http://example.org/a> <http://example.org/p> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .

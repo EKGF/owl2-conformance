@@ -8,7 +8,10 @@ use std::path::PathBuf;
 use oxrdf::Term;
 use oxrdfxml::RdfXmlParser;
 
-const MANIFEST: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/corpus/owl2-testcases-all.rdf");
+const MANIFEST: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../corpus/owl2-testcases-all.rdf"
+);
 const TEST: &str = "http://www.w3.org/2007/OWL/testOntology#";
 const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
 
