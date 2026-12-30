@@ -1,14 +1,11 @@
 //! Compares a committed page with the page that a run generates.
 //!
-//! The Version column of one of our own rows says with which version its
-//! results were measured. That stays true when a newer version gives the same
-//! results, so such a row needs no new table. Every other difference counts:
-//! a result, a row, a column, a failed case, or the version of another tool.
+//! The Version column says with which version the results of a row were
+//! measured. That stays true when another version gives the same results, so
+//! such a row needs no new table. Every other difference counts: a result, a
+//! row, a column or a failed case.
 
 use std::fmt;
-
-/// What follows the name of our own crate in the first cell of its row.
-const OURS: &str = "** (ours)";
 
 /// How many lines one message shows.
 const SHOWN: usize = 20;
@@ -21,10 +18,25 @@ struct Difference<'a> {
     generated: Option<&'a str>,
 }
 
+impl<'a> Difference<'a> {
+    /// The row of the table and the row of the run, if both are of one tool.
+    fn rows(&self) -> Option<(ToolRow<'a>, ToolRow<'a>)> {
+        let committed = ToolRow::parse(self.committed?)?;
+        let generated = ToolRow::parse(self.generated?)?;
+        (committed.name == generated.name).then_some((committed, generated))
+    }
+
+    /// Whether only the version of the tool differs.
+    fn has_same_results(&self) -> bool {
+        self.rows()
+            .is_some_and(|(committed, generated)| committed.results == generated.results)
+    }
+}
+
 /// How a committed page differs from what a run generates.
 pub struct Comparison<'a> {
     different: Vec<Difference<'a>>,
-    /// Our own rows with the same results, measured with another version.
+    /// Rows with the same results, measured with another version.
     remeasured: Vec<Difference<'a>>,
 }
 
@@ -44,9 +56,7 @@ impl<'a> Comparison<'a> {
             match (difference.committed, difference.generated) {
                 (None, None) => break,
                 (committed, generated) if committed == generated => {}
-                (Some(committed), Some(generated)) if Self::same_results(committed, generated) => {
-                    comparison.remeasured.push(difference);
-                }
+                _ if difference.has_same_results() => comparison.remeasured.push(difference),
                 _ => comparison.different.push(difference),
             }
         }
@@ -58,7 +68,7 @@ impl<'a> Comparison<'a> {
         !self.different.is_empty()
     }
 
-    /// Our own rows whose results are the same with another version.
+    /// The rows whose results are the same with another version.
     pub fn remeasured(&self) -> impl fmt::Display {
         Lines(&self.remeasured)
     }
@@ -67,25 +77,24 @@ impl<'a> Comparison<'a> {
     pub fn different(&self) -> impl fmt::Display {
         Lines(&self.different)
     }
-
-    /// Whether both lines are the same row of ours, apart from its version.
-    fn same_results(committed: &str, generated: &str) -> bool {
-        OwnRow::parse(committed).is_some_and(|row| OwnRow::parse(generated) == Some(row))
-    }
 }
 
-/// A row of one of our own crates, without its version.
-#[derive(PartialEq, Eq)]
-struct OwnRow<'a> {
+/// The row of one tool in a table of results.
+struct ToolRow<'a> {
     name: &'a str,
+    version: &'a str,
     results: &'a str,
 }
 
-impl<'a> OwnRow<'a> {
+impl<'a> ToolRow<'a> {
     fn parse(line: &'a str) -> Option<Self> {
-        let (name, rest) = line.strip_prefix("| **")?.split_once(" | ")?;
+        let (name, rest) = line.strip_prefix("| ")?.split_once(" | ")?;
         let (version, results) = rest.split_once(" | ")?;
-        (name.ends_with(OURS) && Self::is_version(version)).then_some(Self { name, results })
+        Self::is_version(version).then_some(Self {
+            name,
+            version,
+            results,
+        })
     }
 
     /// An unknown version is `?` in the table, and that must be seen.
@@ -99,10 +108,19 @@ struct Lines<'d, 'a>(&'d [Difference<'a>]);
 impl fmt::Display for Lines<'_, '_> {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         for difference in self.0.iter().take(SHOWN) {
+            write!(formatter, "line {}", difference.line)?;
+            if let Some((table, run)) = difference.rows()
+                && table.version != run.version
+            {
+                write!(
+                    formatter,
+                    ", {}: the table has version {}, this run tested {}",
+                    table.name, table.version, run.version
+                )?;
+            }
             writeln!(
                 formatter,
-                "line {}\n  committed: {}\n  generated: {}",
-                difference.line,
+                "\n  committed: {}\n  generated: {}",
                 difference.committed.unwrap_or("<missing>"),
                 difference.generated.unwrap_or("<missing>")
             )?;

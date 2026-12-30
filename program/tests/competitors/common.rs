@@ -274,8 +274,8 @@ impl Report {
 
     /// Replaces the `<!-- compliance:NAME -->` region of every format's page and
     /// writes the failure list, or, without `write`, fails when any of them
-    /// differs from what is committed. A new version of our own crate with the
-    /// same results is no difference (see [`Comparison`]).
+    /// differs from what is committed. Another version of a tool with the same
+    /// results is no difference (see [`Comparison`]).
     pub fn publish(&self, write: bool) -> Result<(), String> {
         let mut formats: Vec<Format> = self.rows.iter().map(|row| row.format).collect();
         formats.sort();
@@ -323,8 +323,8 @@ impl Report {
     }
 }
 
-/// Whether a committed file has to be written again; says why, and which of
-/// our versions gave the results that it has.
+/// Whether a committed file has to be written again; says why, and which
+/// other versions gave the results that it has.
 fn is_stale(name: &str, committed: &str, generated: &str) -> bool {
     let comparison = Comparison::between(committed, generated);
     let remeasured = comparison.remeasured().to_string();
