@@ -76,7 +76,7 @@ impl OurCrates {
     }
 
     /// The documents that an ontology with `direct` imports is made of,
-    /// besides itself. One that is not in the suite is left out.
+    /// besides itself. One that is not in the suite is an error.
     async fn closure(
         direct: &[Iri<String>],
         available: &[ImportedInput],
@@ -86,9 +86,10 @@ impl OurCrates {
         let mut graphs = Vec::new();
         let mut declarations = ImportedDeclarations::default();
         while let Some(iri) = pending.pop() {
-            let Some(import) = available.iter().find(|import| import.iri.as_str() == iri) else {
-                continue;
-            };
+            let import = available
+                .iter()
+                .find(|import| import.iri.as_str() == iri)
+                .ok_or_else(|| internal(format!("the suite does not have the import {iri}")))?;
             let iri = import.iri.as_str();
             if graphs.iter().any(|(seen, _)| *seen == iri) {
                 continue;
@@ -253,6 +254,20 @@ fn counts<const N: usize>(expected: [(Grade, usize); N]) -> BTreeMap<String, usi
 }
 
 const AS_CORRECTED: Grade = Grade::Erratum(ErratumAnswer::AsCorrected);
+
+/// Without the imported document, every verdict would be about a part of the
+/// ontology only.
+#[tokio::test]
+async fn an_import_that_the_suite_does_not_have_is_an_error() {
+    let missing = Iri::parse_owned("http://example.org/missing".to_owned()).expect("an IRI");
+    let Err(answer) = OurCrates::closure(&[missing], &[]).await else {
+        panic!("the import was left out without a word");
+    };
+    assert_eq!(
+        answer,
+        internal("the suite does not have the import http://example.org/missing")
+    );
+}
 
 /// `REPORT.md` (a) has 486 documents in RDF/XML; the library also asks for
 /// the three imported ones.
