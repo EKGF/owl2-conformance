@@ -21,7 +21,7 @@ pub(crate) enum HarnessError {
     UnknownOption(String),
     #[error(
         "this binary was built without the `bench` feature; \
-         install it with: cargo install owl2-conformance --features bench"
+         see https://ekgf.org/owl2-conformance/program/"
     )]
     #[cfg_attr(
         feature = "bench",

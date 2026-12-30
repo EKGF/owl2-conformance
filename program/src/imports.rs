@@ -47,10 +47,11 @@ impl<'a> ImportCatalog<'a> {
         for entry in case.imported() {
             pending.push(self.by_entry.get(entry).ok_or(ImportFailure::Missing)?);
         }
-        let mut graphs: Vec<(&TestCase, Graph)> = Vec::new(); // bounded: a handful per case
-        let mut closure = ImportClosure::default();
+        let mut graphs: Vec<(&str, Graph)> = Vec::new(); // bounded: a handful per case
+        let mut declarations = ImportedDeclarations::default();
         while let Some(imported) = pending.pop() {
-            if graphs.iter().any(|(seen, _)| seen.id() == imported.id()) {
+            let iri = imported.ontology_iri().ok_or(ImportFailure::Missing)?;
+            if graphs.iter().any(|(seen, _)| *seen == iri) {
                 continue;
             }
             let graph = ImportClosure::read(imported)
@@ -60,7 +61,7 @@ impl<'a> ImportCatalog<'a> {
                 .accepted_items(&ImportedDeclarations::default())
                 .await
                 .map_err(ImportFailure::Unmapped)?;
-            closure.declarations.add(&accepted);
+            declarations.add(&accepted);
             for iri in accepted.imports() {
                 pending.push(
                     self.by_iri
@@ -68,16 +69,11 @@ impl<'a> ImportCatalog<'a> {
                         .ok_or(ImportFailure::Missing)?,
                 );
             }
-            graphs.push((imported, graph));
+            graphs.push((iri, graph));
         }
-        for (imported, graph) in &graphs {
-            let ontology = graph
-                .to_ontology_with(&closure.declarations)
-                .await
-                .map_err(ImportFailure::Unmapped)?;
-            closure.add(imported, ontology);
-        }
-        Ok(closure)
+        ImportClosure::map(declarations, &graphs)
+            .await
+            .map_err(ImportFailure::Unmapped)
     }
 }
 
@@ -118,10 +114,21 @@ impl ImportClosure {
         }
     }
 
-    fn add(&mut self, case: &TestCase, ontology: ParsedOntology) {
-        if let Some(iri) = case.ontology_iri() {
-            self.ontologies.insert(iri.to_owned(), ontology);
+    /// Map each imported graph, given with its ontology IRI, under the
+    /// `declarations` of all of them.
+    pub(crate) async fn map(
+        declarations: ImportedDeclarations,
+        graphs: &[(&str, Graph)],
+    ) -> Result<Self, MappingFailure> {
+        let mut ontologies = BTreeMap::new(); // bounded: a handful per case
+        for (iri, graph) in graphs {
+            let ontology = graph.to_ontology_with(&declarations).await?;
+            ontologies.insert((*iri).to_owned(), ontology);
         }
+        Ok(Self {
+            ontologies,
+            declarations,
+        })
     }
 
     /// The declarations of every imported ontology.

@@ -33,6 +33,8 @@ mod rendering_erratum;
 mod report;
 mod role;
 mod run;
+#[cfg(test)]
+mod suite;
 mod syntax;
 mod test_case;
 mod verdict;

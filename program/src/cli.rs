@@ -34,7 +34,7 @@ documented erratum of the test case, are undecided or are blocked. Results,
 errata and the checks are explained at https://ekgf.org/owl2-conformance/
 
 `bench` compares parsing speed with horned-owl. It is compiled only with the
-Cargo feature `bench`: cargo install owl2-conformance --features bench
+Cargo feature `bench`: see https://ekgf.org/owl2-conformance/program/
 
 Set OWL2_CONFORMANCE_TRACE to print each case and verdict on standard error.";
 
