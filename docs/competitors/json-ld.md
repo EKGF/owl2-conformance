@@ -45,7 +45,7 @@ Our codec: `rdf-jsonld-codec` (first row of every table).
 
 ## Compliance, measured
 
-Run by `tests/competitors` on the same pinned W3C fixtures for every row.
+Run by `program/tests/competitors` on the same pinned W3C fixtures for every row.
 
 <!-- compliance:jsonld -->
 | Implementation | Version | toRdf positive evaluation | toRdf positive syntax | toRdf negative evaluation (rejected) | toRdf negative evaluation (exact error code) | fromRdf round trip | fromRdf round trip (indexed writer, list cell types folded) |

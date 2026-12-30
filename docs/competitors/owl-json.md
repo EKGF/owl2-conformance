@@ -30,7 +30,7 @@ implementation. There is no competitor to compare with yet.
 
 ## Compliance, measured
 
-Run by `tests/competitors` on the pinned W3C corpus. The corpus holds no
+Run by `program/tests/competitors` on the pinned W3C corpus. The corpus holds no
 OWL/JSON documents, so the harness writes them: each Functional ontology is
 written in both forms, read back and compared with the normative RDF/XML
 rendering, and every reference ontology of the corpus is round-tripped in both

@@ -35,7 +35,7 @@ Our codec: `owl-rdf-mapping` (first row of every table).
 
 ## Compliance, measured
 
-Run by `tests/competitors` on the same pinned W3C fixtures for every row.
+Run by `program/tests/competitors` on the same pinned W3C fixtures for every row.
 
 <!-- compliance:mapping -->
 | Implementation | Version | RDF/XML read | RDF/XML writer round trip |

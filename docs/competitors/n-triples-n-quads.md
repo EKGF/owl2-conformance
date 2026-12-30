@@ -52,7 +52,7 @@ Forks/mirrors of oxttl (same API; not separately assessed): pometry-oxttl 0.2.5 
 
 ## Compliance, measured
 
-Run by `tests/competitors` on the same pinned W3C fixtures for every row.
+Run by `program/tests/competitors` on the same pinned W3C fixtures for every row.
 
 <!-- compliance:line -->
 | Implementation | Version | N-Triples 1.1 syntax | N-Triples 1.1 round-trip | N-Quads 1.1 syntax | N-Quads 1.1 round-trip | N-Triples 1.2 syntax | N-Triples 1.2 round-trip | N-Quads 1.2 syntax | N-Quads 1.2 round-trip | N-Triples 1.2 canonical | N-Quads 1.2 canonical |

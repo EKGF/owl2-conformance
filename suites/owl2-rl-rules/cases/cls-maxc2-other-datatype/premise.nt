@@ -1,0 +1,5 @@
+<http://example.org/C> <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/C> <http://www.w3.org/2002/07/owl#onProperty> <http://example.org/p> .
+<http://example.org/a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/C> .
+<http://example.org/a> <http://example.org/p> <http://example.org/b> .
+<http://example.org/a> <http://example.org/p> <http://example.org/c> .

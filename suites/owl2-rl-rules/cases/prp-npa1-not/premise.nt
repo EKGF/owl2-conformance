@@ -1,0 +1,4 @@
+_:b0 <http://www.w3.org/2002/07/owl#sourceIndividual> <http://example.org/a> .
+_:b0 <http://www.w3.org/2002/07/owl#assertionProperty> <http://example.org/p> .
+_:b0 <http://www.w3.org/2002/07/owl#targetIndividual> <http://example.org/b> .
+<http://example.org/a> <http://example.org/p> <http://example.org/c> .

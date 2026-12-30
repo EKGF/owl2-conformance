@@ -37,7 +37,7 @@ Our codec: `owl-profile-validator` (first row of every table).
 
 ## Compliance, measured
 
-Run by `tests/competitors` on the same pinned W3C fixtures for every row.
+Run by `program/tests/competitors` on the same pinned W3C fixtures for every row.
 
 <!-- compliance:profile -->
 | Implementation | Version | DL verdict | EL verdict | QL verdict | RL verdict |

@@ -35,7 +35,7 @@ Our codec: `owl-manchester-codec` (first row of every table).
 
 ## Compliance, measured
 
-Run by `tests/competitors` on the same pinned W3C fixtures for every row.
+Run by `program/tests/competitors` on the same pinned W3C fixtures for every row.
 
 <!-- compliance:manchester -->
 | Implementation | Version | Manchester = reference | Manchester writer round trip | Manchester parse (written documents) |

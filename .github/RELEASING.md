@@ -44,6 +44,10 @@ them there too. The environment `crates-io` admits only the branch main.
 
 ## One published crate
 
-This repository publishes `owl2-conformance` and nothing else. The version is
-that of the `Cargo.toml` at the root. Other members of the workspace have
-`publish = false`.
+This repository publishes the library `owl2-conformance` and nothing else. Its
+version is `workspace.package.version` in the `Cargo.toml` at the root. The
+program in `program/` has the same version and `publish = false`.
+
+Dependencies go in one direction: `conformance-profiles` and `conformance-core`,
+then this library, then the program and the products that use the library. So
+the library never depends on our codecs.

@@ -7,7 +7,7 @@ permalink: /errata/
 # Errata: where a check cannot pass by design
 
 The harness reports these as `erratum`, not `fail`. Each is detected from the
-input itself (`src/erratum.rs`), never by suppressing a failure message.
+input itself (`program/src/erratum.rs`), never by suppressing a failure message.
 
 ## Test cases that contradict the 2012 Recommendations
 
@@ -39,7 +39,7 @@ A profile label covers every ontology of its case
 For the cases below the label and the grammar disagree. owl-profile-validator
 follows the grammar; its `docs/standards.md` lists the same cases and its
 `tests/w3c_profile_labels.rs` pins each verdict. The reported verdict is the
-validator's; the erratum explains the disagreement (`src/label_erratum.rs`).
+validator's; the erratum explains the disagreement (`program/src/label_erratum.rs`).
 
 A label that **claims** a profile is refuted by one construct the profile
 excludes. Detection: the case is labelled with the profile, the validator
@@ -118,7 +118,7 @@ Each of these graphs fails a pattern of the reverse mapping, so it is not an
 OWL 2 DL ontology document. The reported verdict stays "not OWL 2 DL". The
 harness repairs the one malformation in a copy of the graph, only to show that
 the case's labels then hold (check d) and that the graph then gives the
-ontology of the case's other renderings (check b) (`src/graph_repair.rs`).
+ontology of the case's other renderings (check b) (`program/src/graph_repair.rs`).
 
 - **List ending in an IRI** (`New-Feature-Rational-002`, `-003`). The
   `owl:oneOf` list of the `rdfs:Datatype` ends with `rdf:rest
@@ -160,7 +160,7 @@ exist only inside their subject's frame: `SubClassOf:` and `HasKey:` of a
 named class in its `Class:` frame, and class and (negative) property
 assertions about a named individual in its `Individual:` frame. Checks (b) and
 (c) therefore compare a Manchester rendering with the original ontology plus
-the declarations of exactly those frame entities (`src/manchester_frames.rs`).
+the declarations of exactly those frame entities (`program/src/manchester_frames.rs`).
 Any other extra declaration, or any other difference, still fails. Of the
 three Manchester (b) errata two are the `New-Feature-Keys-007` errata of its
 Functional source, reproduced. The third is the premise of

@@ -1,0 +1,1155 @@
+# The cases of the suite owl2-rl-rules, in Turtle without its prefixes. scripts/write_rules.py makes the suite from them.
+#
+# The id starts with the name of the rule. `kind` is what is right for the premise: `entails` and `not-entails` ask about the
+# goal, `consistent` and `inconsistent` about the premise alone. The title of a negative case says why nothing follows.
+# `datatypes` is there when the answer needs them (besides xsd:string). It is not in the suite, because OWL 2 RL always has all.
+# scripts/check_rules.py proves the results with the rules of the specification.
+
+# Table 4: equality
+
+[[case]]
+id = "eq-ref"
+title = 'Every term of a fact is the same as itself'
+premise = ':a :p :b .'
+kind = "entails"
+goal = ':a owl:sameAs :a . :p owl:sameAs :p . :b owl:sameAs :b'
+
+[[case]]
+id = "eq-sym"
+title = 'If A is the same as B, B is the same as A'
+premise = ':a owl:sameAs :b .'
+kind = "entails"
+goal = ':b owl:sameAs :a'
+
+[[case]]
+id = "eq-trans"
+title = 'If A is the same as B and B the same as C, A is the same as C'
+premise = ':a owl:sameAs :b . :b owl:sameAs :c .'
+kind = "entails"
+goal = ':a owl:sameAs :c'
+
+[[case]]
+id = "eq-rep-s"
+title = 'Two names of one thing share the facts in which it is the subject'
+premise = ':a owl:sameAs :b . :a :p :c .'
+kind = "entails"
+goal = ':b :p :c'
+
+[[case]]
+id = "eq-rep-p"
+title = 'Two names of one thing share the facts in which it is the property'
+premise = ':p owl:sameAs :q . :a :p :b .'
+kind = "entails"
+goal = ':a :q :b'
+
+[[case]]
+id = "eq-rep-p-name-of-same"
+title = 'Another name for owl:sameAs also says that two things are the same'
+premise = ':q owl:sameAs owl:sameAs . :a :q :b .'
+kind = "entails"
+goal = ':a owl:sameAs :b'
+
+[[case]]
+id = "eq-rep-p-name-of-type"
+title = 'Another name for rdf:type also puts a thing in a class'
+premise = ':q owl:sameAs rdf:type . :a :q :C . :C rdfs:subClassOf :D .'
+kind = "entails"
+goal = ':a a :D'
+
+[[case]]
+id = "eq-rep-o"
+title = 'Two names of one thing share the facts in which it is the value'
+premise = ':b owl:sameAs :c . :a :p :b .'
+kind = "entails"
+goal = ':a :p :c'
+
+[[case]]
+id = "eq-diff1"
+title = 'Two things are not both the same and different'
+premise = ':a owl:sameAs :b . :a owl:differentFrom :b .'
+kind = "inconsistent"
+
+[[case]]
+id = "eq-diff2"
+title = 'Members of one owl:AllDifferent are not the same'
+premise = ':a owl:sameAs :b . [] a owl:AllDifferent ; owl:members ( :a :b ) .'
+kind = "inconsistent"
+
+[[case]]
+id = "eq-diff2-last"
+title = 'The last two of three members clash'
+premise = ':b owl:sameAs :c . [] a owl:AllDifferent ; owl:members ( :a :b :c ) .'
+kind = "inconsistent"
+
+[[case]]
+id = "eq-diff2-not"
+title = 'D is not in the list, so it may be the same as A'
+premise = ':a owl:sameAs :d . [] a owl:AllDifferent ; owl:members ( :a :b :c ) .'
+kind = "consistent"
+
+[[case]]
+id = "eq-diff2-by-a-third-name"
+title = 'A and B are the same because each is the same as X'
+premise = ':a owl:sameAs :x . :x owl:sameAs :b . [] a owl:AllDifferent ; owl:members ( :a :b ) .'
+kind = "inconsistent"
+
+[[case]]
+id = "eq-diff3"
+title = 'Members of one owl:AllDifferent with owl:distinctMembers are not the same'
+premise = ':a owl:sameAs :b . [] a owl:AllDifferent ; owl:distinctMembers ( :a :b ) .'
+kind = "inconsistent"
+
+[[case]]
+id = "eq-diff3-last"
+title = 'The last two of three members clash'
+premise = ':b owl:sameAs :c . [] a owl:AllDifferent ; owl:distinctMembers ( :a :b :c ) .'
+kind = "inconsistent"
+
+[[case]]
+id = "eq-diff3-not"
+title = 'D is not in the list, so it may be the same as A'
+premise = ':a owl:sameAs :d . [] a owl:AllDifferent ; owl:distinctMembers ( :a :b :c ) .'
+kind = "consistent"
+
+# Table 5: properties
+
+[[case]]
+id = "prp-ap"
+title = 'The nine built-in annotation properties are annotation properties'
+premise = ''
+kind = "entails"
+goal = 'rdfs:label a owl:AnnotationProperty . rdfs:comment a owl:AnnotationProperty . rdfs:seeAlso a owl:AnnotationProperty . rdfs:isDefinedBy a owl:AnnotationProperty . owl:deprecated a owl:AnnotationProperty . owl:versionInfo a owl:AnnotationProperty . owl:priorVersion a owl:AnnotationProperty . owl:backwardCompatibleWith a owl:AnnotationProperty . owl:incompatibleWith a owl:AnnotationProperty'
+
+[[case]]
+id = "prp-dom"
+title = 'What has a property is in the domain of the property'
+premise = ':p rdfs:domain :C . :a :p :b .'
+kind = "entails"
+goal = ':a a :C'
+
+[[case]]
+id = "prp-dom-not"
+title = 'A domain says nothing about the value'
+premise = ':p rdfs:domain :C . :a :p :b .'
+kind = "not-entails"
+goal = ':b a :C'
+
+[[case]]
+id = "prp-rng"
+title = 'A value of a property is in the range of the property'
+premise = ':p rdfs:range :C . :a :p :b .'
+kind = "entails"
+goal = ':b a :C'
+
+[[case]]
+id = "prp-rng-not"
+title = 'A range says nothing about the subject'
+premise = ':p rdfs:range :C . :a :p :b .'
+kind = "not-entails"
+goal = ':a a :C'
+
+[[case]]
+id = "prp-fp"
+title = 'Two values of a functional property are the same'
+premise = ':p a owl:FunctionalProperty . :a :p :b , :c .'
+kind = "entails"
+goal = ':b owl:sameAs :c'
+
+[[case]]
+id = "prp-fp-not"
+title = 'A functional property may have different values for different things'
+premise = ':p a owl:FunctionalProperty . :a :p :b . :d :p :c .'
+kind = "not-entails"
+goal = ':b owl:sameAs :c'
+
+[[case]]
+id = "prp-fp-integer-and-double"
+title = 'The number 1 of xsd:integer and of xsd:double are two values, because these datatypes share none'
+premise = ':p a owl:FunctionalProperty . :a :p 1 , "1.0e0"^^xsd:double .'
+kind = "inconsistent"
+datatypes = ["xsd:double", "xsd:integer"]
+
+[[case]]
+id = "prp-ifp"
+title = 'Two things with one value of an inverse functional property are the same'
+premise = ':p a owl:InverseFunctionalProperty . :a :p :c . :b :p :c .'
+kind = "entails"
+goal = ':a owl:sameAs :b'
+
+[[case]]
+id = "prp-ifp-not"
+title = 'Things with different values of an inverse functional property may be different'
+premise = ':p a owl:InverseFunctionalProperty . :a :p :c . :b :p :d .'
+kind = "not-entails"
+goal = ':a owl:sameAs :b'
+
+[[case]]
+id = "prp-irp"
+title = 'Nothing is related to itself by an irreflexive property'
+premise = ':p a owl:IrreflexiveProperty . :a :p :a .'
+kind = "inconsistent"
+
+[[case]]
+id = "prp-irp-not"
+title = 'An irreflexive property may relate two different things'
+premise = ':p a owl:IrreflexiveProperty . :a :p :b .'
+kind = "consistent"
+
+[[case]]
+id = "prp-symp"
+title = 'A symmetric property holds in both directions'
+premise = ':p a owl:SymmetricProperty . :a :p :b .'
+kind = "entails"
+goal = ':b :p :a'
+
+[[case]]
+id = "prp-symp-not"
+title = 'A property that is not said to be symmetric may hold in one direction'
+premise = ':p a owl:ObjectProperty . :a :p :b .'
+kind = "not-entails"
+goal = ':b :p :a'
+
+[[case]]
+id = "prp-asyp"
+title = 'An asymmetric property does not hold in both directions'
+premise = ':p a owl:AsymmetricProperty . :a :p :b . :b :p :a .'
+kind = "inconsistent"
+
+[[case]]
+id = "prp-asyp-not"
+title = 'Another property may hold in the other direction'
+premise = ':p a owl:AsymmetricProperty . :a :p :b . :b :q :a .'
+kind = "consistent"
+
+[[case]]
+id = "prp-trp"
+title = 'A transitive property goes on from the value of the first fact'
+premise = ':p a owl:TransitiveProperty . :a :p :b . :b :p :c .'
+kind = "entails"
+goal = ':a :p :c'
+
+[[case]]
+id = "prp-trp-not"
+title = 'Two facts that do not meet make no longer path'
+premise = ':p a owl:TransitiveProperty . :a :p :b . :c :p :d .'
+kind = "not-entails"
+goal = ':a :p :d'
+
+[[case]]
+id = "prp-spo1"
+title = 'A fact with a property holds with its superproperty'
+premise = ':p rdfs:subPropertyOf :q . :a :p :b .'
+kind = "entails"
+goal = ':a :q :b'
+
+[[case]]
+id = "prp-spo1-not"
+title = 'A fact with the superproperty may not hold with the subproperty'
+premise = ':p rdfs:subPropertyOf :q . :a :q :b .'
+kind = "not-entails"
+goal = ':a :p :b'
+
+[[case]]
+id = "prp-spo2"
+title = 'A chain of three properties gives a fact with another property'
+premise = ':p owl:propertyChainAxiom ( :q :r :s ) . :a :q :b . :b :r :c . :c :s :d .'
+kind = "entails"
+goal = ':a :p :d'
+
+[[case]]
+id = "prp-spo2-not"
+title = 'The last part of the chain starts somewhere else'
+premise = ':p owl:propertyChainAxiom ( :q :r :s ) . :a :q :b . :b :r :c . :e :s :d .'
+kind = "not-entails"
+goal = ':a :p :d'
+
+[[case]]
+id = "prp-spo2-short"
+title = 'The first two of three parts do not make the chain'
+premise = ':p owl:propertyChainAxiom ( :q :r :s ) . :a :q :b . :b :r :c .'
+kind = "not-entails"
+goal = ':a :p :c'
+
+[[case]]
+id = "prp-spo2-long"
+title = 'A chain can have any number of properties, such as 33'
+premise = '''
+:p owl:propertyChainAxiom ( :q1 :q2 :q3 :q4 :q5 :q6 :q7 :q8 :q9 :q10 :q11 :q12 :q13 :q14 :q15 :q16 :q17 :q18 :q19 :q20 :q21 :q22 :q23 :q24 :q25 :q26
+:q27 :q28 :q29 :q30 :q31 :q32 :q33 ) . :x0 :q1 :x1 . :x1 :q2 :x2 . :x2 :q3 :x3 . :x3 :q4 :x4 . :x4 :q5 :x5 . :x5 :q6 :x6 . :x6 :q7 :x7 . :x7 :q8 :x8 .
+:x8 :q9 :x9 . :x9 :q10 :x10 . :x10 :q11 :x11 . :x11 :q12 :x12 . :x12 :q13 :x13 . :x13 :q14 :x14 . :x14 :q15 :x15 . :x15 :q16 :x16 . :x16 :q17 :x17 .
+:x17 :q18 :x18 . :x18 :q19 :x19 . :x19 :q20 :x20 . :x20 :q21 :x21 . :x21 :q22 :x22 . :x22 :q23 :x23 . :x23 :q24 :x24 . :x24 :q25 :x25 . :x25 :q26 :x26
+. :x26 :q27 :x27 . :x27 :q28 :x28 . :x28 :q29 :x29 . :x29 :q30 :x30 . :x30 :q31 :x31 . :x31 :q32 :x32 . :x32 :q33 :x33 .'''
+kind = "entails"
+goal = ':x0 :p :x33'
+
+[[case]]
+id = "prp-eqp1"
+title = 'A fact with a property holds with an equivalent property'
+premise = ':p owl:equivalentProperty :q . :a :p :b .'
+kind = "entails"
+goal = ':a :q :b'
+
+[[case]]
+id = "prp-eqp2"
+title = 'A fact with a property holds with an equivalent property, in the other direction'
+premise = ':p owl:equivalentProperty :q . :a :q :b .'
+kind = "entails"
+goal = ':a :p :b'
+
+[[case]]
+id = "prp-pdw"
+title = 'Two disjoint properties do not relate the same two things'
+premise = ':p owl:propertyDisjointWith :q . :a :p :b ; :q :b .'
+kind = "inconsistent"
+
+[[case]]
+id = "prp-pdw-other-spelling"
+title = '3 and 03 are one number, so two disjoint properties do not both have it'
+premise = ':p owl:propertyDisjointWith :q . :a :p 3 ; :q "03"^^xsd:integer .'
+kind = "inconsistent"
+datatypes = ["xsd:integer"]
+
+[[case]]
+id = "prp-pdw-not"
+title = 'Two disjoint properties may have different values'
+premise = ':p owl:propertyDisjointWith :q . :a :p :b ; :q :c .'
+kind = "consistent"
+
+[[case]]
+id = "prp-adp"
+title = 'Two properties of one owl:AllDisjointProperties do not relate the same two things'
+premise = '[] a owl:AllDisjointProperties ; owl:members ( :p :q ) . :a :p :b ; :q :b .'
+kind = "inconsistent"
+
+[[case]]
+id = "prp-adp-first-and-last"
+title = 'The first and the last of three disjoint properties clash'
+premise = '[] a owl:AllDisjointProperties ; owl:members ( :p :q :r ) . :a :p :b ; :r :b .'
+kind = "inconsistent"
+
+[[case]]
+id = "prp-adp-last"
+title = 'The last two of three disjoint properties clash'
+premise = '[] a owl:AllDisjointProperties ; owl:members ( :p :q :r ) . :a :q :b ; :r :b .'
+kind = "inconsistent"
+
+[[case]]
+id = "prp-adp-not"
+title = 'Three disjoint properties may have three different values'
+premise = '[] a owl:AllDisjointProperties ; owl:members ( :p :q :r ) . :a :p :b ; :q :c ; :r :d .'
+kind = "consistent"
+
+[[case]]
+id = "prp-inv1"
+title = 'A fact with a property holds the other way around with its inverse'
+premise = ':p owl:inverseOf :q . :a :p :b .'
+kind = "entails"
+goal = ':b :q :a'
+
+[[case]]
+id = "prp-inv1-not"
+title = 'The inverse holds the other way around, not the same way'
+premise = ':p owl:inverseOf :q . :a :p :b .'
+kind = "not-entails"
+goal = ':a :q :b'
+
+[[case]]
+id = "prp-inv2"
+title = 'A fact with the inverse holds the other way around with the property'
+premise = ':p owl:inverseOf :q . :a :q :b .'
+kind = "entails"
+goal = ':b :p :a'
+
+[[case]]
+id = "prp-key"
+title = 'Two members of a class with the same values for its key are the same'
+premise = ':C owl:hasKey ( :p :q ) . :a a :C ; :p :d ; :q :e . :b a :C ; :p :d ; :q :e .'
+kind = "entails"
+goal = ':a owl:sameAs :b'
+
+[[case]]
+id = "prp-key-last"
+title = 'Three properties are the key, and all have the same values'
+premise = ':C owl:hasKey ( :p :q :r ) . :a a :C ; :p :d ; :q :e ; :r :f . :b a :C ; :p :d ; :q :e ; :r :f .'
+kind = "entails"
+goal = ':a owl:sameAs :b'
+
+[[case]]
+id = "prp-key-last-not"
+title = 'The last of three properties of the key may have different values'
+premise = ':C owl:hasKey ( :p :q :r ) . :a a :C ; :p :d ; :q :e ; :r :f . :b a :C ; :p :d ; :q :e ; :r :g .'
+kind = "not-entails"
+goal = ':a owl:sameAs :b'
+
+[[case]]
+id = "prp-key-long"
+title = 'A key can have any number of properties, such as 33'
+premise = '''
+:C owl:hasKey ( :q1 :q2 :q3 :q4 :q5 :q6 :q7 :q8 :q9 :q10 :q11 :q12 :q13 :q14 :q15 :q16 :q17 :q18 :q19 :q20 :q21 :q22 :q23 :q24 :q25 :q26 :q27 :q28
+:q29 :q30 :q31 :q32 :q33 ) . :a a :C ; :q1 :v1 ; :q2 :v2 ; :q3 :v3 ; :q4 :v4 ; :q5 :v5 ; :q6 :v6 ; :q7 :v7 ; :q8 :v8 ; :q9 :v9 ; :q10 :v10 ; :q11 :v11
+; :q12 :v12 ; :q13 :v13 ; :q14 :v14 ; :q15 :v15 ; :q16 :v16 ; :q17 :v17 ; :q18 :v18 ; :q19 :v19 ; :q20 :v20 ; :q21 :v21 ; :q22 :v22 ; :q23 :v23 ; :q24
+:v24 ; :q25 :v25 ; :q26 :v26 ; :q27 :v27 ; :q28 :v28 ; :q29 :v29 ; :q30 :v30 ; :q31 :v31 ; :q32 :v32 ; :q33 :v33 . :b a :C ; :q1 :v1 ; :q2 :v2 ; :q3
+:v3 ; :q4 :v4 ; :q5 :v5 ; :q6 :v6 ; :q7 :v7 ; :q8 :v8 ; :q9 :v9 ; :q10 :v10 ; :q11 :v11 ; :q12 :v12 ; :q13 :v13 ; :q14 :v14 ; :q15 :v15 ; :q16 :v16 ;
+:q17 :v17 ; :q18 :v18 ; :q19 :v19 ; :q20 :v20 ; :q21 :v21 ; :q22 :v22 ; :q23 :v23 ; :q24 :v24 ; :q25 :v25 ; :q26 :v26 ; :q27 :v27 ; :q28 :v28 ; :q29
+:v29 ; :q30 :v30 ; :q31 :v31 ; :q32 :v32 ; :q33 :v33 .'''
+kind = "entails"
+goal = ':a owl:sameAs :b'
+
+[[case]]
+id = "prp-key-other-spelling"
+title = '7 and 7.0 are one number, so A and B have the same key'
+premise = ':C owl:hasKey ( :p ) . :a a :C ; :p 7 . :b a :C ; :p "7.0"^^xsd:decimal .'
+kind = "entails"
+goal = ':a owl:sameAs :b'
+datatypes = ["xsd:decimal", "xsd:integer"]
+
+[[case]]
+id = "prp-key-one-shared-value"
+title = 'One shared value for each property of the key is enough, whatever other values there are'
+premise = ':C owl:hasKey ( :p :q ) . :a a :C ; :p :d ; :q :e , :f . :b a :C ; :p :d ; :q :f , :g .'
+kind = "entails"
+goal = ':a owl:sameAs :b'
+
+[[case]]
+id = "prp-key-missing-not"
+title = 'B has no value that is known for the second property of the key'
+premise = ':C owl:hasKey ( :p :q ) . :a a :C ; :p :d ; :q :e . :b a :C ; :p :d .'
+kind = "not-entails"
+goal = ':a owl:sameAs :b'
+
+[[case]]
+id = "prp-key-class-not"
+title = 'A key says nothing about things that may be outside its class'
+premise = ':C owl:hasKey ( :p ) . :a a :C ; :p :d . :b :p :d .'
+kind = "not-entails"
+goal = ':a owl:sameAs :b'
+
+[[case]]
+id = "prp-npa1"
+title = 'A fact that a negative assertion denies does not hold'
+premise = '[] owl:sourceIndividual :a ; owl:assertionProperty :p ; owl:targetIndividual :b . :a :p :b .'
+kind = "inconsistent"
+
+[[case]]
+id = "prp-npa1-not"
+title = 'A denied fact says nothing about another value'
+premise = '[] owl:sourceIndividual :a ; owl:assertionProperty :p ; owl:targetIndividual :b . :a :p :c .'
+kind = "consistent"
+
+[[case]]
+id = "prp-npa2"
+title = 'A fact with a literal that a negative assertion denies does not hold'
+premise = '[] owl:sourceIndividual :a ; owl:assertionProperty :p ; owl:targetValue 1 . :a :p 1 .'
+kind = "inconsistent"
+
+[[case]]
+id = "prp-npa2-other-spelling"
+title = '1 and 01 are one number, so the denied fact holds with 01 too'
+premise = '[] owl:sourceIndividual :a ; owl:assertionProperty :p ; owl:targetValue 1 . :a :p "01"^^xsd:integer .'
+kind = "inconsistent"
+datatypes = ["xsd:integer"]
+
+[[case]]
+id = "prp-npa2-not"
+title = 'A denied fact says nothing about another number'
+premise = '[] owl:sourceIndividual :a ; owl:assertionProperty :p ; owl:targetValue 1 . :a :p 2 .'
+kind = "consistent"
+
+# Table 6: classes
+
+[[case]]
+id = "cls-thing"
+title = 'owl:Thing is a class'
+premise = ''
+kind = "entails"
+goal = 'owl:Thing a owl:Class'
+
+[[case]]
+id = "cls-nothing1"
+title = 'owl:Nothing is a class'
+premise = ''
+kind = "entails"
+goal = 'owl:Nothing a owl:Class'
+
+[[case]]
+id = "cls-nothing2"
+title = 'Nothing is a member of owl:Nothing'
+premise = ':a a owl:Nothing .'
+kind = "inconsistent"
+
+[[case]]
+id = "cls-int1"
+title = 'A member of all classes of an intersection is a member of the intersection'
+premise = ':C owl:intersectionOf ( :D :E ) . :a a :D , :E .'
+kind = "entails"
+goal = ':a a :C'
+
+[[case]]
+id = "cls-int1-last"
+title = 'A member of all three classes is in the intersection'
+premise = ':C owl:intersectionOf ( :D :E :F ) . :a a :D , :E , :F .'
+kind = "entails"
+goal = ':a a :C'
+
+[[case]]
+id = "cls-int1-last-not"
+title = 'A may be outside the last of the three classes'
+premise = ':C owl:intersectionOf ( :D :E :F ) . :a a :D , :E .'
+kind = "not-entails"
+goal = ':a a :C'
+
+[[case]]
+id = "cls-int1-long"
+title = 'A member of all of 40 classes is in the intersection'
+premise = '''
+:C owl:intersectionOf ( :D1 :D2 :D3 :D4 :D5 :D6 :D7 :D8 :D9 :D10 :D11 :D12 :D13 :D14 :D15 :D16 :D17 :D18 :D19 :D20 :D21 :D22 :D23 :D24 :D25 :D26 :D27
+:D28 :D29 :D30 :D31 :D32 :D33 :D34 :D35 :D36 :D37 :D38 :D39 :D40 ) . :a a :D1 , :D2 , :D3 , :D4 , :D5 , :D6 , :D7 , :D8 , :D9 , :D10 , :D11 , :D12 ,
+:D13 , :D14 , :D15 , :D16 , :D17 , :D18 , :D19 , :D20 , :D21 , :D22 , :D23 , :D24 , :D25 , :D26 , :D27 , :D28 , :D29 , :D30 , :D31 , :D32 , :D33 ,
+:D34 , :D35 , :D36 , :D37 , :D38 , :D39 , :D40 .'''
+kind = "entails"
+goal = ':a a :C'
+
+[[case]]
+id = "cls-int2"
+title = 'A member of an intersection is a member of all its classes'
+premise = ':C owl:intersectionOf ( :D :E ) . :a a :C .'
+kind = "entails"
+goal = ':a a :D . :a a :E'
+
+[[case]]
+id = "cls-int2-last"
+title = 'A member of the intersection is in the last of the three classes'
+premise = ':C owl:intersectionOf ( :D :E :F ) . :a a :C .'
+kind = "entails"
+goal = ':a a :F'
+
+[[case]]
+id = "cls-uni"
+title = 'A member of a class of a union is a member of the union'
+premise = ':C owl:unionOf ( :D :E ) . :a a :D . :b a :E .'
+kind = "entails"
+goal = ':a a :C . :b a :C'
+
+[[case]]
+id = "cls-uni-last"
+title = 'A member of the last of three classes is in the union'
+premise = ':C owl:unionOf ( :D :E :F ) . :a a :F .'
+kind = "entails"
+goal = ':a a :C'
+
+[[case]]
+id = "cls-uni-two-in-one-place"
+title = 'A place in the list has two values. Each of them makes a list for the rule, so both classes are in the union'
+premise = ':C owl:unionOf _:l . _:l rdf:first :D , :E ; rdf:rest rdf:nil . :a a :D . :b a :E .'
+kind = "entails"
+goal = ':a a :C . :b a :C'
+
+[[case]]
+id = "cls-uni-not"
+title = 'A member of a union may be in the other class'
+premise = ':C owl:unionOf ( :D :E ) . :a a :C .'
+kind = "not-entails"
+goal = ':a a :D'
+
+[[case]]
+id = "cls-com"
+title = 'Nothing is a member of a class and of its complement'
+premise = ':C owl:complementOf :D . :a a :C , :D .'
+kind = "inconsistent"
+
+[[case]]
+id = "cls-com-not"
+title = 'Two things may be on both sides'
+premise = ':C owl:complementOf :D . :a a :C . :b a :D .'
+kind = "consistent"
+
+[[case]]
+id = "cls-svf1"
+title = 'What has a value from the class of an owl:someValuesFrom is in the restriction'
+premise = ':C owl:someValuesFrom :D ; owl:onProperty :p . :a :p :b . :b a :D .'
+kind = "entails"
+goal = ':a a :C'
+
+[[case]]
+id = "cls-svf1-not"
+title = 'The value may be outside the class'
+premise = ':C owl:someValuesFrom :D ; owl:onProperty :p . :a :p :b .'
+kind = "not-entails"
+goal = ':a a :C'
+
+[[case]]
+id = "cls-svf2"
+title = 'What has any value is in an owl:someValuesFrom with owl:Thing'
+premise = ':C owl:someValuesFrom owl:Thing ; owl:onProperty :p . :a :p :b .'
+kind = "entails"
+goal = ':a a :C'
+
+[[case]]
+id = "cls-avf"
+title = 'A value of a member of an owl:allValuesFrom is in its class'
+premise = ':C owl:allValuesFrom :D ; owl:onProperty :p . :a a :C ; :p :b .'
+kind = "entails"
+goal = ':b a :D'
+
+[[case]]
+id = "cls-avf-not"
+title = 'A may have another value that is outside the class'
+premise = ':C owl:allValuesFrom :D ; owl:onProperty :p . :a :p :b . :b a :D .'
+kind = "not-entails"
+goal = ':a a :C'
+
+[[case]]
+id = "cls-hv1"
+title = 'A member of an owl:hasValue has that value'
+premise = ':C owl:hasValue :b ; owl:onProperty :p . :a a :C .'
+kind = "entails"
+goal = ':a :p :b'
+
+[[case]]
+id = "cls-hv2"
+title = 'What has the value of an owl:hasValue is in the restriction'
+premise = ':C owl:hasValue :b ; owl:onProperty :p . :a :p :b .'
+kind = "entails"
+goal = ':a a :C'
+
+[[case]]
+id = "cls-hv2-other-spelling"
+title = '5 and 05 are one number, so A has the value that is asked for'
+premise = ':C owl:hasValue 5 ; owl:onProperty :p . :a :p "05"^^xsd:integer .'
+kind = "entails"
+goal = ':a a :C'
+datatypes = ["xsd:integer"]
+
+[[case]]
+id = "cls-hv2-not"
+title = 'Another value may not be the one that is asked for'
+premise = ':C owl:hasValue :b ; owl:onProperty :p . :a :p :c .'
+kind = "not-entails"
+goal = ':a a :C'
+
+[[case]]
+id = "cls-maxc1"
+title = 'A member of a restriction to at most 0 values has none'
+premise = ':C owl:maxCardinality "0"^^xsd:nonNegativeInteger ; owl:onProperty :p . :a a :C ; :p :b .'
+kind = "inconsistent"
+datatypes = ["xsd:nonNegativeInteger"]
+
+[[case]]
+id = "cls-maxc1-not"
+title = 'The limit is for members of the restriction, and B may be outside it'
+premise = ':C owl:maxCardinality "0"^^xsd:nonNegativeInteger ; owl:onProperty :p . :a a :C . :b :p :c .'
+kind = "consistent"
+
+[[case]]
+id = "cls-maxc2"
+title = 'Two values where at most 1 is allowed are the same'
+premise = ':C owl:maxCardinality "1"^^xsd:nonNegativeInteger ; owl:onProperty :p . :a a :C ; :p :b , :c .'
+kind = "entails"
+datatypes = ["xsd:nonNegativeInteger"]
+goal = ':b owl:sameAs :c'
+
+[[case]]
+id = "cls-maxc2-other-datatype"
+title = '1 is the same number as an xsd:integer and as an xsd:nonNegativeInteger'
+premise = ':C owl:maxCardinality 1 ; owl:onProperty :p . :a a :C ; :p :b , :c .'
+kind = "entails"
+goal = ':b owl:sameAs :c'
+datatypes = ["xsd:integer", "xsd:nonNegativeInteger"]
+
+[[case]]
+id = "cls-maxc2-not"
+title = 'Two values may be different where 2 are allowed'
+premise = ':C owl:maxCardinality "2"^^xsd:nonNegativeInteger ; owl:onProperty :p . :a a :C ; :p :b , :c .'
+kind = "not-entails"
+goal = ':b owl:sameAs :c'
+
+[[case]]
+id = "cls-maxqc1"
+title = 'A member of a restriction to at most 0 values from a class has none from it'
+premise = ':C owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onProperty :p ; owl:onClass :D . :a a :C ; :p :b . :b a :D .'
+kind = "inconsistent"
+datatypes = ["xsd:nonNegativeInteger"]
+
+[[case]]
+id = "cls-maxqc1-not"
+title = 'The value may be outside the class of the limit'
+premise = ':C owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onProperty :p ; owl:onClass :D . :a a :C ; :p :b .'
+kind = "consistent"
+
+[[case]]
+id = "cls-maxqc2"
+title = 'A member of a restriction to at most 0 values from owl:Thing has none'
+premise = ':C owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onProperty :p ; owl:onClass owl:Thing . :a a :C ; :p :b .'
+kind = "inconsistent"
+datatypes = ["xsd:nonNegativeInteger"]
+
+[[case]]
+id = "cls-maxqc3"
+title = 'Two values from a class of which at most 1 is allowed are the same'
+premise = ':C owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onProperty :p ; owl:onClass :D . :a a :C ; :p :b , :c . :b a :D . :c a :D .'
+kind = "entails"
+datatypes = ["xsd:nonNegativeInteger"]
+goal = ':b owl:sameAs :c'
+
+[[case]]
+id = "cls-maxqc3-not"
+title = 'The second value may be outside the class of the limit'
+premise = ':C owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onProperty :p ; owl:onClass :D . :a a :C ; :p :b , :c . :b a :D .'
+kind = "not-entails"
+goal = ':b owl:sameAs :c'
+
+[[case]]
+id = "cls-maxqc4"
+title = 'Two values where at most 1 from owl:Thing is allowed are the same'
+premise = ':C owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onProperty :p ; owl:onClass owl:Thing . :a a :C ; :p :b , :c .'
+kind = "entails"
+datatypes = ["xsd:nonNegativeInteger"]
+goal = ':b owl:sameAs :c'
+
+[[case]]
+id = "cls-oo"
+title = 'What an owl:oneOf lists is a member of the class'
+premise = ':C owl:oneOf ( :a :b ) .'
+kind = "entails"
+goal = ':a a :C . :b a :C'
+
+[[case]]
+id = "cls-oo-last"
+title = 'The last of three things in the list is a member'
+premise = ':C owl:oneOf ( :a :b :c ) .'
+kind = "entails"
+goal = ':c a :C'
+
+[[case]]
+id = "cls-oo-other-spelling"
+title = '1 and 01 are one number, so 01 is in the class too'
+premise = ':C owl:oneOf ( 1 2 ) . :D owl:someValuesFrom :C ; owl:onProperty :p . :a :p "01"^^xsd:integer .'
+kind = "entails"
+goal = ':a a :D'
+datatypes = ["xsd:integer"]
+
+[[case]]
+id = "cls-oo-two-names-in-one-place"
+title = 'A place in the list has two names of one thing, and the class has both'
+premise = ':C owl:oneOf _:l . _:l rdf:first :a , :b ; rdf:rest rdf:nil . :a owl:sameAs :b .'
+kind = "entails"
+goal = ':a a :C . :b a :C'
+
+[[case]]
+id = "cls-oo-not"
+title = 'D may be none of the things in the list'
+premise = ':C owl:oneOf ( :a :b ) . :d a :D .'
+kind = "not-entails"
+goal = ':d a :C'
+
+# Table 7: class axioms
+
+[[case]]
+id = "cax-sco"
+title = 'A member of a class is a member of its superclass'
+premise = ':C rdfs:subClassOf :D . :a a :C .'
+kind = "entails"
+goal = ':a a :D'
+
+[[case]]
+id = "cax-sco-not"
+title = 'A member of a class may be outside a subclass'
+premise = ':C rdfs:subClassOf :D . :a a :D .'
+kind = "not-entails"
+goal = ':a a :C'
+
+[[case]]
+id = "cax-eqc1"
+title = 'A member of a class is a member of an equivalent class'
+premise = ':C owl:equivalentClass :D . :a a :C .'
+kind = "entails"
+goal = ':a a :D'
+
+[[case]]
+id = "cax-eqc2"
+title = 'A member of a class is a member of an equivalent class, in the other direction'
+premise = ':C owl:equivalentClass :D . :a a :D .'
+kind = "entails"
+goal = ':a a :C'
+
+[[case]]
+id = "cax-dw"
+title = 'Nothing is a member of two disjoint classes'
+premise = ':C owl:disjointWith :D . :a a :C , :D .'
+kind = "inconsistent"
+
+[[case]]
+id = "cax-dw-not"
+title = 'Two disjoint classes may have different members'
+premise = ':C owl:disjointWith :D . :a a :C . :b a :D .'
+kind = "consistent"
+
+[[case]]
+id = "cax-adc"
+title = 'Nothing is a member of two classes of one owl:AllDisjointClasses'
+premise = '[] a owl:AllDisjointClasses ; owl:members ( :C :D ) . :a a :C , :D .'
+kind = "inconsistent"
+
+[[case]]
+id = "cax-adc-first-and-last"
+title = 'The first and the last of three disjoint classes clash'
+premise = '[] a owl:AllDisjointClasses ; owl:members ( :C :D :E ) . :a a :C , :E .'
+kind = "inconsistent"
+
+[[case]]
+id = "cax-adc-last"
+title = 'The last two of three disjoint classes clash'
+premise = '[] a owl:AllDisjointClasses ; owl:members ( :C :D :E ) . :a a :D , :E .'
+kind = "inconsistent"
+
+[[case]]
+id = "cax-adc-not"
+title = 'Three disjoint classes may have different members'
+premise = '[] a owl:AllDisjointClasses ; owl:members ( :C :D :E ) . :a a :C . :b a :D . :c a :E .'
+kind = "consistent"
+
+# Table 8: datatypes
+
+[[case]]
+id = "dt-type1"
+title = 'The 32 datatypes of OWL 2 RL are datatypes'
+premise = ''
+kind = "entails"
+datatypes = [
+    "rdf:PlainLiteral", "rdf:XMLLiteral", "xsd:decimal", "xsd:integer", "xsd:nonNegativeInteger", "xsd:nonPositiveInteger",
+    "xsd:positiveInteger", "xsd:negativeInteger", "xsd:long", "xsd:int", "xsd:short", "xsd:byte", "xsd:unsignedLong",
+    "xsd:unsignedInt", "xsd:unsignedShort", "xsd:unsignedByte", "xsd:float", "xsd:double", "xsd:normalizedString",
+    "xsd:token", "xsd:language", "xsd:Name", "xsd:NCName", "xsd:NMTOKEN", "xsd:boolean", "xsd:hexBinary",
+    "xsd:base64Binary", "xsd:anyURI", "xsd:dateTime", "xsd:dateTimeStamp",
+]
+goal = 'rdf:PlainLiteral a rdfs:Datatype . rdf:XMLLiteral a rdfs:Datatype . rdfs:Literal a rdfs:Datatype . xsd:decimal a rdfs:Datatype . xsd:integer a rdfs:Datatype . xsd:nonNegativeInteger a rdfs:Datatype . xsd:nonPositiveInteger a rdfs:Datatype . xsd:positiveInteger a rdfs:Datatype . xsd:negativeInteger a rdfs:Datatype . xsd:long a rdfs:Datatype . xsd:int a rdfs:Datatype . xsd:short a rdfs:Datatype . xsd:byte a rdfs:Datatype . xsd:unsignedLong a rdfs:Datatype . xsd:unsignedInt a rdfs:Datatype . xsd:unsignedShort a rdfs:Datatype . xsd:unsignedByte a rdfs:Datatype . xsd:float a rdfs:Datatype . xsd:double a rdfs:Datatype . xsd:string a rdfs:Datatype . xsd:normalizedString a rdfs:Datatype . xsd:token a rdfs:Datatype . xsd:language a rdfs:Datatype . xsd:Name a rdfs:Datatype . xsd:NCName a rdfs:Datatype . xsd:NMTOKEN a rdfs:Datatype . xsd:boolean a rdfs:Datatype . xsd:hexBinary a rdfs:Datatype . xsd:base64Binary a rdfs:Datatype . xsd:anyURI a rdfs:Datatype . xsd:dateTime a rdfs:Datatype . xsd:dateTimeStamp a rdfs:Datatype'
+
+[[case]]
+id = "dt-type2"
+title = 'The number 5 is an xsd:decimal, so what has it is in a restriction to such values'
+premise = ':C owl:someValuesFrom xsd:decimal ; owl:onProperty :p . :a :p 5 .'
+kind = "entails"
+datatypes = ["xsd:decimal", "xsd:integer"]
+goal = ':a a :C'
+
+[[case]]
+id = "dt-type2-not"
+title = 'The number 1.5 is not an xsd:integer, and nothing says that A has another value'
+premise = ':C owl:someValuesFrom xsd:integer ; owl:onProperty :p . :a :p 1.5 .'
+kind = "not-entails"
+goal = ':a a :C'
+
+[[case]]
+id = "dt-eq"
+title = '1 and 01 have the same value, so they are one value of an inverse functional property'
+premise = ':p a owl:InverseFunctionalProperty . :a :p 1 . :b :p "01"^^xsd:integer .'
+kind = "entails"
+datatypes = ["xsd:integer"]
+goal = ':a owl:sameAs :b'
+
+[[case]]
+id = "dt-eq-not"
+title = '1 and 2 have different values, so A and B may be different'
+premise = ':p a owl:InverseFunctionalProperty . :a :p 1 . :b :p 2 .'
+kind = "not-entails"
+goal = ':a owl:sameAs :b'
+
+[[case]]
+id = "dt-diff"
+title = '1 and 2 have different values, so a functional property does not have both'
+premise = ':p a owl:FunctionalProperty . :a :p 1 , 2 .'
+kind = "inconsistent"
+datatypes = ["xsd:integer"]
+
+[[case]]
+id = "dt-diff-time-zones"
+title = 'One moment with two time zone offsets is equal, but it is two values'
+premise = ':p a owl:FunctionalProperty . :a :p "1956-06-25T04:00:00-05:00"^^xsd:dateTime , "1956-06-25T10:00:00+01:00"^^xsd:dateTime .'
+kind = "inconsistent"
+datatypes = ["xsd:dateTime"]
+
+[[case]]
+id = "dt-diff-not"
+title = '1 and 1.0 have the same value, so a functional property may have both'
+premise = ':p a owl:FunctionalProperty . :a :p 1 , 1.0 .'
+kind = "consistent"
+
+[[case]]
+id = "dt-not-type"
+title = 'A text is not an xsd:integer'
+premise = ':p rdfs:range xsd:integer . :a :p "b" .'
+kind = "inconsistent"
+datatypes = ["xsd:integer"]
+
+[[case]]
+id = "dt-not-type-in-plain-text"
+title = 'A number is no text, so it is not in rdf:PlainLiteral'
+premise = ':p rdfs:range rdf:PlainLiteral . :a :p 5 .'
+kind = "inconsistent"
+datatypes = ["rdf:PlainLiteral", "xsd:integer"]
+
+[[case]]
+id = "dt-not-type-two-names"
+title = 'If xsd:integer and xsd:string are the same, the number 1 is a text, and it is not'
+premise = 'xsd:integer owl:sameAs xsd:string . :a :p 1 .'
+kind = "inconsistent"
+datatypes = ["xsd:integer"]
+
+[[case]]
+id = "dt-not-type-not"
+title = 'The number 5 is an xsd:decimal'
+premise = ':p rdfs:range xsd:decimal . :a :p 5 .'
+kind = "consistent"
+
+[[case]]
+id = "dt-not-type-plain-text-not"
+title = 'Text with and without a language is in rdf:PlainLiteral'
+premise = ':p rdfs:range rdf:PlainLiteral . :a :p "b" , "b"@en .'
+kind = "consistent"
+
+# Table 9: schema
+
+[[case]]
+id = "scm-cls"
+title = 'Every class is a subclass of itself and of owl:Thing, and owl:Nothing is a subclass of it'
+premise = ':C a owl:Class .'
+kind = "entails"
+goal = ':C rdfs:subClassOf :C . :C owl:equivalentClass :C . :C rdfs:subClassOf owl:Thing . owl:Nothing rdfs:subClassOf :C'
+
+[[case]]
+id = "scm-sco"
+title = 'A subclass of a subclass is a subclass'
+premise = ':C rdfs:subClassOf :D . :D rdfs:subClassOf :E .'
+kind = "entails"
+goal = ':C rdfs:subClassOf :E'
+
+[[case]]
+id = "scm-sco-not"
+title = 'A subclass may be smaller than its superclass'
+premise = ':C rdfs:subClassOf :D .'
+kind = "not-entails"
+goal = ':D rdfs:subClassOf :C'
+
+[[case]]
+id = "scm-eqc1"
+title = 'Equivalent classes are subclasses of each other'
+premise = ':C owl:equivalentClass :D .'
+kind = "entails"
+goal = ':C rdfs:subClassOf :D . :D rdfs:subClassOf :C'
+
+[[case]]
+id = "scm-eqc2"
+title = 'Classes that are subclasses of each other are equivalent'
+premise = ':C rdfs:subClassOf :D . :D rdfs:subClassOf :C .'
+kind = "entails"
+goal = ':C owl:equivalentClass :D'
+
+[[case]]
+id = "scm-eqc2-not"
+title = 'A class and its superclass may be different'
+premise = ':C rdfs:subClassOf :D .'
+kind = "not-entails"
+goal = ':C owl:equivalentClass :D'
+
+[[case]]
+id = "scm-op"
+title = 'An object property is equivalent to itself and a subproperty of itself'
+premise = ':p a owl:ObjectProperty .'
+kind = "entails"
+goal = ':p rdfs:subPropertyOf :p . :p owl:equivalentProperty :p'
+
+[[case]]
+id = "scm-dp"
+title = 'A datatype property is equivalent to itself and a subproperty of itself'
+premise = ':p a owl:DatatypeProperty .'
+kind = "entails"
+goal = ':p rdfs:subPropertyOf :p . :p owl:equivalentProperty :p'
+
+[[case]]
+id = "scm-spo"
+title = 'A subproperty of a subproperty is a subproperty'
+premise = ':p rdfs:subPropertyOf :q . :q rdfs:subPropertyOf :r .'
+kind = "entails"
+goal = ':p rdfs:subPropertyOf :r'
+
+[[case]]
+id = "scm-spo-not"
+title = 'A subproperty may hold for fewer things than its superproperty'
+premise = ':p rdfs:subPropertyOf :q .'
+kind = "not-entails"
+goal = ':q rdfs:subPropertyOf :p'
+
+[[case]]
+id = "scm-eqp1"
+title = 'Equivalent properties are subproperties of each other'
+premise = ':p owl:equivalentProperty :q .'
+kind = "entails"
+goal = ':p rdfs:subPropertyOf :q . :q rdfs:subPropertyOf :p'
+
+[[case]]
+id = "scm-eqp2"
+title = 'Properties that are subproperties of each other are equivalent'
+premise = ':p rdfs:subPropertyOf :q . :q rdfs:subPropertyOf :p .'
+kind = "entails"
+goal = ':p owl:equivalentProperty :q'
+
+[[case]]
+id = "scm-eqp2-not"
+title = 'A property and its superproperty may be different'
+premise = ':p rdfs:subPropertyOf :q .'
+kind = "not-entails"
+goal = ':p owl:equivalentProperty :q'
+
+[[case]]
+id = "scm-dom1"
+title = 'A superclass of a domain of a property is a domain of it'
+premise = ':p rdfs:domain :C . :C rdfs:subClassOf :D .'
+kind = "entails"
+goal = ':p rdfs:domain :D'
+
+[[case]]
+id = "scm-dom1-not"
+title = 'A subclass of a domain may be too small to be a domain'
+premise = ':p rdfs:domain :D . :C rdfs:subClassOf :D .'
+kind = "not-entails"
+goal = ':p rdfs:domain :C'
+
+[[case]]
+id = "scm-dom2"
+title = 'A subproperty has the domain of its superproperty'
+premise = ':q rdfs:domain :C . :p rdfs:subPropertyOf :q .'
+kind = "entails"
+goal = ':p rdfs:domain :C'
+
+[[case]]
+id = "scm-dom2-not"
+title = 'A superproperty may hold for things outside the domain'
+premise = ':p rdfs:domain :C . :p rdfs:subPropertyOf :q .'
+kind = "not-entails"
+goal = ':q rdfs:domain :C'
+
+[[case]]
+id = "scm-rng1"
+title = 'A superclass of a range of a property is a range of it'
+premise = ':p rdfs:range :C . :C rdfs:subClassOf :D .'
+kind = "entails"
+goal = ':p rdfs:range :D'
+
+[[case]]
+id = "scm-rng1-not"
+title = 'A subclass of a range may be too small to be a range'
+premise = ':p rdfs:range :D . :C rdfs:subClassOf :D .'
+kind = "not-entails"
+goal = ':p rdfs:range :C'
+
+[[case]]
+id = "scm-rng2"
+title = 'A subproperty has the range of its superproperty'
+premise = ':q rdfs:range :C . :p rdfs:subPropertyOf :q .'
+kind = "entails"
+goal = ':p rdfs:range :C'
+
+[[case]]
+id = "scm-rng2-not"
+title = 'A superproperty may have values outside the range'
+premise = ':p rdfs:range :C . :p rdfs:subPropertyOf :q .'
+kind = "not-entails"
+goal = ':q rdfs:range :C'
+
+[[case]]
+id = "scm-hv"
+title = 'Of two owl:hasValue with one value, the one on the subproperty is a subclass of the other'
+premise = ':C owl:hasValue :a ; owl:onProperty :p . :D owl:hasValue :a ; owl:onProperty :q . :p rdfs:subPropertyOf :q .'
+kind = "entails"
+goal = ':C rdfs:subClassOf :D'
+
+[[case]]
+id = "scm-hv-not"
+title = 'Not in the other direction: the superproperty may have the value where the subproperty has not'
+premise = ':C owl:hasValue :a ; owl:onProperty :p . :D owl:hasValue :a ; owl:onProperty :q . :p rdfs:subPropertyOf :q .'
+kind = "not-entails"
+goal = ':D rdfs:subClassOf :C'
+
+[[case]]
+id = "scm-svf1"
+title = 'Of two owl:someValuesFrom on one property, the one with the subclass is a subclass of the other'
+premise = ':C owl:someValuesFrom :E ; owl:onProperty :p . :D owl:someValuesFrom :F ; owl:onProperty :p . :E rdfs:subClassOf :F .'
+kind = "entails"
+goal = ':C rdfs:subClassOf :D'
+
+[[case]]
+id = "scm-svf2"
+title = 'Of two owl:someValuesFrom with one class, the one on the subproperty is a subclass of the other'
+premise = ':C owl:someValuesFrom :E ; owl:onProperty :p . :D owl:someValuesFrom :E ; owl:onProperty :q . :p rdfs:subPropertyOf :q .'
+kind = "entails"
+goal = ':C rdfs:subClassOf :D'
+
+[[case]]
+id = "scm-svf2-not"
+title = 'Not in the other direction: the superproperty may have such a value where the subproperty has not'
+premise = ':C owl:someValuesFrom :E ; owl:onProperty :p . :D owl:someValuesFrom :E ; owl:onProperty :q . :p rdfs:subPropertyOf :q .'
+kind = "not-entails"
+goal = ':D rdfs:subClassOf :C'
+
+[[case]]
+id = "scm-avf1"
+title = 'Of two owl:allValuesFrom on one property, the one with the subclass is a subclass of the other'
+premise = ':C owl:allValuesFrom :E ; owl:onProperty :p . :D owl:allValuesFrom :F ; owl:onProperty :p . :E rdfs:subClassOf :F .'
+kind = "entails"
+goal = ':C rdfs:subClassOf :D'
+
+[[case]]
+id = "scm-avf2"
+title = 'Of two owl:allValuesFrom with one class, the one on the superproperty is a subclass of the other'
+premise = ':C owl:allValuesFrom :E ; owl:onProperty :p . :D owl:allValuesFrom :E ; owl:onProperty :q . :p rdfs:subPropertyOf :q .'
+kind = "entails"
+goal = ':D rdfs:subClassOf :C'
+
+[[case]]
+id = "scm-avf2-not"
+title = 'Not in the other direction: the superproperty may have a value outside the class'
+premise = ':C owl:allValuesFrom :E ; owl:onProperty :p . :D owl:allValuesFrom :E ; owl:onProperty :q . :p rdfs:subPropertyOf :q .'
+kind = "not-entails"
+goal = ':C rdfs:subClassOf :D'
+
+[[case]]
+id = "scm-int"
+title = 'An intersection is a subclass of each of its classes'
+premise = ':C owl:intersectionOf ( :D :E ) .'
+kind = "entails"
+goal = ':C rdfs:subClassOf :D . :C rdfs:subClassOf :E'
+
+[[case]]
+id = "scm-int-last"
+title = 'An intersection is a subclass of the last of its three classes'
+premise = ':C owl:intersectionOf ( :D :E :F ) .'
+kind = "entails"
+goal = ':C rdfs:subClassOf :F'
+
+[[case]]
+id = "scm-int-not"
+title = 'A class of an intersection may have members outside the intersection'
+premise = ':C owl:intersectionOf ( :D :E ) .'
+kind = "not-entails"
+goal = ':D rdfs:subClassOf :C'
+
+[[case]]
+id = "scm-uni"
+title = 'Each class of a union is a subclass of the union'
+premise = ':C owl:unionOf ( :D :E ) .'
+kind = "entails"
+goal = ':D rdfs:subClassOf :C . :E rdfs:subClassOf :C'
+
+[[case]]
+id = "scm-uni-last"
+title = 'The last of three classes is a subclass of the union'
+premise = ':C owl:unionOf ( :D :E :F ) .'
+kind = "entails"
+goal = ':F rdfs:subClassOf :C'
+
+[[case]]
+id = "scm-uni-not"
+title = 'A union may have members outside its first class'
+premise = ':C owl:unionOf ( :D :E ) .'
+kind = "not-entails"
+goal = ':C rdfs:subClassOf :D'
