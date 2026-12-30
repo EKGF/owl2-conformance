@@ -624,9 +624,9 @@ dependencies = [
 
 [[package]]
 name = "conformance-core"
-version = "0.0.1"
+version = "0.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "798d72826014ed615a310a275514bd7f296828954879713b893fb8b4905fe22d"
+checksum = "ca1a12e54bfc07c318f59503a596fe5b4b451a0fbc6f97b3d303f169e2f81ea9"
 dependencies = [
  "conformance-profiles",
  "libtest-mimic",
@@ -643,9 +643,9 @@ dependencies = [
 
 [[package]]
 name = "conformance-profiles"
-version = "0.0.3"
+version = "0.0.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "50c44ea64cf4b28596b088e0b2b05bc0ac94e06a64f08b0312a6004f4406317c"
+checksum = "5de7e80c6e7e8f7ef40d1b8901a760a74d52b0e0e19e3858563f997e8f7f5441"
 
 [[package]]
 name = "const-oid"
@@ -802,7 +802,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
 dependencies = [
  "quote",
- "syn 2.0.119",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -3466,7 +3466,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b505081fd0e3308e8039558559ca5b1b7f4c4e295ca1fcb7e02de95db2a306cb"
 dependencies = [
  "dashmap",
- "getrandom 0.3.4",
+ "getrandom 0.4.4",
  "libc",
  "oxiri 0.2.11",
  "oxrdf",
@@ -3478,7 +3478,7 @@ dependencies = [
  "sparesults",
  "spareval",
  "spargebra",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -3679,7 +3679,7 @@ dependencies = [
  "oxiri 0.2.11",
  "oxrdf",
  "ryu-js 1.0.4",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
  "tokio",
 ]
 
@@ -3695,7 +3695,7 @@ dependencies = [
  "oxsdatatypes",
  "rand 0.10.5",
  "sha2 0.11.3",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -3708,7 +3708,7 @@ dependencies = [
  "oxrdf",
  "oxrdfxml",
  "oxttl",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -3721,7 +3721,7 @@ dependencies = [
  "oxiri 0.2.11",
  "oxrdf",
  "quick-xml 0.42.0",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
  "tokio",
 ]
 
@@ -3731,7 +3731,7 @@ version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b1be10653cd3233084af84f5c13956751749187bcc23893fb6a6648450b31700"
 dependencies = [
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -3744,7 +3744,7 @@ dependencies = [
  "oxilangtag",
  "oxiri 0.2.11",
  "oxrdf",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
  "tokio",
 ]
 
@@ -6069,7 +6069,7 @@ dependencies = [
  "memchr",
  "oxrdf",
  "quick-xml 0.42.0",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -6092,7 +6092,7 @@ dependencies = [
  "sparesults",
  "spargebra",
  "sparopt",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -6106,7 +6106,7 @@ dependencies = [
  "oxrdf",
  "peg",
  "rand 0.10.5",
- "thiserror 1.0.69",
+ "thiserror 2.0.24",
 ]
 
 [[package]]
@@ -6442,7 +6442,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
