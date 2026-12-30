@@ -46,14 +46,14 @@ Run by `program/tests/competitors` on the same pinned W3C fixtures for every row
 <!-- compliance:rdfxml -->
 | Implementation | Version | RDF/XML 1.1 eval | RDF/XML 1.1 negative syntax | RDF/XML 1.1 round trip | RDF/XML 1.2 eval | RDF/XML 1.2 negative syntax | RDF/XML 1.2 round trip |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **rdf-xml-codec** (ours) | 0.0.58 | 126 / 126 | 40 / 40 | 126 / 126 | 29 / 29 | 2 / 2 | 29 / 29 |
+| **rdf-xml-codec** (ours) | 0.0.59 | 126 / 126 | 40 / 40 | 126 / 126 | 29 / 29 | 2 / 2 | 29 / 29 |
 | oxrdfxml | 0.2.6 | 124 / 126 | 40 / 40 | 126 / 126 | 27 / 29 | 2 / 2 | 29 / 29 |
 | rio_xml | 0.8.6 | 126 / 126 | 40 / 40 | 126 / 126 | 3 / 29 | 0 / 2 | 3 / 29 |
 | sophia_xml | 0.10.0 | 124 / 126 | 40 / 40 | 126 / 126 | 27 / 29 | 2 / 2 | 29 / 29 |
 | oxixml-rdfxml | 0.1.3 | 124 / 126 | 40 / 40 | 126 / 126 | 2 / 29 | 0 / 2 | 3 / 29 |
 | rdf-reader-rdfxml | 0.5.0 | 105 / 126 | 40 / 40 | n/a | 27 / 29 | 2 / 2 | n/a |
 | rdftk_io | 0.3.4 | 57 / 126 | 0 / 40 | n/a | 1 / 29 | 0 / 2 | n/a |
-| purrdf-rdf | 5.1.3 | 123 / 126 | 2 / 40 | 126 / 126 | 27 / 29 | 2 / 2 | 12 / 29 |
+| purrdf-rdf | 5.1.4 | 123 / 126 | 2 / 40 | 126 / 126 | 27 / 29 | 2 / 2 | 12 / 29 |
 <!-- /compliance:rdfxml -->
 
 ### Evidence

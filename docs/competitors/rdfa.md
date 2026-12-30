@@ -40,7 +40,7 @@ Run by `program/tests/competitors` on the same pinned W3C fixtures for every row
 | --- | --- | --- | --- | --- | --- | --- |
 | **rdf-rdfa-codec** (ours) | 0.0.34 | 126 / 126 | 170 / 170 | 176 / 177 | 180 / 181 | 10 / 10 |
 | oxixml-rdfa | 0.1.3 | 126 / 126 | 170 / 170 | 177 / 177 | 181 / 181 | 10 / 10 |
-| rudof_rdfa | 0.3.50 | n/a | 170 / 170 | 174 / 177 | 171 / 181 | n/a |
+| rudof_rdfa | 0.3.52 | n/a | 170 / 170 | 174 / 177 | 171 / 181 | n/a |
 | graph-rdfa-processor | 0.4.0 | n/a | 46 / 170 | 46 / 177 | 54 / 181 | n/a |
 <!-- /compliance:rdfa -->
 

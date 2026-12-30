@@ -62,7 +62,7 @@ Run by `program/tests/competitors` on the same pinned W3C fixtures for every row
 | rdf-reader-turtle | 0.5.0 | 168 / 168 | 145 / 145 | n/a | n/a | n/a | n/a | 77 / 77 | 32 / 32 | n/a | n/a | n/a | n/a |
 | rdf-reader-trig | 0.5.0 | n/a | n/a | n/a | 213 / 213 | 143 / 143 | n/a | n/a | n/a | n/a | 38 / 38 | 26 / 26 | n/a |
 | rdftk_io | 0.3.4 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
-| purrdf-rdf | 5.1.3 | 162 / 168 | 145 / 145 | 145 / 145 | 197 / 213 | 143 / 143 | 143 / 143 | 77 / 77 | 32 / 32 | 32 / 32 | 38 / 38 | 26 / 26 | 26 / 26 |
+| purrdf-rdf | 5.1.4 | 162 / 168 | 145 / 145 | 145 / 145 | 197 / 213 | 143 / 143 | 143 / 143 | 77 / 77 | 32 / 32 | 32 / 32 | 38 / 38 | 26 / 26 | 26 / 26 |
 | turtle-syntax-next | 7.0.1 | 161 / 168 | 129 / 145 | n/a | n/a | n/a | n/a | 34 / 77 | 0 / 32 | n/a | n/a | n/a | n/a |
 <!-- /compliance:turtle -->
 

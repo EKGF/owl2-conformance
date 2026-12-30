@@ -48,7 +48,7 @@ Run by `program/tests/competitors` on the same pinned W3C fixtures for every row
 | horned-owl | 7.1.0 | 78 / 78 | 50 / 57 | 470 / 485 |
 | horned-pest | 0.2.0 | 78 / 78 | 50 / 57 | n/a |
 | tree-sitter-owl-fn | 1.5.1 | 78 / 78 | n/a | n/a |
-| snomed-owl | 0.67.1 | 0 / 78 | n/a | n/a |
+| snomed-owl | 0.68.0 | 0 / 78 | n/a | n/a |
 <!-- /compliance:functional -->
 
 ### Evidence

@@ -66,7 +66,7 @@ Run by `program/tests/competitors` on the same pinned W3C fixtures for every row
 | rdf-reader-ntriples | 0.5.0 | 70 / 70 | n/a | n/a | n/a | 33 / 34 | n/a | n/a | n/a | n/a | n/a |
 | rdf-reader-nquads | 0.5.0 | n/a | n/a | 87 / 87 | n/a | n/a | n/a | 31 / 31 | n/a | n/a | n/a |
 | rdftk_io | 0.3.4 | 70 / 70 | 22 / 41 | 49 / 87 | 15 / 53 | 24 / 34 | 0 / 8 | 22 / 31 | 0 / 7 | 14 / 41 | 14 / 41 |
-| purrdf-rdf | 5.1.3 | 68 / 70 | 41 / 41 | 85 / 87 | 53 / 53 | 33 / 34 | 7 / 8 | 31 / 31 | 7 / 7 | 38 / 41 | 40 / 41 |
+| purrdf-rdf | 5.1.4 | 68 / 70 | 41 / 41 | 85 / 87 | 53 / 53 | 33 / 34 | 7 / 8 | 31 / 31 | 7 / 7 | 38 / 41 | 40 / 41 |
 <!-- /compliance:line -->
 
 ### Evidence
