@@ -104,7 +104,7 @@ horned-profile = "7.1.0"
 tree-sitter-owl-ms = "1.5.1"
 # Drives the tree-sitter-owl-ms grammar; the grammar crate exports only its language function.
 tree-sitter = "0.27"
-snomed-owl = "0.67.0"
+snomed-owl = "0.68.0"
 purrdf-rdf = "5.1.2"
 turtle-syntax-next = "7.0.1"
 # turtle-syntax-next names its blank-node generator and base IRI from these versions
