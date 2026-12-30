@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: legra-ai/github-actions/.github/actions/prepare-cargo-release@33590a6d4073e2e34ceff1a38f4a077117f1e771
+      - uses: legra-ai/github-actions/.github/actions/prepare-cargo-release@47a89acec11023b1fcd47cb22159964a48d0171a
         id: release
         with:
           release-bump: patch
@@ -83,7 +83,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: legra-ai/github-actions/.github/actions/prepare-cargo-release@33590a6d4073e2e34ceff1a38f4a077117f1e771
+      - uses: legra-ai/github-actions/.github/actions/prepare-cargo-release@47a89acec11023b1fcd47cb22159964a48d0171a
         id: release
         with:
           release-bump: patch
@@ -159,11 +159,11 @@ jobs:
         with:
           toolchain: 1.99.1
           rustflags: -D warnings
-      - uses: legra-ai/github-actions/.github/actions/tag-tested-release@33590a6d4073e2e34ceff1a38f4a077117f1e771
+      - uses: legra-ai/github-actions/.github/actions/tag-tested-release@47a89acec11023b1fcd47cb22159964a48d0171a
         with:
           version: ${{ needs.prepare.outputs.version }}
           revision: ${{ needs.prepare.outputs.revision }}
-      - uses: legra-ai/github-actions/.github/actions/generate-changelog@33590a6d4073e2e34ceff1a38f4a077117f1e771
+      - uses: legra-ai/github-actions/.github/actions/generate-changelog@47a89acec11023b1fcd47cb22159964a48d0171a
         with:
           revision: ${{ needs.prepare.outputs.revision }}
           output-file: ${{ runner.temp }}/CHANGELOG_RELEASE.md
@@ -178,7 +178,7 @@ jobs:
         id: crates-io
       # The one crate of this repository that is published. Other workspace
       # members have `publish = false`.
-      - uses: legra-ai/github-actions/.github/actions/publish-tested-crate@33590a6d4073e2e34ceff1a38f4a077117f1e771
+      - uses: legra-ai/github-actions/.github/actions/publish-tested-crate@47a89acec11023b1fcd47cb22159964a48d0171a
         id: upload
         timeout-minutes: 25
         with:
