@@ -3482,7 +3482,7 @@ dependencies = [
 
 [[package]]
 name = "owl2-conformance"
-version = "0.0.14"
+version = "0.0.15"
 dependencies = [
  "conformance-core",
  "oxrdfxml",
@@ -3491,7 +3491,7 @@ dependencies = [
 
 [[package]]
 name = "owl2-conformance-program"
-version = "0.0.14"
+version = "0.0.15"
 dependencies = [
  "futures-util",
  "graph-rdfa-processor",
