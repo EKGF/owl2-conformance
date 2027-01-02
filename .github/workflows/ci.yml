@@ -95,7 +95,7 @@ jobs:
   conformance:
     needs: prepare
     if: always() && !cancelled() && needs.prepare.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","public-build"]') || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -137,7 +137,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ startsWith(matrix.os, 'ubuntu') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","public-build"]') || matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -158,7 +158,7 @@ jobs:
     name: pack the library, and test the package
     needs: prepare
     if: always() && !cancelled() && needs.prepare.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","public-build"]') || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -174,7 +174,7 @@ jobs:
     name: make the cases for the rules again, and prove their results
     needs: prepare
     if: always() && !cancelled() && needs.prepare.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","public-build"]') || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -189,7 +189,7 @@ jobs:
     # The N-Triples of the W3C suite, compared with what another program reads.
     needs: prepare
     if: always() && !cancelled() && needs.prepare.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","public-build"]') || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
         with:
